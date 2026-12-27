@@ -338,7 +338,12 @@ def create_till_profile(enrol_token: str, base_profile: str, terminal_id: str):
 
 
 def _till_email(terminal_id) -> str:
-	return f"till-{re.sub(r'[^a-z0-9]+', '-', terminal_id.lower()).strip('-')}@{frappe.local.site}"
+	# Frappe refuses an address whose domain has no dot, and a site may be named "frontend" (frappe_docker's default) or
+	# "demo": such a site gets ".invalid" (RFC 2606) so enrolment works; a dotted site name keeps its till users unchanged.
+	domain = frappe.local.site
+	if "." not in domain:
+		domain = f"{re.sub(r'[^a-z0-9-]+', '-', domain.lower()).strip('-') or 'site'}.invalid"
+	return f"till-{re.sub(r'[^a-z0-9]+', '-', terminal_id.lower()).strip('-')}@{domain}"
 
 
 def _taken(row):
@@ -404,7 +409,8 @@ def mint_till_key(enrol_token: str, terminal_id: str, pos_profile: str, request_
 	request_id = _text(request_id, "request_id")
 	label = _text(label, "label", 140, False) or terminal_id
 	if till_pin is not None and identity.pin_problem(till_pin):
-		fail("ValidationFailed", f"The PIN is not acceptable ({identity.pin_min()} to {identity.PIN_MAX} digits, not a repeated, counting or common pattern)", reason="pin_policy")
+		fail("ValidationFailed", f"The PIN is not acceptable ({identity.pin_min()} to {identity.PIN_MAX} digits, not a repeated, counting or common pattern)", reason="pin_policy",
+			min_length=identity.pin_min(), max_length=identity.PIN_MAX)
 	rhash = _request_hash(op="mint", terminal_id=terminal_id, pos_profile=pos_profile, label=label, has_pin=till_pin is not None)
 	_replayed("mint", request_id, manager, rhash)
 	n, oldest = _recent("kind='mint' and manager=%s", (manager,), MINT_WINDOW_S)

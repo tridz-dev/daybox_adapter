@@ -172,10 +172,10 @@ def must_change(user) -> bool:
 	return str(frappe.db.get_value(PIN_DT, user, "set_by") or "").startswith(RESET_MARK)
 
 
-def set_pin(user: str, pin: str, by: str | None = None, forced: bool = False):
+def set_pin(user: str, pin: str, by: str | None = None, forced: bool = False, via: str | None = None):
 	"""Store the PBKDF2 hash of ``pin`` for ``user`` (replaces any earlier one) and clear the failure tally. ``forced`` (a reset by
 	another person) marks the PIN as one the owner must replace at the next sign-in. Every live session of ``user`` ends
-	(``pin_changed``) and the in-flight attempt tally restarts (R2-04, R2-06)."""
+	(``pin_changed``) and the in-flight attempt tally restarts (R2-04, R2-06). ``via`` names the path in the audit event."""
 	problem = pin_problem(pin, user)
 	if problem:
 		fail("ValidationFailed", f"The PIN is not acceptable ({pin_min()} to {PIN_MAX} digits, not a repeated, counting or common pattern)",
@@ -190,7 +190,8 @@ def set_pin(user: str, pin: str, by: str | None = None, forced: bool = False):
 		d = frappe.get_doc({"doctype": PIN_DT, "user": user, **values})
 		d.flags.ignore_permissions = True
 		d.insert(ignore_permissions=True)
-	audit("pin.set", user=user, approver=by or frappe.session.user, details={"forced_change": True} if forced else None)
+	details = {**({"forced_change": True} if forced else {}), **({"via": via} if via else {})}
+	audit("pin.set", user=user, approver=by or frappe.session.user, details=details or None)
 	revoke_person(user, "pin_changed")
 	clear_attempts(user)
 

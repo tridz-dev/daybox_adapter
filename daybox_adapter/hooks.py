@@ -18,6 +18,9 @@ fixtures = [
 	{"dt": "Custom Field", "filters": [["module", "=", "DayBox Adapter"]]},
 ]
 
+# "Set DayBox PIN" on the User form (System Manager; api/pinadmin.py)
+doctype_js = {"User": "public/js/user.js"}
+
 after_install = "daybox_adapter.api.common.ensure_indexes"
 after_migrate = "daybox_adapter.api.common.ensure_indexes"
 

@@ -28,6 +28,7 @@ GUARDS = (
 	"require_cashier(",  # api user + roles + session token (common.require_cashier)
 	"_manager(",  # enrol token: hashed, unexpired, same IP, Enroller role (api/enrol.py)
 	"_own_terminal(",  # the till's own API user for that terminal (api/enrol.py; calls require_cashier)
+	"_require_system_manager(",  # desk PIN management: System Manager only (api/pinadmin.py)
 	'in (None, "Guest")',  # explicit guest refusal before an optional token path (enrol.rotate_till_key)
 )
 GUARD_LINES = 40

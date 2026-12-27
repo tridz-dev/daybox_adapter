@@ -306,6 +306,10 @@ class TestEnrol(unittest.TestCase):
 			self.refused("ProfileAccessDenied", E.mint_till_key, enrol_token=tok, terminal_id=self.newtid(), pos_profile=PROFILE2, request_id=uid())
 		self.assertEqual(self.reason(E.mint_till_key, enrol_token=tok, terminal_id="bad id!", pos_profile=PROFILE, request_id=uid()), "terminal_id")
 		self.assertEqual(self.reason(E.mint_till_key, enrol_token=tok, terminal_id=self.newtid(), pos_profile=PROFILE, request_id=uid(), till_pin="123456"), "pin_policy")
+		# the till words its refusal from the server's rule, so the two never disagree on the length
+		d = self.refused("ValidationFailed", E.mint_till_key, enrol_token=tok, terminal_id=self.newtid(), pos_profile=PROFILE,
+			request_id=uid(), till_pin="739204158").details
+		self.assertEqual((d["reason"], d["min_length"], d["max_length"]), ("pin_policy", identity.pin_min(), identity.PIN_MAX))
 
 	def test_duplicate_active_terminal_id_is_refused_without_the_user_name(self):
 		tok = self.token()

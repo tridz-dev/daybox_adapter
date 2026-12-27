@@ -206,6 +206,8 @@ RATE_LIMITS = {
 	# R4-09: per manager, called by enrol itself (the wrapper's own call would count every guest caller in one bucket, so
 	# this key is not a method name); each new till profile adds a Sales Invoice naming-series option
 	"till_profile_by_manager": (20, 3600),
+	# the desk "Set DayBox PIN" action, per System Manager (api/pinadmin.py)
+	"set_user_pin": (20, 60),
 }
 
 
@@ -289,12 +291,13 @@ def counter_delete_matching(raw_pattern):
 		store.delete(k)
 
 
-def throttle(method: str, user=None):
-	"""Per-user fixed-window limit on ``method`` (RateLimited, retryable after ``retry_after_s``). Never raises for a
-	method without a limit or when Redis is unreachable (the per-request locks still protect the data)."""
+def over_limit(method: str, user=None):
+	"""Count one call of ``method`` against the caller's fixed window; ``(limit, window_s, retry_after_s)`` when it is over,
+	else None. None too for a method without a limit and when Redis is unreachable (the per-request locks still protect
+	the data)."""
 	lim = _limits().get(method)
 	if not lim or lim[0] <= 0:
-		return
+		return None
 	limit, window = lim
 	user = user or frappe.session.user
 	bucket = int(time.time() // window)
@@ -302,9 +305,17 @@ def throttle(method: str, user=None):
 	try:
 		n = _bump(key, window + 1)
 	except Exception:  # noqa: BLE001
-		return
+		return None
 	if n > limit:
-		retry = max(1, int((bucket + 1) * window - time.time()) + 1)
+		return limit, window, max(1, int((bucket + 1) * window - time.time()) + 1)
+	return None
+
+
+def throttle(method: str, user=None):
+	"""Per-user fixed-window limit on ``method`` (RateLimited, retryable after ``retry_after_s``)."""
+	over = over_limit(method, user)
+	if over:
+		limit, window, retry = over
 		fail("RateLimited", "Too many requests; wait and retry", method=method, limit=limit, window_s=window, retry_after_s=retry)
 
 

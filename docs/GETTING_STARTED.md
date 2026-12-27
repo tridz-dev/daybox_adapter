@@ -26,6 +26,23 @@ the keyboard. Every sale goes straight into your ERPNext as a normal **Sales Inv
 > [!NOTE]
 > DayBox 0.9.0 is a **beta**. Try it on a test or training site before your real counter.
 
+## Why a native till?
+
+Browser-based POS screens carry a whole web browser with them. DayBox is a small native app, so it stays light on
+older counter PCs and through a long day of sales.
+
+| | DayBox | ERPNext POS in Chromium |
+|---|---:|---:|
+| Memory, ready to sell | **~150 MB** | ~500 MB |
+| Memory after 50 sales | **~150 MB** (+1 MB) | ~1 GB |
+| Item scanned to new total | **~20 ms** | ~100 ms |
+| App capped at 256 MB and half a CPU core | **kept selling** | POS screen did not load |
+| Download (Linux) | **19 MB**, no browser needed | 209 MB for Chromium |
+
+<sub>Measured December 2026 on one Linux server with software rendering, ERPNext 16.64, 301 items, the same POS
+Profile for both; memory is the total across all processes. The 256 MB test caps the app only, not the whole
+computer. Numbers on your hardware will differ. Method and raw data: available on request.</sub>
+
 ## The four steps
 
 | | Step | What you do | Time |
@@ -102,24 +119,17 @@ approval by default. A System Manager cannot sign in at the till as a cashier.
 ### 1.5 PINs
 
 Cashiers sign in with their username and a **6 to 8 digit PIN**. Easy PINs (`111111`, `123456` and the like) are
-refused. Hand each PIN over privately.
+refused.
 
-<details>
-<summary><b>Set a PIN from the bench console</b></summary>
+Set each one in ERPNext, signed in as a System Manager:
 
-```bash
-bench --site <your-site> console
-```
+1. Open the person's **User** record. Its DayBox role must be saved first.
+2. Press **Set DayBox PIN**, type the PIN twice and press **Save PIN**.
+3. Hand the PIN over privately. At the first sign-in the till asks them to choose their own.
 
-```python
-from getpass import getpass
-from daybox_adapter.api.identity import set_pin
-set_pin("cashier@example.com", getpass("PIN: "), by="Administrator")
-frappe.db.commit()
-```
-
-Run it again to reset a PIN. A desk screen for PINs is on the way.
-</details>
+> [!TIP]
+> To reset a PIN, do the same again; it also signs the person out of any till. The **DayBox PIN Status** report shows who
+> still needs one.
 
 <details>
 <summary><b>Optional: cash movement accounting and discount limits</b></summary>
