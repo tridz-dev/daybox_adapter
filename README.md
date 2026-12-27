@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/images/cover.png" alt="DayBox" width="100%"></p>
+
 # DayBox Adapter
 
 A Frappe app that lets the **DayBox** point-of-sale till work with **ERPNext v16**.
@@ -26,7 +28,7 @@ Ed25519 signature.
 
 ## Getting started
 
-Step-by-step setup with screenshots: [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
+**[Getting started with DayBox →](docs/GETTING_STARTED.md)** From an ERPNext site to your first closed shift in about 30 minutes, with screenshots.
 
 ## Help
 

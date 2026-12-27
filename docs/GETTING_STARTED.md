@@ -1,299 +1,313 @@
-# Getting started with DayBox
+<p align="center">
+  <img src="images/cover.png" alt="DayBox: the fast, keyboard-first point of sale for ERPNext" width="100%">
+</p>
 
-This guide is for a store owner or ERPNext administrator with an ERPNext v16 site. It takes you from an empty till to your first closed shift.
+<h1 align="center">Getting started with DayBox</h1>
 
-DayBox 0.9.0-beta.1 is a beta. Try it on a test or training site first.
+<p align="center">
+  <b>From an ERPNext site to your first closed shift, in about 30 minutes.</b><br>
+  <sub>⏱ ~30 min &nbsp;·&nbsp; 🧑‍💼 ERPNext admin &nbsp;·&nbsp; 💻 macOS 11 or later &nbsp;·&nbsp; 🧾 ERPNext v16</sub>
+</p>
 
-The screenshots show sample data. Your names, prices, currency and version numbers will differ.
+<p align="center">
+  <a href="https://github.com/tridz-dev/daybox_adapter/releases/latest"><b>⬇ Download DayBox for Mac</b></a>
+  &nbsp;·&nbsp;
+  <a href="#part-1--prepare-erpnext">Start the guide</a>
+  &nbsp;·&nbsp;
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
 
-## 1. What DayBox is
+---
 
-- A point of sale till app for macOS.
-- It talks to your ERPNext site through the `daybox_adapter` app, which you install on the site.
-- Sales are normal ERPNext Sales Invoices. Shifts are normal POS Opening and Closing Entries.
-- It works online only. If the till cannot reach ERPNext, it cannot take payments or close a shift.
+DayBox is a native till app for the shop counter. Cashiers scan, take cash, card or UPI, and close the day, all from
+the keyboard. Every sale goes straight into your ERPNext as a normal **Sales Invoice**, and every shift as a normal
+**POS Opening and Closing Entry**. Nothing to sync, nothing to reconcile later.
 
-Things to know before you start:
+> [!NOTE]
+> DayBox 0.9.0 is a **beta**. Try it on a test or training site before your real counter.
 
-- One currency. The screens are in English.
-- There is no card terminal integration. You key the amount on your card machine and type the approval code into the till.
-- You cannot return a sale without the original bill.
+## The four steps
 
-## 2. Install the adapter on your ERPNext site
+| | Step | What you do | Time |
+|:-:|---|---|:-:|
+| **1** | [Prepare ERPNext](#part-1--prepare-erpnext) | Install the adapter app, add payment modes, a POS Profile and your cashiers | ~15 min |
+| **2** | [Install the till](#part-2--install-the-till) | Download the Mac app and drag it to Applications | ~3 min |
+| **3** | [Connect the till](#part-3--connect-the-till) | A four-screen setup links the till to your site | ~5 min |
+| **4** | [Sell and close](#part-4--your-first-sale) | Open a shift, ring a sale, close the day | ~5 min |
 
-You need:
+**You will need:** an ERPNext v16 site on HTTPS, command-line access to its bench (on Frappe Cloud: a private bench),
+a Mac with macOS 11 or later, and an ERPNext user with the System Manager role.
 
-- Frappe v16 and ERPNext v16, on MariaDB.
-- Command line access to the bench.
-- On Frappe Cloud, a private bench. Custom apps cannot be added to shared benches.
+---
 
-Back up your site first. Then, from the bench folder:
+## Part 1 · Prepare ERPNext
 
-1. Get the app:
+### 1.1 Install the adapter
 
-   ```
-   bench get-app https://github.com/tridz-dev/daybox_adapter
-   ```
+The adapter is a small Frappe app. It is what the till talks to. Back up your site, then from the bench folder:
 
-2. Install it on your site and migrate:
+```bash
+bench get-app https://github.com/tridz-dev/daybox_adapter
+bench --site <your-site> install-app daybox_adapter
+bench --site <your-site> migrate
+bench --site <your-site> enable-scheduler
+bench --site <your-site> set-config developer_mode 0
+bench restart
+```
 
-   ```
-   bench --site <site> install-app daybox_adapter
-   bench --site <site> migrate
-   ```
+> [!TIP]
+> **Check it worked.** Signed in as an administrator, open
+> `https://<your-site>/api/method/daybox_adapter.api.session.health`.
+> You should see `"ok": true` and `"api_level": 7`. Fix anything listed under `config_warnings`.
 
-3. Turn on the scheduler and turn off developer mode. With developer mode on, typed PINs can end up in the Error Log.
+> [!IMPORTANT]
+> Keep **developer mode off** (also in `common_site_config.json`). With it on, typed PINs can end up in the Error Log.
 
-   ```
-   bench --site <site> enable-scheduler
-   bench --site <site> set-config developer_mode 0
-   ```
+### 1.2 Payment modes
 
-   Also check that `developer_mode` is not set in `common_site_config.json`.
+In **POS Settings**, set **Invoice Type** to **Sales Invoice**. Then check the type of each **Mode of Payment**.
+DayBox uses the type to know how to treat it:
 
-4. Restart:
+| Mode of Payment | Type | |
+|---|---|---|
+| Cash | **Cash** | |
+| Card | **Bank** | |
+| UPI | **Phone** | only if you take UPI. Never *Bank*, or it is treated as a card |
 
-   ```
-   bench restart
-   ```
+Give each one a default account for your company, a separate account for each.
 
-5. Check the adapter. Sign in to your site as an administrator, then open:
+### 1.3 A POS Profile for each till
 
-   ```
-   https://<your-site>/api/method/daybox_adapter.api.session.health
-   ```
+- [ ] Company, warehouse, price list, walk-in customer, tax template, write-off account and cost center
+- [ ] Payment methods added, **Cash** as default
+- [ ] **Update Stock** on
+- [ ] Its own Sales Invoice series in **DayBox Naming Series** (add it to the Sales Invoice series in *Document Naming Settings* first; a shift will not open without it)
+- [ ] Every cashier and supervisor under **Applicable for Users** (if nobody is listed, nobody can sell)
 
-   Look for `"ok": true`, `"api_level": 7` and `"adapter_version": "0.9.0-beta.1"`. As an administrator you also see `config_warnings`. Fix anything listed there.
+Every item you sell needs a price in that price list and stock in that warehouse.
 
-   If `ok` is false, run `bench --site <site> migrate` again and restart.
+### 1.4 People and roles
 
-Your site must use HTTPS with a trusted certificate.
-
-## 3. Prepare ERPNext
-
-### 3.1 POS Settings
-
-Set **Invoice Type** to **Sales Invoice**. DayBox does not work with POS Invoice mode.
-
-### 3.2 Modes of Payment
-
-| Mode of Payment | Type |
-|---|---|
-| Cash | Cash |
-| Card | Bank |
-| UPI (only if you take it) | Phone |
-
-Do not set UPI to type Bank. It would be treated as a card.
-
-Give each mode a default account for your company. Use separate accounts for cash, card and UPI.
-
-### 3.3 POS Profile
-
-Make one POS Profile for each till.
-
-1. Set the company, warehouse, price list, walk-in customer, tax template, write-off account and cost center.
-2. Add the payment methods. Make Cash the default.
-3. Turn on **Update Stock**.
-4. Give the profile its own Sales Invoice series. First add the series to the Sales Invoice naming series (in **Document Naming Settings**). Then enter it in the profile's **DayBox Naming Series** field. A shift will not open without it.
-5. Under **Applicable for Users**, add every cashier and supervisor. If nobody is listed, nobody can sell.
-
-Every item you sell needs a price in the profile's price list and stock in its warehouse.
-
-### 3.4 Users and roles
-
-Make one ERPNext user for each person. Do not share users.
+One ERPNext user per person, never shared.
 
 | Person | Role |
 |---|---|
-| Cashier | DayBox Cashier |
-| Supervisor | DayBox Supervisor |
-| Whoever sets up tills | DayBox Enroller (or System Manager) |
+| 🧑 Cashier | **DayBox Cashier** |
+| 🧑‍💼 Supervisor | **DayBox Supervisor** |
+| 🔧 Whoever sets up tills | **DayBox Enroller** (or System Manager) |
 
-- A user with the System Manager role cannot sign in as a cashier or supervisor.
-- The person who sets up tills needs a password. Two-factor sign-in does not work on the till's setup screen.
-- You need at least one supervisor besides the cashier. By default every cash in or out, and every refund above 500.00, needs a second person to approve it.
+Add at least one supervisor besides the cashier: cash in and out, and refunds above 500.00, need a second person's
+approval by default. A System Manager cannot sign in at the till as a cashier.
 
-### 3.5 PINs
+### 1.5 PINs
 
-Cashiers and supervisors sign in with their ERPNext username and a PIN. A PIN is 6 to 8 digits. Repeated digits, counting runs such as 123456, and other common patterns are refused.
+Cashiers sign in with their username and a **6 to 8 digit PIN**. Easy PINs (`111111`, `123456` and the like) are
+refused. Hand each PIN over privately.
 
-There is no desk screen for PINs yet. Set each one from the bench console:
+<details>
+<summary><b>Set a PIN from the bench console</b></summary>
 
+```bash
+bench --site <your-site> console
 ```
-bench --site <site> console
-```
 
-```
+```python
 from getpass import getpass
 from daybox_adapter.api.identity import set_pin
 set_pin("cashier@example.com", getpass("PIN: "), by="Administrator")
 frappe.db.commit()
 ```
 
-Give each person their PIN privately. To reset a PIN, run the same commands again.
+Run it again to reset a PIN. A desk screen for PINs is on the way.
+</details>
 
-### 3.6 Optional settings
+<details>
+<summary><b>Optional: cash movement accounting and discount limits</b></summary>
 
-- **Cash in and out accounting:** to post a journal for cash movements, set an account: `bench --site <site> set-config daybox_cash_movement_account "<Account name>"`, then `bench restart`. Without it, no journal is posted.
-- **Discount and approval limits:** set them per store in the POS Profile's **DayBox Limits** field (JSON). By default a cashier can discount up to 10 percent.
+- **Cash in and out journals:** `bench --site <your-site> set-config daybox_cash_movement_account "<Account>"`, then `bench restart`. Without it, no journal is posted.
+- **Discount and approval limits:** per store, in the POS Profile's **DayBox Limits** field (JSON). By default a cashier can discount up to 10%.
+</details>
 
-## 4. Install the till on macOS
+---
 
-You need macOS 11 or later (Apple silicon or Intel).
+## Part 2 · Install the till
 
-1. Open the [Releases page](https://github.com/tridz-dev/daybox_adapter/releases).
-2. Download `DayBox-0.9.0-beta.1-universal.dmg` (or the `.pkg`).
-3. Open the dmg and drag **DayBox** to **Applications**. With the `.pkg`, run it and follow the steps.
+1. Download **`DayBox-0.9.0-beta.1-universal.dmg`** from the
+   [Releases page](https://github.com/tridz-dev/daybox_adapter/releases/latest).
+2. Open it and drag **DayBox** onto **Applications**. (Prefer an installer? Use the `.pkg`.)
 
-The app is signed with an Apple Developer ID and notarized by Apple.
+The app is signed with Apple Developer ID and notarised by Apple, so it opens without warnings on Apple silicon and
+Intel Macs.
 
-Before you open it, create the settings folder. Run this in Terminal while signed in as the Mac user who will run the till. It asks for an administrator password.
+> [!IMPORTANT]
+> **One-time step before the first start.** In Terminal, as the Mac user who will run the till:
+>
+> ```bash
+> sudo install -d -m 700 -o "$USER" -g staff "/Library/Application Support/DayBox"
+> echo "DAYBOX_PAYMENT_MODE=manual" >> "/Library/Application Support/DayBox/daybox.env"
+> chmod 600 "/Library/Application Support/DayBox/daybox.env"
+> ```
+>
+> This creates the settings folder and tells the till you key card and UPI amounts on your own terminal.
 
-```
-sudo install -d -m 700 -o "$USER" -g staff "/Library/Application Support/DayBox"
-```
+---
 
-Then tell the till that you type card and UPI details by hand:
+## Part 3 · Connect the till
 
-```
-echo "DAYBOX_PAYMENT_MODE=manual" >> "/Library/Application Support/DayBox/daybox.env"
-chmod 600 "/Library/Application Support/DayBox/daybox.env"
-```
+Open DayBox. A new till starts a short setup. It takes four screens:
 
-## 5. First run
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="images/01-setup-server.png" alt="Setup step 1: server address"><br>
+      <b>① Your site address</b><br>
+      <sub>For example <code>https://erp.myshop.com</code>. Leave <i>Site</i> empty.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="images/02-setup-manager-sign-in.png" alt="Setup step 2: manager sign-in"><br>
+      <b>② A manager signs in once</b><br>
+      <sub>A DayBox Enroller or System Manager. The password is not kept.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="images/03-setup-counter.png" alt="Setup step 3: choose the counter"><br>
+      <b>③ Pick the counter</b><br>
+      <sub>Choose the POS Profile and a unique till id such as <code>T1</code>. Leave <i>Till PIN</i> empty.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="images/04-setup-connection-test.png" alt="Setup step 4: connection test"><br>
+      <b>④ Connection test</b><br>
+      <sub>Every line should say PASS. Then test any printer or drawer, or skip.</sub>
+    </td>
+  </tr>
+</table>
 
-### 5.1 Set up the till
+The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox Terminal** record for it.
 
-Open DayBox. A new till opens the setup wizard.
+---
 
-1. Enter your site address, for example `https://erp.myshop.com`. Leave **Site** empty unless you were told otherwise.
+## Part 4 · Your first sale
 
-   ![Setup step 1: server address](images/01-setup-server.png)
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="images/05-cashier-sign-in.png" alt="Cashier sign-in"><br>
+      <b>Sign in</b><br>
+      <sub>Username <kbd>Enter</kbd>, PIN <kbd>Enter</kbd>.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <img src="images/06-open-shift.png" alt="Open shift"><br>
+      <b>Open the shift</b><br>
+      <sub>Count the float in the drawer, type it, <kbd>Enter</kbd>.</sub>
+    </td>
+  </tr>
+</table>
 
-2. Sign in with a user who has the DayBox Enroller or System Manager role. The password is not saved.
+**Ring it up.** Scan an item, or press <kbd>F2</kbd> to search. Press <kbd>F10</kbd> to pay.
 
-   ![Setup step 2: manager sign-in](images/02-setup-manager-sign-in.png)
+<img src="images/07-sale.png" alt="Sale screen" width="100%">
 
-3. Choose the POS Profile for this counter. Give the till a unique terminal id, such as `T1`. Leave **Till PIN** empty. Press **Enter** to save and test.
+**Take the payment.**
 
-   ![Setup step 3: choose the counter](images/03-setup-counter.png)
+| Pay by | Keys | What to do |
+|---|---|---|
+| 💵 Cash | <kbd>Ctrl</kbd>+<kbd>1</kbd> | Type the amount received, <kbd>Enter</kbd>, give the change shown |
+| 💳 Card | <kbd>Ctrl</kbd>+<kbd>2</kbd> | <kbd>Enter</kbd>, key the same amount on the card machine, then type the approval code from the slip. Never the card number |
+| 📱 UPI | <kbd>Ctrl</kbd>+<kbd>3</kbd> | Type the amount, <kbd>Enter</kbd>; when the customer's app shows success, type the transaction ID |
 
-4. Wait for the connection test. Every line should say PASS.
+<img src="images/08-payment.png" alt="Payment screen" width="100%">
 
-   ![Setup step 4: connection test](images/04-setup-connection-test.png)
+**Done.** The bill is saved in ERPNext. <kbd>Enter</kbd> starts the next one, <kbd>Ctrl</kbd>+<kbd>P</kbd> reprints.
 
-5. The last step tests hardware. You can skip devices you do not have.
+<img src="images/09-sale-done.png" alt="Sale complete" width="100%">
 
-The till now has its own key, stored in the macOS keychain. In ERPNext you will see a **DayBox Terminal** record for it.
+> [!WARNING]
+> If the till says *Checking with ERPNext*, or a receipt does not print, **don't ring the sale again**. Press
+> <kbd>F9</kbd> to check, or <kbd>Ctrl</kbd>+<kbd>P</kbd> to reprint.
 
-### 5.2 Sign in
+<sub>The red TRAINING banner appears only on tills marked as training.</sub>
 
-Type your username and press **Enter**. Type your PIN and press **Enter**.
+### Close the day
 
-![Cashier sign-in](images/05-cashier-sign-in.png)
+1. Finish or recall any held bills (<kbd>F6</kbd>).
+2. <kbd>Ctrl</kbd>+<kbd>M</kbd>, then <kbd>C</kbd>.
+3. Count the drawer and type the total. The expected amount stays hidden until you have counted.
+4. Type the card machine's batch total and the UPI statement total if asked.
+5. <kbd>Enter</kbd>. If something does not match, a supervisor picks a reason and confirms with their PIN.
 
-### 5.3 Open a shift
+<img src="images/10-close-shift.png" alt="Close shift" width="100%">
 
-Count the cash float in the drawer. Type the amount and press **Enter**. If your store uses an opening checklist, tick it.
+🎉 **That's it.** Your first shift is closed and booked in ERPNext.
 
-![Open shift](images/06-open-shift.png)
+---
 
-### 5.4 Make your first sale
+## Keyboard cheat sheet
 
-1. Scan an item, or press **F2** and search for it.
-2. Press **F10** to pay.
+| Key | Action | Key | Action |
+|---|---|---|---|
+| <kbd>Ctrl</kbd>+<kbd>K</kbd> | Find any command | <kbd>F4</kbd> | Add a customer |
+| <kbd>Ctrl</kbd>+<kbd>M</kbd> | Menu (<kbd>?</kbd> lists keys) | <kbd>Ctrl</kbd>+<kbd>H</kbd> | Hold the bill |
+| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Lock the till | <kbd>F6</kbd> | Recall held bills |
+| <kbd>F7</kbd> / <kbd>F8</kbd> | Line / bill discount | <kbd>Ctrl</kbd>+<kbd>B</kbd> | Find a bill (<kbd>Ctrl</kbd>+<kbd>U</kbd> to return it) |
+| <kbd>F10</kbd> | Pay | <kbd>Esc</kbd> | Back or cancel |
 
-   ![Sale screen](images/07-sale.png)
+The till locks itself after 3 idle minutes. The cashier's PIN unlocks it, and the bill is still there.
 
-3. Choose the payment type:
-   - **Cash** (**Ctrl+1**): type the amount received and press **Enter**. Give the change shown.
-   - **Card** (**Ctrl+2**): press **Enter**, then key the same amount on the card machine. After it says approved, type the approval code from the slip and press **Enter**. Never type the card number.
-   - **UPI** (**Ctrl+3**): type the amount and press **Enter**. After the customer's app shows success, type the transaction ID and press **Enter**.
+## Using DayBox next to ERPNext's own POS
 
-   ![Payment screen](images/08-payment.png)
+They can share one site.
 
-4. Check the result, then press **Enter** for the next bill. **Ctrl+P** reprints the receipt.
-
-   ![Sale complete](images/09-sale-done.png)
-
-If the till says "Checking with ERPNext", or a receipt does not print, **do not ring the sale again**. Press **F9** to check, or **Ctrl+P** to reprint.
-
-The red TRAINING banner in some screenshots appears only when a till is marked as training.
-
-### 5.5 Close the shift
-
-1. Finish or recall any held bills (**F6** shows them).
-2. Press **Ctrl+M**, then **C**.
-3. Count the drawer and type the total. The expected amount is not shown until you have counted.
-4. If you took card or UPI payments, type the card machine's batch total and the UPI statement total when asked.
-5. Press **Enter** and follow the steps. If the amounts do not match, a supervisor picks a reason and enters their PIN.
-
-![Close shift](images/10-close-shift.png)
-
-### 5.6 Useful keys
-
-| Key | What it does |
-|---|---|
-| Ctrl+K | Find any command |
-| Ctrl+M | Menu (then **?** for the key list) |
-| Ctrl+L | Lock the till |
-| F4 | Add a customer |
-| Ctrl+H | Hold the bill |
-| F6 | Recall held bills |
-| F7 / F8 | Line discount / bill discount |
-| Ctrl+B | Find a bill (then **Ctrl+U** to return it) |
-| Esc | Back or cancel |
-
-The till locks itself after 3 minutes without use. Your PIN unlocks it and your bill is still there.
-
-## 6. Using DayBox next to ERPNext's own POS
-
-You can use both on one site.
-
-- **POS Settings** must stay on **Sales Invoice**. This applies to the whole site, including any other POS app.
-- Use different POS Profiles if both run at the same time. A profile can have only one open shift.
-- A person can have only one open shift on the whole site, in either app. Close one before opening the other.
+- **POS Settings** stays on **Sales Invoice** for the whole site.
+- Use **different POS Profiles** if both run at the same time; a profile has one open shift at a time.
+- A **person** has one open shift across the site, in either app.
 - To move a counter to DayBox, close its ERPNext POS shift first. To move back, close the DayBox shift first.
 
-## 7. Troubleshooting
+## Good to know
 
-### Test the connection
+- One currency per till. Screens are in English.
+- Online only: if the till cannot reach ERPNext, it cannot take payments or close a shift.
+- Card terminals are not connected yet: you key the amount on the terminal and type the approval code.
+- Returns start from the original bill.
 
-Run this in Terminal:
+---
 
-```
+## Troubleshooting
+
+**Test the connection** from Terminal:
+
+```bash
 /Applications/DayBox.app/Contents/MacOS/daybox-app config test
+/Applications/DayBox.app/Contents/MacOS/daybox-app config show --origin   # which settings are in use
 ```
 
-It checks the address, secure connection, adapter version, till key and POS Profile. The POS Profile check is skipped until a cashier has signed in.
+<details>
+<summary><b>Common problems and fixes</b></summary>
 
-To see the settings the till is using:
-
-```
-/Applications/DayBox.app/Contents/MacOS/daybox-app config show --origin
-```
-
-### Common problems
-
-| What you see | What to do |
+| You see | Fix |
 |---|---|
-| Setup says the sign-in failed | Check the password. Two-factor accounts are not supported. After 5 failed tries, wait 15 minutes. |
-| "This account cannot enrol tills" | Give the user the DayBox Enroller role. |
-| Setup cannot save the settings | Create the settings folder as in section 4. |
-| The server name does not resolve, or the connection fails | Check the address and the internet connection. |
-| Certificate error | Use HTTPS with a certificate the Mac trusts. |
-| The key is refused | Run setup again to issue a new key. |
-| POS Profile permission problem | Add the user under **Applicable for Users** on the POS Profile. |
-| Adapter too old or too new | Update the adapter or the till so the versions match. |
-| Sales are refused with an invoice mode error | Set POS Settings to **Sales Invoice**. |
-| The shift will not open: already open | Close the open shift for that profile or person, in DayBox or in ERPNext. |
-| The shift will not open: naming series | Set **DayBox Naming Series** on the POS Profile. |
-| Sign-in is refused | Check the username and PIN, the DayBox role, and that the user does not have System Manager. Reset the PIN if needed. |
-| "Cannot reach ERPNext" | Wait and retry. You cannot take payments until the connection is back. |
-| You changed a `daybox_` setting and nothing happened | Run `bench restart`. |
+| Setup sign-in fails | Check the password. Two-factor accounts are not supported. After 5 tries, wait 15 minutes |
+| "This account cannot enrol tills" | Give the user the **DayBox Enroller** role |
+| Setup cannot save settings | Do the one-time step in [Part 2](#part-2--install-the-till) |
+| Name does not resolve / cannot connect | Check the address and the internet connection |
+| Certificate error | Use HTTPS with a certificate the Mac trusts |
+| Key refused | Run setup again to issue a new key |
+| POS Profile permission problem | Add the user under **Applicable for Users** |
+| Adapter too old or too new | Update the adapter or the till so they match |
+| Invoice mode error on sale | Set POS Settings to **Sales Invoice** |
+| Shift will not open: already open | Close the open shift for that profile or person |
+| Shift will not open: naming series | Set **DayBox Naming Series** on the POS Profile |
+| Sign-in refused | Check username, PIN and role; the user must not have System Manager. Reset the PIN if needed |
+| "Cannot reach ERPNext" | Wait and retry; payments resume when the connection is back |
+| A `daybox_` setting changed nothing | `bench restart` |
+</details>
 
-### Get help
+## Get help
 
-Open an issue at [github.com/tridz-dev/daybox_adapter/issues](https://github.com/tridz-dev/daybox_adapter/issues).
+Open an issue at **[github.com/tridz-dev/daybox_adapter/issues](https://github.com/tridz-dev/daybox_adapter/issues)**
+with your DayBox and ERPNext versions and the message you see.
 
-Include the DayBox version, your ERPNext version and the message you see. Issues are public: never post PINs, passwords, API keys, customer data or your site address.
+> [!CAUTION]
+> Issues are public. Never post PINs, passwords, API keys, customer data or your site address.
+
+<p align="center"><sub>Made by <a href="https://tridz.com">Tridz Technologies</a> · Adapter licensed GPL-3.0</sub></p>
