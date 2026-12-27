@@ -20,6 +20,10 @@ bench restart
 
 Frappe Cloud: custom apps need a private bench.
 
+## Try it without an ERPNext site
+
+A local demo server (ERPNext v16, this adapter and demo data) runs with Docker: see [docker/README.md](docker/README.md).
+
 ## Get the till app
 
 Download the signed and notarised macOS installer (`.dmg` or `.pkg`) from

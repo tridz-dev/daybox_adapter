@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# Local DayBox demo: ERPNext v16 + daybox_adapter + demo data. Modelled on frappe_docker's pwd.yml. See README.md.
+# Not for production: fixed database password, plain http, published on this computer only.
+# Runs the published image, so this file alone is enough. To build the image from a checkout, add docker-compose.build.yml.
+name: daybox-demo
+
+x-app: &app
+  image: ${DAYBOX_DEMO_IMAGE:-ghcr.io/tridz-dev/daybox-demo:0.9.0-beta.1}
+  restart: on-failure
+
+x-volumes: &volumes
+  - sites:/home/frappe/frappe-bench/sites
+  - logs:/home/frappe/frappe-bench/logs
+
+x-after-site: &after-site
+  create-site:
+    condition: service_completed_successfully
+
+services:
+  db:
+    image: mariadb:11.8
+    restart: on-failure
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --innodb-snapshot-isolation=OFF
+    environment:
+      # reachable only inside the compose network
+      MARIADB_ROOT_PASSWORD: daybox-demo-db
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 5s
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  redis-cache:
+    image: redis:6.2-alpine
+    restart: on-failure
+
+  redis-queue:
+    image: redis:6.2-alpine
+    restart: on-failure
+    volumes:
+      - redis-queue-data:/data
+
+  # one-shot: writes the bench config, creates and seeds the site on the first start, migrates on later ones
+  create-site:
+    <<: *app
+    restart: "no"
+    command: ["bash", "/opt/daybox/create-site.sh"]
+    environment:
+      DB_ROOT_PASSWORD: daybox-demo-db
+      DAYBOX_DEMO_PORT: ${DAYBOX_DEMO_PORT:-8080}
+      DAYBOX_DEMO_ADMIN_PASSWORD: ${DAYBOX_DEMO_ADMIN_PASSWORD:-}
+      DAYBOX_DEMO_MANAGER_PASSWORD: ${DAYBOX_DEMO_MANAGER_PASSWORD:-}
+      DAYBOX_DEMO_CASHIER_PIN: ${DAYBOX_DEMO_CASHIER_PIN:-}
+      DAYBOX_DEMO_SUPERVISOR_PIN: ${DAYBOX_DEMO_SUPERVISOR_PIN:-}
+    volumes: *volumes
+    depends_on:
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
+
+  # one-shot: copies the sign-in details to demo.env in the host folder DAYBOX_DEMO_CREDENTIALS_DIR (default ./credentials),
+  # owned by the owner of that folder
+  credentials:
+    <<: *app
+    restart: "no"
+    user: root
+    network_mode: none
+    entrypoint: ["bash", "/opt/daybox/export-credentials.sh"]
+    volumes:
+      - sites:/home/frappe/frappe-bench/sites:ro
+      - type: bind
+        source: ${DAYBOX_DEMO_CREDENTIALS_DIR:-./credentials}
+        target: /credentials
+        bind:
+          create_host_path: true
+    depends_on: *after-site
+
+  backend:
+    <<: *app
+    volumes: *volumes
+    depends_on: *after-site
+
+  frontend:
+    <<: *app
+    command: ["nginx-entrypoint.sh"]
+    stop_signal: SIGQUIT
+    stop_grace_period: 10s
+    environment:
+      BACKEND: backend:8000
+      SOCKETIO: websocket:9000
+      FRAPPE_SITE_NAME_HEADER: daybox-demo.localhost  # the site create-site.sh makes
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+      PROXY_READ_TIMEOUT: "120"
+      CLIENT_MAX_BODY_SIZE: 50m
+    ports:
+      # keep 127.0.0.1: the image treats every client as local (see Dockerfile)
+      - "127.0.0.1:${DAYBOX_DEMO_PORT:-8080}:8080"
+    volumes: *volumes
+    healthcheck:
+      test: ["CMD", "bash", "/opt/daybox/healthcheck.sh"]
+      start_period: 30s
+      interval: 5s
+      timeout: 10s
+      retries: 36
+    depends_on:
+      create-site:
+        condition: service_completed_successfully
+      credentials:
+        condition: service_completed_successfully
+      backend:
+        condition: service_started
+      websocket:
+        condition: service_healthy
+
+  websocket:
+    <<: *app
+    command: ["node", "/home/frappe/frappe-bench/apps/frappe/socketio.js"]
+    environment:
+      BACKEND: backend:8000
+    volumes: *volumes
+    healthcheck:
+      test: ["CMD", "wait-for-it", "-q", "-t", "3", "127.0.0.1:9000"]
+      start_period: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    depends_on: *after-site
+
+  queue:
+    <<: *app
+    command: ["bench", "worker", "--queue", "long,default,short"]
+    volumes: *volumes
+    depends_on: *after-site
+
+  scheduler:
+    <<: *app
+    command: ["bench", "schedule"]
+    volumes: *volumes
+    depends_on: *after-site
+
+volumes:
+  sites:
+  logs:
+  db-data:
+  redis-queue-data:

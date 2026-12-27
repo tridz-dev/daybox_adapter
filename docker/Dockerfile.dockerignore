@@ -1,0 +1,9 @@
+# only what the Dockerfile copies
+*
+!pyproject.toml
+!license.txt
+!README.md
+!daybox_adapter
+!docker/scripts
+**/__pycache__
+**/.ruff_cache
