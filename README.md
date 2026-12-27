@@ -6,6 +6,10 @@ A Frappe app that lets the **DayBox** point-of-sale till work with **ERPNext v16
 DayBox is a native desktop POS (macOS today) that sells, takes payments and closes shifts live against your ERPNext site;
 this app is the server side it talks to. Sales land as normal ERPNext Sales Invoices, POS Opening and Closing Entries.
 
+<p align="center"><img src="docs/images/why-native.png" alt="Why a native till: about 150 MB ready to sell versus about 500 MB for a browser POS; plus 1 MB after 50 sales versus about 1 GB; about 20 ms scan to total versus about 100 ms; kept selling at 256 MB and half a CPU core where the browser POS did not load" width="100%"></p>
+
+<p align="center"><img src="docs/images/b-07-sale.png" alt="DayBox sale screen" width="49%"> <img src="docs/images/b-09-sale-done.png" alt="DayBox sale complete" width="49%"></p>
+
 - ERPNext / Frappe: v16
 - Licence: GPL-3.0 (this adapter). The DayBox till app is a separate download (see Releases).
 
