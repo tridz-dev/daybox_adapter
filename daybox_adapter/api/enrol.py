@@ -8,13 +8,13 @@ Design points the code relies on:
   its login-attempt throttle) on a detached ``LoginManager``: no session row, no ``sid`` cookie. It answers with an enrol token
   (random 32 bytes, kept as a SHA-256 digest in ``DayBox Enrolment``), valid 10 minutes, bound to the manager and the caller's IP.
 * Every later manager call carries ``enrol_token`` in the JSON body. Every method is POST only and refuses form content types.
-* The till user is the till's identity. Its cashiers sign in on that till with the PIN given to ``mint_till_key`` (``till_pin``):
-  the Frappe user is the till, the PIN is the shop's till PIN, the person is named by the till's own cashier screen.
+* The till user is the till's identity and has no PIN: each person signs in on that till with their own username and PIN
+  (``session.session_start`` with ``cashier``).
 * The API secret is returned ONCE, in the response of the request that creates it, and is never stored anywhere in clear
   (Frappe keeps it encrypted in ``__Auth``). The mint row is committed with the work, so ``delivered`` is true the moment the
   request commits; a replay of a committed ``request_id`` is ``secret_already_delivered`` (same body) or
   ``IdempotencyKeyReused`` (other body); a request that failed before its commit left no row and is simply run again. A till
-  that lost the response rotates (``rotate_till_key`` with a fresh enrol token). The request hash never covers the PIN.
+  that lost the response rotates (``rotate_till_key`` with a fresh enrol token).
 * Rotation keeps the API key and replaces the secret. Frappe v16 checks an API key and secret in ``validate_auth_via_api_keys``
   and raises ``AuthenticationError`` on a mismatch BEFORE ``validate_auth_via_hooks`` runs, so an ``auth_hooks`` entry can never
   accept a previous secret: the overlap window is 0 s and the old secret stops working at once.
@@ -400,7 +400,7 @@ def _request_hash(**body) -> str:
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @common.api
-def mint_till_key(enrol_token: str, terminal_id: str, pos_profile: str, request_id: str, label: str | None = None, till_pin: str | None = None):
+def mint_till_key(enrol_token: str, terminal_id: str, pos_profile: str, request_id: str, label: str | None = None):
 	"""Create the till user, its terminal row and its API key. The secret is in this response only."""
 	_wire()
 	manager = _manager(enrol_token)
@@ -408,10 +408,7 @@ def mint_till_key(enrol_token: str, terminal_id: str, pos_profile: str, request_
 	pos_profile = _text(pos_profile, "pos_profile")
 	request_id = _text(request_id, "request_id")
 	label = _text(label, "label", 140, False) or terminal_id
-	if till_pin is not None and identity.pin_problem(till_pin):
-		fail("ValidationFailed", f"The PIN is not acceptable ({identity.pin_min()} to {identity.PIN_MAX} digits, not a repeated, counting or common pattern)", reason="pin_policy",
-			min_length=identity.pin_min(), max_length=identity.PIN_MAX)
-	rhash = _request_hash(op="mint", terminal_id=terminal_id, pos_profile=pos_profile, label=label, has_pin=till_pin is not None)
+	rhash = _request_hash(op="mint", terminal_id=terminal_id, pos_profile=pos_profile, label=label)
 	_replayed("mint", request_id, manager, rhash)
 	n, oldest = _recent("kind='mint' and manager=%s", (manager,), MINT_WINDOW_S)
 	_limited("mint_rate_limited", n, MINT_MAX, oldest, MINT_WINDOW_S, user=manager)
@@ -452,8 +449,6 @@ def mint_till_key(enrol_token: str, terminal_id: str, pos_profile: str, request_
 
 			update_password(email, pw)  # a fresh random password; setting new_password on a save would send the user a mail
 		assigned = _assign(pos_profile, email)
-		if till_pin is not None:
-			identity.set_pin(email, till_pin, by=manager)
 		minted = now_datetime()
 		key_id = u.api_key[:8]
 		t = frappe.get_doc({"doctype": TERM, "terminal_id": terminal_id, "label": label, "pos_profile": pos_profile, "till_user": email,
@@ -462,7 +457,7 @@ def mint_till_key(enrol_token: str, terminal_id: str, pos_profile: str, request_
 		t.insert(ignore_permissions=True)
 		_new(kind="mint", manager=manager, ip=_ip(), request_id=request_id, request_hash=rhash, terminal_id=terminal_id, delivered=1)
 		identity.audit("enrol.minted", user=manager, terminal_id=terminal_id, pos_profile=pos_profile, request_id=request_id,
-			details={"key_id": key_id, "till_user": email, "profile_assigned": assigned, "pin_set": till_pin is not None})
+			details={"key_id": key_id, "till_user": email, "profile_assigned": assigned})
 		frappe.db.commit()
 	finally:
 		common.release_lock(lock)

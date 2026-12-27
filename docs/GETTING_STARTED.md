@@ -149,11 +149,11 @@ payments by hand (card terminals are not connected yet).
 
 Open DayBox. A new till starts a short setup of four screens:
 
-<p align="center"><img src="images/b-setup.png" alt="Till setup in four screens. 1, your site address, for example https://erp.myshop.com, with Site left empty. 2, a DayBox Enroller or System Manager signs in once; the password is not kept. 3, pick the POS Profile and a unique till id such as T1, with Till PIN left empty. 4, the connection test: every line should say PASS." width="100%"></p>
+<p align="center"><img src="images/b-setup.png" alt="Till setup in four screens. 1, your site address, for example https://erp.myshop.com, with Site left empty. 2, a DayBox Enroller or System Manager signs in once; the password is not kept. 3, pick the POS Profile and a unique till id such as T1. 4, the connection test: every line should say PASS." width="100%"></p>
 
 1. **Your site address**, for example `https://erp.myshop.com`. Leave *Site* empty.
 2. **A manager signs in once:** a DayBox Enroller or System Manager. The password is not kept.
-3. **Pick the counter:** the POS Profile and a unique till id such as `T1`. Leave *Till PIN* empty.
+3. **Pick the counter:** the POS Profile and a unique till id such as `T1`.
    On a training or staging site, also tick the box that says so; the till then shows a banner while you sell.
 4. **Connection test:** every line should say PASS. Then test any printer or drawer, or skip.
 

@@ -229,7 +229,7 @@ class TestSecurity(unittest.TestCase):
 		frappe.local.request_ip = IP
 		try:
 			tok = E.start(usr=MGR, pwd=PWD, terminal_id=T_E2E)["enrol_token"]
-			minted = E.mint_till_key(enrol_token=tok, terminal_id=T_E2E, pos_profile=PROFILE, request_id=uid(), till_pin=PIN)
+			minted = E.mint_till_key(enrol_token=tok, terminal_id=T_E2E, pos_profile=PROFILE, request_id=uid())
 			till = minted["user"]
 			self.assertEqual(key_auth(minted["api_key"], minted["api_secret"]), till)
 			self.start(till, T_E2E, PROFILE, PIN)

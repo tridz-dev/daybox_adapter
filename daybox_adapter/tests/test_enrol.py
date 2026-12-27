@@ -31,7 +31,7 @@ SUPV = "daybox.enrol.sup@dbxr.test"
 ROLEM = "daybox.enrol.role@dbxr.test"  # an enroller whose role is removed in a test
 USERS = {MGR: ["DayBox Enroller"], NONE: ["DayBox Cashier"], SYSM: ["System Manager"], SUPV: ["DayBox Supervisor"], ROLEM: ["DayBox Enroller"]}
 PINS = {NONE: "482913", SUPV: "739105"}
-TILL_PIN = "615204"
+OLD_TILL_PIN = "615204"  # what a till built before the field was removed still sends
 ENR, TERM, AUD = "DayBox Enrolment", "DayBox Terminal", "DayBox Audit Event"
 
 
@@ -143,10 +143,10 @@ class TestEnrol(unittest.TestCase):
 	def token(self, usr=MGR):
 		return self.start(usr)["enrol_token"]
 
-	def mint(self, tok, tid=None, profile=PROFILE, pin=None, label=None, rid=None):
+	def mint(self, tok, tid=None, profile=PROFILE, label=None, rid=None):
 		tid, rid = tid or self.newtid(), rid or uid()
 		frappe.set_user("Guest")
-		r = E.mint_till_key(enrol_token=tok, terminal_id=tid, pos_profile=profile, request_id=rid, label=label, till_pin=pin)
+		r = E.mint_till_key(enrol_token=tok, terminal_id=tid, pos_profile=profile, request_id=rid, label=label)
 		self.secrets.add(r["api_secret"])
 		self.rids.add(rid)
 		return r
@@ -281,7 +281,7 @@ class TestEnrol(unittest.TestCase):
 		tok = self.token()
 		self.assertTrue(self.listed[PROFILE], "the test profile must list users")
 		n_users = frappe.db.count("User")
-		r = self.mint(tok, pin=TILL_PIN, label="Counter 1")
+		r = self.mint(tok, label="Counter 1")
 		frappe.db.rollback()
 		self.assertEqual(frappe.db.count("User"), n_users + 1)
 		self.assertEqual(set(r) - {"meta"}, {"api_key", "api_secret", "user", "terminal_id", "pos_profile", "adapter_version", "minted_at", "key_id"})
@@ -294,7 +294,7 @@ class TestEnrol(unittest.TestCase):
 		t = frappe.get_doc(TERM, {"terminal_id": r["terminal_id"]})
 		self.assertEqual((t.status, t.pos_profile, t.till_user, t.label, t.created_by, t.key_id), ("Active", PROFILE, r["user"], "Counter 1", MGR, r["key_id"]))
 		self.assertEqual(key_auth(r["api_key"], r["api_secret"]), r["user"])  # Frappe accepts the pair
-		self.assertTrue(identity._check_pin(r["user"], TILL_PIN))  # the till's cashiers sign in with this PIN
+		self.assertFalse(frappe.db.exists(identity.PIN_DT, r["user"]))  # the till's own user has no PIN: people sign in with theirs
 		ev = self.events("enrol.minted", terminal_id=r["terminal_id"])
 		self.assertEqual(len(ev), 1)
 		self.assertEqual(ev[0].user, MGR)
@@ -305,11 +305,19 @@ class TestEnrol(unittest.TestCase):
 		if self.listed[PROFILE2]:
 			self.refused("ProfileAccessDenied", E.mint_till_key, enrol_token=tok, terminal_id=self.newtid(), pos_profile=PROFILE2, request_id=uid())
 		self.assertEqual(self.reason(E.mint_till_key, enrol_token=tok, terminal_id="bad id!", pos_profile=PROFILE, request_id=uid()), "terminal_id")
-		self.assertEqual(self.reason(E.mint_till_key, enrol_token=tok, terminal_id=self.newtid(), pos_profile=PROFILE, request_id=uid(), till_pin="123456"), "pin_policy")
-		# the till words its refusal from the server's rule, so the two never disagree on the length
-		d = self.refused("ValidationFailed", E.mint_till_key, enrol_token=tok, terminal_id=self.newtid(), pos_profile=PROFILE,
-			request_id=uid(), till_pin="739204158").details
-		self.assertEqual((d["reason"], d["min_length"], d["max_length"]), ("pin_policy", identity.pin_min(), identity.PIN_MAX))
+
+	def test_a_till_pin_from_an_older_till_is_dropped(self):
+		tok = self.token()
+		tid, rid = self.newtid(), uid()
+		frappe.set_user("Guest")
+		# frappe.call as the HTTP handler does it: keys the signature does not name are dropped before the method runs
+		r = frappe.call(E.mint_till_key, enrol_token=tok, terminal_id=tid, pos_profile=PROFILE, request_id=rid, till_pin=OLD_TILL_PIN)
+		self.secrets.add(r["api_secret"])
+		self.rids.add(rid)
+		frappe.db.rollback()
+		self.assertEqual(r["user"], E._till_email(tid))
+		self.assertFalse(frappe.db.exists(identity.PIN_DT, r["user"]))
+		self.assertNotIn("pin_set", self.events("enrol.minted", terminal_id=tid)[0].details)
 
 	def test_duplicate_active_terminal_id_is_refused_without_the_user_name(self):
 		tok = self.token()
@@ -392,7 +400,7 @@ class TestEnrol(unittest.TestCase):
 	# ---- revoke ----------------------------------------------------------------------------------
 	def test_revoke_disables_clears_keys_revokes_sessions_and_the_id_can_be_minted_again(self):
 		tok = self.token()
-		m = self.mint(tok, pin=TILL_PIN)
+		m = self.mint(tok)
 		frappe.set_user("Administrator")
 		sess = identity.issue_session(m["user"], m["terminal_id"], PROFILE)
 		frappe.db.commit()
@@ -550,7 +558,7 @@ class TestEnrol(unittest.TestCase):
 		blob = "\n".join(r[0] or "" for r in rows) + "\n".join(self.bodies)
 		for s in self.secrets:
 			self.assertNotIn(s, blob)
-		for pin in (TILL_PIN, *PINS.values(), PWD):
+		for pin in (OLD_TILL_PIN, *PINS.values(), PWD):
 			self.assertNotIn(pin, blob)
 		self.assertGreater(len(self.bodies), 20)
 

@@ -202,7 +202,7 @@ class TestG14PinLog(unittest.TestCase):
 				("session.pin_set", {"user": MGR, "pin": NEW_PIN}, TILL, hdr),
 				("enrol.start", {"usr": MGR, "pwd": WRONG_PWD, "terminal_id": T1}, "Guest", None),
 				("enrol.mint_till_key", {"enrol_token": ENROL_TOKEN, "terminal_id": T1, "pos_profile": PROFILE,
-					"request_id": uid(), "label": "x", "till_pin": TILL_PIN}, "Guest", None),
+					"request_id": uid(), "label": "x", "till_pin": TILL_PIN}, "Guest", None),  # an older till: dropped, never logged
 				("enrol.admin_unlock", {"terminal_id": T1, "supervisor_user": SUPV, "supervisor_pin": WRONG_SUP_PIN}, TILL, None),
 				("payment.payment_attempt_resolve", {"attempt_id": "nope-" + TAG, "resolution": "approved",
 					"evidence": {"utr": UTR, "note": f"payer {VPA}"}, "request_id": uid(), "terminal_id": T1, "utr": UTR}, TILL, hdr),
