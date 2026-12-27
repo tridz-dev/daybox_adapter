@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="dsf" content="2"><title>People and roles</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.map{display:flex;align-items:flex-start;gap:14px;margin-top:22px;margin-bottom:24px}
+.map .arrow{padding-top:14px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:12px 12px}
+.map .arrow{color:#8ea0cc;font-size:17px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.map .or{font-size:18px}
+.v{font-size:46px}
+</style>
+<body>
+<h2>People and roles</h2>
+<div class="sub">One ERPNext user per person, never shared. Give each the DayBox role for their job.</div>
+<div class="grid g3">
+  <div class="t"><div class="top"><div class="ic"><icon name="user"></icon></div></div>
+    <div class="k">Person</div><div class="v">Cashier</div>
+    <div class="map"><span class="arrow">Role</span><span class="chips"><span class="chip big">DayBox Cashier</span></span></div>
+    <div class="vs">Signs in at the till with a username and PIN. A System Manager cannot sign in as a cashier.</div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="shield-check"></icon></div></div>
+    <div class="k">Person</div><div class="v">Supervisor</div>
+    <div class="map"><span class="arrow">Role</span><span class="chips"><span class="chip big">DayBox Supervisor</span></span></div>
+    <div class="vs">Add at least one besides the cashier: by default, cash in and out and refunds above 500.00 need their approval.</div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="key-round"></icon></div></div>
+    <div class="k">Person</div><div class="v">Sets up tills</div>
+    <div class="map"><span class="arrow">Role</span><span class="chips"><span class="chip big">DayBox Enroller</span><span class="or">or</span><span class="chip big">System Manager</span></span></div>
+    <div class="vs">Signs in once during till setup. The password is not kept.</div></div>
+</div>
+</body>

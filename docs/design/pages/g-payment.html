@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="dsf" content="2"><title>Take the payment</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.t h3{font-size:40px;font-weight:600;letter-spacing:-.02em}
+.top{margin-bottom:22px}
+ol{list-style:none;counter-reset:s;margin:6px 0 24px}
+ol li{counter-increment:s;display:flex;gap:14px;align-items:flex-start;font-size:20px;color:#e3eaff;line-height:1.5;padding:9px 0}
+ol li:before{content:counter(s);flex:none;width:28px;height:28px;margin-top:2px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;color:#cfe0ff;background:rgba(110,160,255,.16)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+</style>
+<body>
+<h2>Take the payment</h2>
+<div class="sub">Press <b style="color:#fff;font-weight:500">F10</b> to pay, pick how the customer pays, then follow the steps.</div>
+<div class="grid g3">
+  <div class="t"><div class="top"><div class="ic"><icon name="banknote"></icon></div><div class="k">Pay by</div></div>
+    <div class="hd"><h3>Cash</h3><span class="keys"><span class="kc">Ctrl</span><span class="plus">+</span><span class="kc">1</span></span></div>
+    <ol><li><span>Type the amount received</span></li><li><span>Press <span class="kc sm">Enter</span></span></li><li><span>Give the change shown</span></li></ol>
+    <div class="vs">Quick keys on screen: <b>F2</b> for a round note, <b>F10</b> for the exact amount.</div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="credit-card"></icon></div><div class="k">Pay by</div></div>
+    <div class="hd"><h3>Card</h3><span class="keys"><span class="kc">Ctrl</span><span class="plus">+</span><span class="kc">2</span></span></div>
+    <ol><li><span>Press <span class="kc sm">Enter</span></span></li><li><span>Key the same amount on the card machine</span></li><li><span>Type the approval code from the slip</span></li></ol>
+    <div class="vs warn"><icon name="triangle-alert"></icon><span>Never type the card number.</span></div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="qr-code"></icon></div><div class="k">Pay by</div></div>
+    <div class="hd"><h3>UPI</h3><span class="keys"><span class="kc">Ctrl</span><span class="plus">+</span><span class="kc">3</span></span></div>
+    <ol><li><span>Type the amount, press <span class="kc sm">Enter</span></span></li><li><span>Wait for the customer's app to show success</span></li><li><span>Type the transaction ID</span></li></ol>
+    <div class="vs">Only if you take UPI (Mode of Payment type <b>Phone</b>).</div></div>
+</div>
+</body>

@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><meta name="dsf" content="2"><title>Payment modes</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.map{display:flex;align-items:center;gap:14px;margin-top:22px;margin-bottom:24px}
+.map .arrow{color:#8ea0cc;font-size:17px;font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+.v{font-size:54px}
+</style>
+<body>
+<h2>Payment modes</h2>
+<div class="sub">In ERPNext, check the type of each Mode of Payment. DayBox uses the type to know how to treat it.</div>
+<div class="grid g3">
+  <div class="t"><div class="top"><div class="ic"><icon name="banknote"></icon></div></div>
+    <div class="k">Mode of payment</div><div class="v">Cash</div>
+    <div class="map"><span class="arrow">Type</span><span class="chip big">Cash</span></div>
+    <div class="vs">Add it to the POS Profile as the <b>default</b> payment method.</div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="credit-card"></icon></div></div>
+    <div class="k">Mode of payment</div><div class="v">Card</div>
+    <div class="map"><span class="arrow">Type</span><span class="chip big">Bank</span></div>
+    <div class="vs">You key the amount on your own card machine.</div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="smartphone"></icon></div><div class="k">Optional</div></div>
+    <div class="k">Mode of payment</div><div class="v">UPI</div>
+    <div class="map"><span class="arrow">Type</span><span class="chip big">Phone</span></div>
+    <div class="vs warn"><icon name="triangle-alert"></icon><span>Only if you take UPI. <b>Never Bank</b>, or it is treated as a card.</span></div></div>
+</div>
+<div class="foot"><icon name="info"></icon>POS Settings: Invoice Type = Sales Invoice. Give each mode a default account for your company, a separate account for each.</div>
+</body>

@@ -30,12 +30,8 @@ the keyboard. Every sale goes straight into your ERPNext as a normal **Sales Inv
 
 ## The four steps
 
-| | Step | What you do | Time |
-|:-:|---|---|:-:|
-| **1** | [Prepare ERPNext](#part-1--prepare-erpnext) | Install the adapter app, add payment modes, a POS Profile and your cashiers | ~15 min |
-| **2** | [Install the till](#part-2--install-the-till) | Download the Mac app and drag it to Applications | ~3 min |
-| **3** | [Connect the till](#part-3--connect-the-till) | A four-screen setup links the till to your site | ~5 min |
-| **4** | [Sell and close](#part-4--your-first-sale) | Open a shift, ring a sale, close the day | ~5 min |
+<p align="center"><img src="images/g-steps.png" alt="The four steps, about 30 minutes in all. 1, Prepare ERPNext (about 15 min): install the adapter app, add payment modes, a POS Profile and your cashiers. 2, Install the till (about 3 min): download the Mac app and drag it to Applications. 3, Connect the till (about 5 min): a four-screen setup links the till to your site. 4, Sell and close (about 5 min): open a shift, ring a sale, close the day." width="100%"></p>
+<p align="center"><a href="#part-1--prepare-erpnext">1 · Prepare ERPNext</a> &nbsp;·&nbsp; <a href="#part-2--install-the-till">2 · Install the till</a> &nbsp;·&nbsp; <a href="#part-3--connect-the-till">3 · Connect the till</a> &nbsp;·&nbsp; <a href="#part-4--your-first-sale">4 · Sell and close</a></p>
 
 **You will need:** an ERPNext v16 site on HTTPS, command-line access to its bench (on Frappe Cloud: a private bench),
 a Mac with macOS 11 or later, and an ERPNext user with the System Manager role.
@@ -67,15 +63,12 @@ bench restart
 
 ### 1.2 Payment modes
 
-In **POS Settings**, set **Invoice Type** to **Sales Invoice**. Then check the type of each **Mode of Payment**.
-DayBox uses the type to know how to treat it:
+In **POS Settings**, set **Invoice Type** to **Sales Invoice**. Then check the **Type** of each **Mode of Payment**;
+DayBox uses the type to know how to treat it.
 
-| Mode of Payment | Type | |
-|---|---|---|
-| Cash | **Cash** | |
-| Card | **Bank** | |
-| UPI | **Phone** | only if you take UPI. Never *Bank*, or it is treated as a card |
+<p align="center"><img src="images/g-payment-modes.png" alt="Payment modes: Cash has type Cash and is the default payment method on the POS Profile. Card has type Bank. UPI has type Phone, only if you take UPI; never Bank, or it is treated as a card. Give each mode a default account for your company, a separate account for each." width="100%"></p>
 
+In short: Cash → **Cash**, Card → **Bank**, UPI → **Phone** (only if you take UPI; never *Bank*, or it is treated as a card).
 Give each one a default account for your company, a separate account for each.
 
 ### 1.3 A POS Profile for each till
@@ -90,13 +83,9 @@ Every item you sell needs a price in that price list and stock in that warehouse
 
 ### 1.4 People and roles
 
-One ERPNext user per person, never shared.
+<p align="center"><img src="images/g-roles.png" alt="People and roles, one ERPNext user per person, never shared. Cashier: role DayBox Cashier. Supervisor: role DayBox Supervisor; approves cash in and out and refunds above 500.00 by default. Whoever sets up tills: role DayBox Enroller, or System Manager." width="100%"></p>
 
-| Person | Role |
-|---|---|
-| Cashier | **DayBox Cashier** |
-| Supervisor | **DayBox Supervisor** |
-| Whoever sets up tills | **DayBox Enroller** (or System Manager) |
+One ERPNext user per person, never shared. Cashier → **DayBox Cashier**, Supervisor → **DayBox Supervisor**, whoever sets up tills → **DayBox Enroller** (or System Manager).
 
 Add at least one supervisor besides the cashier: cash in and out, and refunds above 500.00, need a second person's
 approval by default. A System Manager cannot sign in at the till as a cashier.
@@ -149,34 +138,14 @@ Intel Macs.
 
 ## Part 3 · Connect the till
 
-Open DayBox. A new till starts a short setup. It takes four screens:
+Open DayBox. A new till starts a short setup of four screens:
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="images/01-setup-server.png" alt="Setup step 1: server address"><br>
-      <b>1. Your site address</b><br>
-      <sub>For example <code>https://erp.myshop.com</code>. Leave <i>Site</i> empty.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="images/02-setup-manager-sign-in.png" alt="Setup step 2: manager sign-in"><br>
-      <b>2. A manager signs in once</b><br>
-      <sub>A DayBox Enroller or System Manager. The password is not kept.</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="images/03-setup-counter.png" alt="Setup step 3: choose the counter"><br>
-      <b>3. Pick the counter</b><br>
-      <sub>Choose the POS Profile and a unique till id such as <code>T1</code>. Leave <i>Till PIN</i> empty.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="images/04-setup-connection-test.png" alt="Setup step 4: connection test"><br>
-      <b>4. Connection test</b><br>
-      <sub>Every line should say PASS. Then test any printer or drawer, or skip.</sub>
-    </td>
-  </tr>
-</table>
+<p align="center"><img src="images/b-setup.png" alt="Till setup in four screens. 1, your site address, for example https://erp.myshop.com, with Site left empty. 2, a DayBox Enroller or System Manager signs in once; the password is not kept. 3, pick the POS Profile and a unique till id such as T1, with Till PIN left empty. 4, the connection test: every line should say PASS." width="100%"></p>
+
+1. **Your site address**, for example `https://erp.myshop.com`. Leave *Site* empty.
+2. **A manager signs in once:** a DayBox Enroller or System Manager. The password is not kept.
+3. **Pick the counter:** the POS Profile and a unique till id such as `T1`. Leave *Till PIN* empty.
+4. **Connection test:** every line should say PASS. Then test any printer or drawer, or skip.
 
 The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox Terminal** record for it.
 
@@ -184,38 +153,24 @@ The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox
 
 ## Part 4 · Your first sale
 
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <img src="images/05-cashier-sign-in.png" alt="Cashier sign-in"><br>
-      <b>Sign in</b><br>
-      <sub>Username <kbd>Enter</kbd>, PIN <kbd>Enter</kbd>.</sub>
-    </td>
-    <td width="50%" valign="top">
-      <img src="images/06-open-shift.png" alt="Open shift"><br>
-      <b>Open the shift</b><br>
-      <sub>Count the float in the drawer, type it, <kbd>Enter</kbd>.</sub>
-    </td>
-  </tr>
-</table>
+<p align="center"><img src="images/b-start.png" alt="Cashier sign-in with username and PIN, then the open shift screen asking for the opening cash float" width="100%"></p>
+
+**Sign in:** username <kbd>Enter</kbd>, PIN <kbd>Enter</kbd>. **Open the shift:** count the float in the drawer, type it, <kbd>Enter</kbd>.
 
 **Ring it up.** Scan an item, or press <kbd>F2</kbd> to search. Press <kbd>F10</kbd> to pay.
 
-<img src="images/07-sale.png" alt="Sale screen" width="100%">
+<p align="center"><img src="images/b-07-sale.png" alt="Sale screen: the scanned item in the bill, the total, and Pay with F10" width="100%"></p>
 
-**Take the payment.**
 
-| Pay by | Keys | What to do |
-|---|---|---|
-| Cash | <kbd>Ctrl</kbd>+<kbd>1</kbd> | Type the amount received, <kbd>Enter</kbd>, give the change shown |
-| Card | <kbd>Ctrl</kbd>+<kbd>2</kbd> | <kbd>Enter</kbd>, key the same amount on the card machine, then type the approval code from the slip. Never the card number |
-| UPI | <kbd>Ctrl</kbd>+<kbd>3</kbd> | Type the amount, <kbd>Enter</kbd>; when the customer's app shows success, type the transaction ID |
+<p align="center"><img src="images/g-payment.png" alt="Take the payment. Cash, Ctrl+1: type the amount received, press Enter, give the change shown. Card, Ctrl+2: press Enter, key the same amount on the card machine, then type the approval code from the slip; never the card number. UPI, Ctrl+3: type the amount, press Enter; when the customer's app shows success, type the transaction ID." width="100%"></p>
 
-<img src="images/08-payment.png" alt="Payment screen" width="100%">
+<kbd>Ctrl</kbd>+<kbd>1</kbd> cash: type the amount received, give the change shown. <kbd>Ctrl</kbd>+<kbd>2</kbd> card: key the amount on the card machine, then type the approval code, never the card number. <kbd>Ctrl</kbd>+<kbd>3</kbd> UPI: type the transaction ID once the customer's app shows success.
+
+<p align="center"><img src="images/b-08-payment.png" alt="Payment screen with Cash, Card and UPI and the amount received" width="100%"></p>
 
 **Done.** The bill is saved in ERPNext. <kbd>Enter</kbd> starts the next one, <kbd>Ctrl</kbd>+<kbd>P</kbd> reprints.
 
-<img src="images/09-sale-done.png" alt="Sale complete" width="100%">
+<p align="center"><img src="images/b-09-sale-done.png" alt="Sale complete: paid in full and saved, with Next bill and Reprint" width="100%"></p>
 
 > [!WARNING]
 > If the till says *Checking with ERPNext*, or a receipt does not print, **don't ring the sale again**. Press
@@ -231,7 +186,7 @@ The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox
 4. Type the card machine's batch total and the UPI statement total if asked.
 5. <kbd>Enter</kbd>. If something does not match, a supervisor picks a reason and confirms with their PIN.
 
-<img src="images/10-close-shift.png" alt="Close shift" width="100%">
+<p align="center"><img src="images/b-10-close-shift.png" alt="Close shift, step 1 of 3: count the cash in the drawer; the expected amount is not shown until you have counted" width="100%"></p>
 
 **That's it.** Your first shift is closed and booked in ERPNext.
 
@@ -239,13 +194,7 @@ The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox
 
 ## Keyboard cheat sheet
 
-| Key | Action | Key | Action |
-|---|---|---|---|
-| <kbd>Ctrl</kbd>+<kbd>K</kbd> | Find any command | <kbd>F4</kbd> | Add a customer |
-| <kbd>Ctrl</kbd>+<kbd>M</kbd> | Menu (<kbd>?</kbd> lists keys) | <kbd>Ctrl</kbd>+<kbd>H</kbd> | Hold the bill |
-| <kbd>Ctrl</kbd>+<kbd>L</kbd> | Lock the till | <kbd>F6</kbd> | Recall held bills |
-| <kbd>F7</kbd> / <kbd>F8</kbd> | Line / bill discount | <kbd>Ctrl</kbd>+<kbd>B</kbd> | Find a bill (<kbd>Ctrl</kbd>+<kbd>U</kbd> to return it) |
-| <kbd>F10</kbd> | Pay | <kbd>Esc</kbd> | Back or cancel |
+<p align="center"><img src="images/g-keys.png" alt="Keyboard cheat sheet. Selling: F10 pay, F7 or F8 line or bill discount, F4 add a customer, Esc back or cancel. Bills: Ctrl+H hold the bill, F6 recall held bills, Ctrl+B find a bill, then Ctrl+U to return it. Till: Ctrl+K find any command, Ctrl+M menu (? lists keys), Ctrl+L lock the till." width="100%"></p>
 
 The till locks itself after 3 idle minutes. The cashier's PIN unlocks it, and the bill is still there.
 

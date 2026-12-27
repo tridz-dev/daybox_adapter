@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><meta name="dsf" content="2"><title>The four steps</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.rail{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:48px}
+.rail:before{content:"";position:absolute;left:12.5%;right:12.5%;top:27px;height:2px;background:linear-gradient(90deg,rgba(143,180,255,.25),rgba(143,180,255,.6),rgba(143,180,255,.25))}
+.stop{display:flex;justify-content:center;position:relative}
+.stop .num{width:56px;height:56px;font-size:24px;background:#1a2a5e;box-shadow:0 0 0 8px rgba(28,52,120,.0)}
+.rail+.grid{margin-top:26px}
+.t h3{font-size:30px;font-weight:600;letter-spacing:-.01em;margin-top:2px}
+.t .d{margin-bottom:22px}
+.t .chip{align-self:flex-start;margin-top:auto}
+</style>
+<body>
+<div class="head">
+  <div><h2>The four steps</h2><div class="sub">From an ERPNext site to your first closed shift.</div></div>
+  <div class="chip big"><icon name="clock"></icon>About 30 minutes</div>
+</div>
+<div class="rail">
+  <div class="stop"><div class="num">1</div></div><div class="stop"><div class="num">2</div></div>
+  <div class="stop"><div class="num">3</div></div><div class="stop"><div class="num">4</div></div>
+</div>
+<div class="grid g4">
+  <div class="t"><div class="top"><div class="ic"><icon name="server"></icon></div><div class="k">Part 1</div></div>
+    <h3>Prepare ERPNext</h3><div class="d">Install the adapter app, add payment modes, a POS Profile and your cashiers.</div>
+    <div class="chip"><icon name="clock"></icon>~15 min</div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="download"></icon></div><div class="k">Part 2</div></div>
+    <h3>Install the till</h3><div class="d">Download the Mac app and drag it to Applications.</div>
+    <div class="chip"><icon name="clock"></icon>~3 min</div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="link"></icon></div><div class="k">Part 3</div></div>
+    <h3>Connect the till</h3><div class="d">A four-screen setup links the till to your site.</div>
+    <div class="chip"><icon name="clock"></icon>~5 min</div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="receipt"></icon></div><div class="k">Part 4</div></div>
+    <h3>Sell and close</h3><div class="d">Open a shift, ring a sale, close the day.</div>
+    <div class="chip"><icon name="clock"></icon>~5 min</div></div>
+</div>
+</body>
