@@ -12,6 +12,8 @@
 <p align="center">
   <a href="https://github.com/tridz-dev/daybox_adapter/releases/latest"><b>Download DayBox for Mac</b></a>
   &nbsp;·&nbsp;
+  <a href="#try-it-first-a-demo-shop-in-one-click"><b>Try a demo shop</b></a>
+  &nbsp;·&nbsp;
   <a href="#part-1--prepare-erpnext">Start the guide</a>
   &nbsp;·&nbsp;
   <a href="#troubleshooting">Troubleshooting</a>
@@ -27,6 +29,15 @@ the keyboard. Every sale goes straight into your ERPNext as a normal **Sales Inv
 > DayBox 0.9.0 is a **beta**. Try it on a test or training site before your real counter.
 
 <p align="center"><img src="images/why-native.png" alt="Why a native till: about 150 MB ready to sell versus about 500 MB for a browser POS; plus 1 MB after 50 sales versus about 1 GB; about 20 ms scan to total versus about 100 ms; kept selling at 256 MB and half a CPU core where the browser POS did not load" width="100%"></p>
+
+## Try it first: a demo shop in one click
+
+<p align="center"><img src="images/g-demo.png" alt="A demo shop in one click, running only on your Mac. 1, install Docker Desktop and open it (OrbStack, Colima and Podman Desktop work too; DayBox never installs them). 2, open DayBox and press Ctrl+D on the first setup screen. 3, sign in with the PINs on the Ready screen and sell. The first start downloads about 1.5 GB, needs about 8 GB of free disk and takes 5 to 30 minutes; later starts take about a minute." width="100%"></p>
+
+No ERPNext yet? [Install DayBox](#part-2--install-the-till) (with its one-time step) and [Docker Desktop](https://www.docker.com/products/docker-desktop/), then press <kbd>Ctrl</kbd>+<kbd>D</kbd> on the first setup screen.
+DayBox starts ERPNext v16 with demo data on your Mac and connects the till. The Ready screen shows the PINs, with **Copy**.
+Later, **Menu → Demo shop** stops or starts it, switches to your own ERPNext (the demo is kept) or removes the demo data.
+ERPNext admins can run the same server from a clone of this repository: `cd docker && mkdir -p credentials && docker compose up -d --wait` ([details](../docker/README.md)).
 
 ## The four steps
 

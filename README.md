@@ -22,7 +22,8 @@ Frappe Cloud: custom apps need a private bench.
 
 ## Try it without an ERPNext site
 
-A local demo server (ERPNext v16, this adapter and demo data) runs with Docker: see [docker/README.md](docker/README.md).
+The Mac app can start a demo shop on your own computer in one click: see [Try it first](docs/GETTING_STARTED.md#try-it-first-a-demo-shop-in-one-click).
+The same demo server (ERPNext v16, this adapter and demo data) also runs from the command line: see [docker/README.md](docker/README.md).
 
 ## Get the till app
 

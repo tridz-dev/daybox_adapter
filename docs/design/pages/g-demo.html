@@ -1,0 +1,36 @@
+<!doctype html><meta charset="utf-8"><meta name="dsf" content="2"><title>A demo shop in one click</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.rail{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+.rail:before{content:"";position:absolute;left:16.66%;right:16.66%;top:27px;height:2px;background:linear-gradient(90deg,rgba(143,180,255,.25),rgba(143,180,255,.6),rgba(143,180,255,.25))}
+.stop{display:flex;justify-content:center;position:relative}
+.stop .num{width:56px;height:56px;font-size:24px;background:#1a2a5e}
+.rail+.grid{margin-top:26px}
+.t h3{font-size:30px;font-weight:600;letter-spacing:-.01em;margin-top:2px}
+.t .d{margin-bottom:22px}
+.t .chip{align-self:flex-start;margin-top:auto}
+.foot span{color:#b9c7ec}
+</style>
+<body>
+<div class="head">
+  <div><div class="sub">No ERPNext yet? A complete one, with demo items, runs on your own Mac.</div></div>
+  <div class="chip big"><icon name="monitor"></icon>Only on this computer</div>
+</div>
+<div class="rail">
+  <div class="stop"><div class="num">1</div></div><div class="stop"><div class="num">2</div></div>
+  <div class="stop"><div class="num">3</div></div>
+</div>
+<div class="grid g3">
+  <div class="t"><div class="top"><div class="ic"><icon name="download"></icon></div><div class="k">Once</div></div>
+    <h3>Install Docker Desktop</h3><div class="d">Open it so it is running. OrbStack, Colima and Podman Desktop work too.</div>
+    <div class="chip"><icon name="info"></icon>DayBox never installs it for you</div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="keyboard"></icon></div><div class="k">One click</div></div>
+    <h3>Open DayBox, press Ctrl+D</h3><div class="d">On the first setup screen. It starts ERPNext and connects the till by itself.</div>
+    <div class="chip"><icon name="clock"></icon>5 to 30 min, first start only</div></div>
+  <div class="t"><div class="top"><div class="ic"><icon name="shopping-cart"></icon></div><div class="k">Then</div></div>
+    <h3>Sell in the demo shop</h3><div class="d">Sign in with the PINs on the Ready screen, open a shift and ring up a sale.</div>
+    <div class="chip"><icon name="clock"></icon>Later starts: about a minute</div></div>
+</div>
+<div class="foot"><icon name="info"></icon><span>First start downloads about 1.5 GB and needs about 8 GB of free disk. Demo data only. Install DayBox first, including its one-time step.</span></div>
+</body>
