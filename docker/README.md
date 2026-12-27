@@ -68,6 +68,19 @@ rm -f credentials/demo.env      # the old sign-in details
 docker image rm ghcr.io/tridz-dev/daybox-demo:0.9.0-beta.1 mariadb:11.8 redis:6.2-alpine  # free the disk
 ```
 
+## Time and disk
+
+Measured on 2026-12-27 with the published image.
+
+| What | Apple silicon Mac, OrbStack | Linux x86_64 server |
+|---|---|---|
+| Download | 23 min (on a link of about 1 MB/s) | 2 min 14 s |
+| First start after the download | 73 s | 149 s |
+| Start again after `stop` | 23 s | not measured |
+| Demo image: download / on disk | 1.46 GB / 7.0 GB | 1.53 GB / 7.5 GB |
+
+MariaDB and Redis add about 0.1 GB to the download.
+
 ## What is inside
 
 - `frappe/erpnext:v16.64.1` (pinned by digest) plus `daybox_adapter` from the commit the image was built from (label
