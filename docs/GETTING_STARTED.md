@@ -145,6 +145,7 @@ Open DayBox. A new till starts a short setup of four screens:
 1. **Your site address**, for example `https://erp.myshop.com`. Leave *Site* empty.
 2. **A manager signs in once:** a DayBox Enroller or System Manager. The password is not kept.
 3. **Pick the counter:** the POS Profile and a unique till id such as `T1`. Leave *Till PIN* empty.
+   On a training or staging site, also tick the box that says so; the till then shows a banner while you sell.
 4. **Connection test:** every line should say PASS. Then test any printer or drawer, or skip.
 
 The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox Terminal** record for it.
@@ -170,13 +171,11 @@ The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox
 
 **Done.** The bill is saved in ERPNext. <kbd>Enter</kbd> starts the next one, <kbd>Ctrl</kbd>+<kbd>P</kbd> reprints.
 
-<p align="center"><img src="images/b-09-sale-done.png" alt="Sale complete: paid in full and saved, with Next bill and Reprint" width="100%"></p>
+<p align="center"><img src="images/b-09-sale-done.png" alt="Sale complete: the change due, the bill saved in ERPNext, with Next bill and Reprint" width="100%"></p>
 
 > [!WARNING]
 > If the till says *Checking with ERPNext*, or a receipt does not print, **don't ring the sale again**. Press
 > <kbd>F9</kbd> to check, or <kbd>Ctrl</kbd>+<kbd>P</kbd> to reprint.
-
-<sub>The red TRAINING banner appears only on tills marked as training.</sub>
 
 ### Close the day
 
