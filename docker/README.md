@@ -6,7 +6,7 @@ ERPNext site. **Not for production:** plain http, a fixed database password, and
 
 ## Start
 
-You need Docker with Compose v2 (Docker Desktop, OrbStack, Colima or Docker Engine), about 9 GB of free disk and 2 GB of
+You need Docker with Compose v2 (Docker Desktop, OrbStack, Colima or Docker Engine), about 8 GB of free disk and 2 GB of
 free memory. The image is published as `ghcr.io/tridz-dev/daybox-demo` for `linux/amd64` and `linux/arm64` (Apple
 silicon). [`docker-compose.yml`](docker-compose.yml) is the only file you need:
 

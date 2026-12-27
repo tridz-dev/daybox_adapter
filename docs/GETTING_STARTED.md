@@ -32,9 +32,9 @@ the keyboard. Every sale goes straight into your ERPNext as a normal **Sales Inv
 
 ## Try it first: a demo shop in one click
 
-<p align="center"><img src="images/g-demo.png" alt="A demo shop in one click, running only on your Mac. 1, install Docker Desktop and open it (OrbStack, Colima and Podman Desktop work too; DayBox never installs them). 2, open DayBox and press Ctrl+D on the first setup screen. 3, sign in with the PINs on the Ready screen and sell. The first start downloads about 1.5 GB, needs about 8 GB of free disk and takes 5 to 30 minutes; later starts take about a minute." width="100%"></p>
+<p align="center"><img src="images/g-demo.png" alt="A demo shop in one click, running only on your Mac. 1, install Docker Desktop and open it (OrbStack, Colima and Podman Desktop work too; DayBox never installs them). 2, open DayBox and press Ctrl+D on the first setup screen. 3, sign in with the PINs on the Ready screen and sell. The first start downloads about 1.7 GB, needs about 8 GB of free disk and takes 5 to 30 minutes; later starts take about a minute." width="100%"></p>
 
-No ERPNext yet? [Install DayBox](#part-2--install-the-till) (with its one-time step) and [Docker Desktop](https://www.docker.com/products/docker-desktop/), then press <kbd>Ctrl</kbd>+<kbd>D</kbd> on the first setup screen.
+No ERPNext yet? [Install DayBox](#part-2--install-the-till) and [Docker Desktop](https://www.docker.com/products/docker-desktop/), then press <kbd>Ctrl</kbd>+<kbd>D</kbd> on the first setup screen.
 DayBox starts ERPNext v16 with demo data on your Mac and connects the till. The Ready screen shows the PINs, with **Copy**.
 Later, **Menu → Demo shop** stops or starts it, switches to your own ERPNext (the demo is kept) or removes the demo data.
 ERPNext admins can run the same server from a clone of this repository: `cd docker && mkdir -p credentials && docker compose up -d --wait` ([details](../docker/README.md)).
@@ -134,16 +134,14 @@ Set each one in ERPNext, signed in as a System Manager:
 The app is signed with Apple Developer ID and notarised by Apple, so it opens without warnings on Apple silicon and
 Intel Macs.
 
-> [!IMPORTANT]
-> **One-time step before the first start.** In Terminal, as the Mac user who will run the till:
->
-> ```bash
-> sudo install -d -m 700 -o "$USER" -g staff "/Library/Application Support/DayBox"
-> echo "DAYBOX_PAYMENT_MODE=manual" >> "/Library/Application Support/DayBox/daybox.env"
-> chmod 600 "/Library/Application Support/DayBox/daybox.env"
-> ```
->
-> This creates the settings folder and tells the till you key card and UPI amounts on your own terminal.
+There is nothing to set up in Terminal. The till keeps its settings in your own folder
+(`~/Library/Application Support/DayBox`) and its key in the macOS Keychain. Setup also sets the till to key card and UPI
+payments by hand (card terminals are not connected yet).
+
+> [!NOTE]
+> **IT-managed Macs.** Settings that an administrator puts in `/Library/Application Support/DayBox` (`daybox.env`, and
+> `managed.env` to lock settings) still apply and win over the user's own folder; `daybox-app config show --origin`
+> names each file in use. Details: `docs/INSTALL.md`.
 
 ---
 
@@ -242,7 +240,7 @@ They can share one site.
 |---|---|
 | Setup sign-in fails | Check the password. Two-factor accounts are not supported. After 5 tries, wait 15 minutes |
 | "This account cannot enrol tills" | Give the user the **DayBox Enroller** role |
-| Setup cannot save settings | Do the one-time step in [Part 2](#part-2--install-the-till) |
+| Setup cannot save settings | Run `daybox-app config show --origin` and check that you may write the folder it names under `backend.local_file` |
 | Name does not resolve / cannot connect | Check the address and the internet connection |
 | Certificate error | Use HTTPS with a certificate the Mac trusts |
 | Key refused | Run setup again to issue a new key |
