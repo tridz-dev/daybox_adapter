@@ -6,11 +6,11 @@
 
 <p align="center">
   <b>From an ERPNext site to your first closed shift, in about 30 minutes.</b><br>
-  <sub>⏱ ~30 min &nbsp;·&nbsp; 🧑‍💼 ERPNext admin &nbsp;·&nbsp; 💻 macOS 11 or later &nbsp;·&nbsp; 🧾 ERPNext v16</sub>
+  <sub>About 30 min &nbsp;·&nbsp; ERPNext admin &nbsp;·&nbsp; macOS 11 or later &nbsp;·&nbsp; ERPNext v16</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/tridz-dev/daybox_adapter/releases/latest"><b>⬇ Download DayBox for Mac</b></a>
+  <a href="https://github.com/tridz-dev/daybox_adapter/releases/latest"><b>Download DayBox for Mac</b></a>
   &nbsp;·&nbsp;
   <a href="#part-1--prepare-erpnext">Start the guide</a>
   &nbsp;·&nbsp;
@@ -26,22 +26,7 @@ the keyboard. Every sale goes straight into your ERPNext as a normal **Sales Inv
 > [!NOTE]
 > DayBox 0.9.0 is a **beta**. Try it on a test or training site before your real counter.
 
-## Why a native till?
-
-Browser-based POS screens carry a whole web browser with them. DayBox is a small native app, so it stays light on
-older counter PCs and through a long day of sales.
-
-| | DayBox | ERPNext POS in Chromium |
-|---|---:|---:|
-| Memory, ready to sell | **~150 MB** | ~500 MB |
-| Memory after 50 sales | **~150 MB** (+1 MB) | ~1 GB |
-| Item scanned to new total | **~20 ms** | ~100 ms |
-| App capped at 256 MB and half a CPU core | **kept selling** | POS screen did not load |
-| Download (Linux) | **19 MB**, no browser needed | 209 MB for Chromium |
-
-<sub>Measured December 2026 on one Linux server with software rendering, ERPNext 16.64, 301 items, the same POS
-Profile for both; memory is the total across all processes. The 256 MB test caps the app only, not the whole
-computer. Numbers on your hardware will differ. Method and raw data: available on request.</sub>
+<p align="center"><img src="images/why-native.png" alt="Why a native till: about 150 MB ready to sell versus about 500 MB for a browser POS; plus 1 MB after 50 sales versus about 1 GB; about 20 ms scan to total versus about 100 ms; kept selling at 256 MB and half a CPU core where the browser POS did not load" width="100%"></p>
 
 ## The four steps
 
@@ -109,9 +94,9 @@ One ERPNext user per person, never shared.
 
 | Person | Role |
 |---|---|
-| 🧑 Cashier | **DayBox Cashier** |
-| 🧑‍💼 Supervisor | **DayBox Supervisor** |
-| 🔧 Whoever sets up tills | **DayBox Enroller** (or System Manager) |
+| Cashier | **DayBox Cashier** |
+| Supervisor | **DayBox Supervisor** |
+| Whoever sets up tills | **DayBox Enroller** (or System Manager) |
 
 Add at least one supervisor besides the cashier: cash in and out, and refunds above 500.00, need a second person's
 approval by default. A System Manager cannot sign in at the till as a cashier.
@@ -170,24 +155,24 @@ Open DayBox. A new till starts a short setup. It takes four screens:
   <tr>
     <td width="50%" valign="top">
       <img src="images/01-setup-server.png" alt="Setup step 1: server address"><br>
-      <b>① Your site address</b><br>
+      <b>1. Your site address</b><br>
       <sub>For example <code>https://erp.myshop.com</code>. Leave <i>Site</i> empty.</sub>
     </td>
     <td width="50%" valign="top">
       <img src="images/02-setup-manager-sign-in.png" alt="Setup step 2: manager sign-in"><br>
-      <b>② A manager signs in once</b><br>
+      <b>2. A manager signs in once</b><br>
       <sub>A DayBox Enroller or System Manager. The password is not kept.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
       <img src="images/03-setup-counter.png" alt="Setup step 3: choose the counter"><br>
-      <b>③ Pick the counter</b><br>
+      <b>3. Pick the counter</b><br>
       <sub>Choose the POS Profile and a unique till id such as <code>T1</code>. Leave <i>Till PIN</i> empty.</sub>
     </td>
     <td width="50%" valign="top">
       <img src="images/04-setup-connection-test.png" alt="Setup step 4: connection test"><br>
-      <b>④ Connection test</b><br>
+      <b>4. Connection test</b><br>
       <sub>Every line should say PASS. Then test any printer or drawer, or skip.</sub>
     </td>
   </tr>
@@ -222,9 +207,9 @@ The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox
 
 | Pay by | Keys | What to do |
 |---|---|---|
-| 💵 Cash | <kbd>Ctrl</kbd>+<kbd>1</kbd> | Type the amount received, <kbd>Enter</kbd>, give the change shown |
-| 💳 Card | <kbd>Ctrl</kbd>+<kbd>2</kbd> | <kbd>Enter</kbd>, key the same amount on the card machine, then type the approval code from the slip. Never the card number |
-| 📱 UPI | <kbd>Ctrl</kbd>+<kbd>3</kbd> | Type the amount, <kbd>Enter</kbd>; when the customer's app shows success, type the transaction ID |
+| Cash | <kbd>Ctrl</kbd>+<kbd>1</kbd> | Type the amount received, <kbd>Enter</kbd>, give the change shown |
+| Card | <kbd>Ctrl</kbd>+<kbd>2</kbd> | <kbd>Enter</kbd>, key the same amount on the card machine, then type the approval code from the slip. Never the card number |
+| UPI | <kbd>Ctrl</kbd>+<kbd>3</kbd> | Type the amount, <kbd>Enter</kbd>; when the customer's app shows success, type the transaction ID |
 
 <img src="images/08-payment.png" alt="Payment screen" width="100%">
 
@@ -248,7 +233,7 @@ The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox
 
 <img src="images/10-close-shift.png" alt="Close shift" width="100%">
 
-🎉 **That's it.** Your first shift is closed and booked in ERPNext.
+**That's it.** Your first shift is closed and booked in ERPNext.
 
 ---
 
