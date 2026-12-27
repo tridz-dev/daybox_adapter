@@ -1,0 +1,176 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:30:44.488118"
+      },
+      "terminal": {
+        "terminal_id": "T-01",
+        "pos_profile": "DBX P2 Counter",
+        "label": "T-01"
+      },
+      "profile": {
+        "name": "DBX P2 Counter",
+        "company": "DayBox Test Co",
+        "currency": "INR",
+        "warehouse": "Stores - DBX",
+        "price_list": "Standard Selling",
+        "selling_price_list": "Standard Selling",
+        "customer": "Walk-in Customer",
+        "update_stock": true,
+        "ignore_pricing_rule": false,
+        "allow_rate_change": true,
+        "allow_discount_change": true,
+        "allow_negative_stock": false,
+        "item_groups": [],
+        "customer_groups": [],
+        "tax_template": "GST 18 Exclusive - DBX",
+        "write_off_account": "Write Off - DBX",
+        "account_for_change_amount": null,
+        "cost_center": null,
+        "print_format": null
+      },
+      "modes": [
+        {
+          "mode_of_payment": "Cash",
+          "type": "Cash",
+          "account": "Cash - DBX",
+          "default": true,
+          "allow_in_returns": true,
+          "is_cash": true
+        },
+        {
+          "mode_of_payment": "Card",
+          "type": "Bank",
+          "account": "Card Clearing - DBX",
+          "default": false,
+          "allow_in_returns": true,
+          "is_cash": false
+        },
+        {
+          "mode_of_payment": "UPI",
+          "type": "Bank",
+          "account": "UPI Clearing - DBX",
+          "default": false,
+          "allow_in_returns": true,
+          "is_cash": false
+        }
+      ],
+      "taxes": [
+        {
+          "charge_type": "On Net Total",
+          "account_head": "Output Tax 18% - DBX",
+          "rate": 18.0,
+          "included_in_print_rate": false,
+          "row_id": null,
+          "template": "GST 18 Exclusive - DBX"
+        }
+      ],
+      "rounding": {
+        "currency": "INR",
+        "currency_precision": 2,
+        "rounding_method": "Banker's Rounding",
+        "smallest_currency_fraction_minor": 0,
+        "disable_rounded_total": false,
+        "round_row_wise_tax": false,
+        "tax_rate_precision": 3
+      },
+      "settings": {
+        "invoice_type": "Sales Invoice",
+        "submit_timeout_ms": 15000,
+        "stock_uom_editing": false,
+        "cash_variance_tolerance_minor": 0,
+        "partial_payment_allowed": false,
+        "invoice_fields": [],
+        "extensions": [],
+        "return_reasons": [
+          {
+            "code": "damaged",
+            "label": "Damaged or faulty",
+            "requires_note": false
+          },
+          {
+            "code": "wrong_item",
+            "label": "Wrong item",
+            "requires_note": false
+          },
+          {
+            "code": "changed_mind",
+            "label": "Customer changed mind",
+            "requires_note": false
+          },
+          {
+            "code": "price_dispute",
+            "label": "Price dispute",
+            "requires_note": true
+          },
+          {
+            "code": "other",
+            "label": "Other",
+            "requires_note": true
+          }
+        ],
+        "cash_movement": {
+          "kinds": [
+            "pay_in",
+            "pay_out",
+            "drop"
+          ],
+          "reasons": [
+            {
+              "code": "float",
+              "label": "Change float"
+            },
+            {
+              "code": "bank_deposit",
+              "label": "Bank deposit"
+            },
+            {
+              "code": "expense",
+              "label": "Petty expense"
+            },
+            {
+              "code": "safe_drop",
+              "label": "Safe drop"
+            },
+            {
+              "code": "correction",
+              "label": "Correction"
+            },
+            {
+              "code": "other",
+              "label": "Other"
+            }
+          ],
+          "supervisor_required_over_minor": 0
+        },
+        "loyalty_provider": "erpnext_native",
+        "price_list_policy": "profile"
+      },
+      "permissions": {
+        "roles": [
+          "DayBox Cashier"
+        ],
+        "can_open_shift": true,
+        "can_sell": true,
+        "can_return": true,
+        "can_override_price": false,
+        "max_line_discount_pct": 100.0,
+        "max_bill_discount_pct": 100.0,
+        "can_close_shift": true,
+        "can_approve_variance": false,
+        "can_edit_customer": true,
+        "can_cash_movement": true,
+        "can_return_without_invoice": false,
+        "can_send_bill": true
+      },
+      "shift": {
+        "status": "None"
+      }
+    }
+  }
+}

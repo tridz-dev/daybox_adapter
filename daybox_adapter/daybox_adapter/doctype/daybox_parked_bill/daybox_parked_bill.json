@@ -1,0 +1,34 @@
+{
+ "doctype": "DocType",
+ "name": "DayBox Parked Bill",
+ "module": "DayBox Adapter",
+ "custom": 0,
+ "autoname": "field:park_id",
+ "naming_rule": "By fieldname",
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "park_id", "label": "Park Id", "fieldtype": "Data", "reqd": 1, "unique": 1, "length": 64},
+  {"fieldname": "request_id", "label": "Request Id", "fieldtype": "Data", "reqd": 1, "unique": 1, "length": 36},
+  {"fieldname": "terminal_id", "label": "Terminal Id", "fieldtype": "Data", "reqd": 1, "length": 140},
+  {"fieldname": "opening_entry", "label": "Opening Entry", "fieldtype": "Data", "reqd": 1, "length": 140},
+  {"fieldname": "status", "label": "Status", "fieldtype": "Select", "options": "parked\nrecalled\ndiscarded", "reqd": 1, "search_index": 1},
+  {"fieldname": "label", "label": "Label", "fieldtype": "Data", "length": 140},
+  {"fieldname": "note", "label": "Note", "fieldtype": "Small Text"},
+  {"fieldname": "customer", "label": "Customer", "fieldtype": "Data", "length": 140},
+  {"fieldname": "cashier", "label": "Cashier", "fieldtype": "Data", "length": 140},
+  {"fieldname": "payload", "label": "Payload", "fieldtype": "Long Text"},
+  {"fieldname": "payload_hash", "label": "Payload Hash", "fieldtype": "Data", "length": 64},
+  {"fieldname": "parked_at", "label": "Parked At", "fieldtype": "Datetime"},
+  {"fieldname": "closed_at", "label": "Closed At", "fieldtype": "Datetime"},
+  {"fieldname": "closed_by", "label": "Closed By", "fieldtype": "Data", "length": 140},
+  {"fieldname": "close_request_id", "label": "Close Request Id", "fieldtype": "Data", "unique": 1, "length": 36}
+ ],
+ "permissions": [
+  {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1, "report": 1, "export": 1}
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "editable_grid": 0,
+ "index_web_pages_for_search": 0
+}

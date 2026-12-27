@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.submit_sale",
+  "as": "daybox.cashier1",
+  "body": {
+    "request_id": "9739134f-6614-4910-bc61-5ac36e0fd0e4",
+    "payload_hash": "x",
+    "terminal_id": "T",
+    "opening_entry": "POS-OPE-2026-00346",
+    "cart": "{nope",
+    "tenders": "[]",
+    "expected_total_minor": 1
+  }
+}

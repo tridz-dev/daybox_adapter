@@ -1,0 +1,90 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:31:22.377371"
+      },
+      "invoice": "ACC-SINV-P2A-2026-00158",
+      "doctype": "Sales Invoice",
+      "docstatus": 1,
+      "request_id": "52e9f361-8d77-4f06-ad6d-24f96b217648",
+      "replayed": false,
+      "totals": {
+        "total_minor": 10000,
+        "net_total_minor": 10000,
+        "discount_amount_minor": 0,
+        "total_taxes_minor": 1800,
+        "grand_total_minor": 11800,
+        "rounding_adjustment_minor": 0,
+        "rounded_total_minor": 11800,
+        "payable_minor": 11800,
+        "loyalty_amount_minor": 0,
+        "tender_due_minor": 11800
+      },
+      "paid_minor": 11800,
+      "change_minor": 0,
+      "outstanding_minor": 0,
+      "posting_datetime": "2026-12-21T13:31:21.715331",
+      "receipt": {
+        "invoice": "ACC-SINV-P2A-2026-00158",
+        "is_return": false,
+        "return_against": null,
+        "company": {
+          "name": "DayBox Test Co",
+          "address": null,
+          "tax_id": null
+        },
+        "terminal_id": "T-03",
+        "cashier": "daybox.cashier1@dbxr.test",
+        "customer": "Walk-in Customer",
+        "posting_datetime": "2026-12-21T13:31:21.715331",
+        "currency": "INR",
+        "lines": [
+          {
+            "item_code": "DBX-0006",
+            "item_name": "Grocery item 6",
+            "qty": 1.0,
+            "uom": "Nos",
+            "rate_minor": 10000,
+            "amount_minor": 10000,
+            "discount_minor": 0
+          }
+        ],
+        "taxes": [
+          {
+            "description": "GST 18 Exclusive",
+            "rate": 18.0,
+            "amount_minor": 1800
+          }
+        ],
+        "totals": {
+          "total_minor": 10000,
+          "net_total_minor": 10000,
+          "discount_amount_minor": 0,
+          "total_taxes_minor": 1800,
+          "grand_total_minor": 11800,
+          "rounding_adjustment_minor": 0,
+          "rounded_total_minor": 11800,
+          "payable_minor": 11800,
+          "loyalty_amount_minor": 0,
+          "tender_due_minor": 11800
+        },
+        "tenders": [
+          {
+            "mode_of_payment": "Card",
+            "amount_minor": 11800,
+            "reference_no": null
+          }
+        ],
+        "change_minor": 0,
+        "coupon_code": null,
+        "remarks": null
+      },
+      "effects": []
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+ "doctype": "DocType",
+ "name": "DayBox Terminal",
+ "module": "DayBox Adapter",
+ "custom": 0,
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "terminal_id",
+   "label": "Terminal Id",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "reqd": 1,
+   "search_index": 1,
+   "length": 140
+  },
+  {
+   "fieldname": "label",
+   "label": "Label",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "pos_profile",
+   "label": "Pos Profile",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "till_user",
+   "label": "Till User",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "search_index": 1
+  },
+  {
+   "fieldname": "created_by",
+   "label": "Created By",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "key_id",
+   "label": "Key Id",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "length": 16
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "in_list_view": 0,
+   "options": "Active\nRevoked",
+   "default": "Active",
+   "search_index": 1
+  },
+  {
+   "fieldname": "profile_assigned",
+   "label": "Profile Assigned",
+   "fieldtype": "Check",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "minted_at",
+   "label": "Minted At",
+   "fieldtype": "Datetime",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "last_seen_at",
+   "label": "Last Seen At",
+   "fieldtype": "Datetime",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "revoked_at",
+   "label": "Revoked At",
+   "fieldtype": "Datetime",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "revoked_by",
+   "label": "Revoked By",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "editable_grid": 0,
+ "index_web_pages_for_search": 0,
+ "naming_rule": "Random"
+}

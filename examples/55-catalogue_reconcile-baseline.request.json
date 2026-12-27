@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.catalogue_reconcile",
+  "as": "daybox.cashier1",
+  "body": {
+    "mode": "buckets",
+    "buckets": [],
+    "bucket_prefix_len": 6
+  }
+}

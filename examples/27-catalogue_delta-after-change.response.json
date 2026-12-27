@@ -1,0 +1,74 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:31:23.531631"
+      },
+      "items": [],
+      "prices": [
+        {
+          "item_code": "DBX-0012",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 9150,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T13:31:23.351913"
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "DBX-0008",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 123.0,
+          "reserved_qty": 0.0,
+          "available_qty": 123.0,
+          "modified": "2026-12-21T13:30:49.294706"
+        },
+        {
+          "item_code": "DBX-0007",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 376.0,
+          "reserved_qty": 0.0,
+          "available_qty": 376.0,
+          "modified": "2026-12-21T13:30:54.752842"
+        },
+        {
+          "item_code": "DBX-0009",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 302.0,
+          "reserved_qty": 0.0,
+          "available_qty": 302.0,
+          "modified": "2026-12-21T13:30:54.764889"
+        },
+        {
+          "item_code": "DBX-0011",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 261.0,
+          "reserved_qty": 0.0,
+          "available_qty": 261.0,
+          "modified": "2026-12-21T13:31:13.076565"
+        },
+        {
+          "item_code": "DBX-0006",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 390.0,
+          "reserved_qty": 0.0,
+          "available_qty": 390.0,
+          "modified": "2026-12-21T13:31:22.166467"
+        }
+      ],
+      "tombstones": [],
+      "next_cursor": "eyJpYXQiOiIyMDI2LTEyLTIxVDEzOjMxOjIzLjUwMDg5NiIsImkiOlsiMjAyNi0xMi0yMSAxMzozMDo0My4zMDk0NDgiLCJEQlgtMDAwNyJdLCJwIjpbIjIwMjYtMTItMjEgMTM6MzE6MjMuMzUxOTEzIiwiamM4NGc1OGcwdiJdLCJzIjpbIjIwMjYtMTItMjEgMTM6MzE6MjIuMTY2NDY3Iiwiamk5aGc5bnI4YiJdLCJ0IjpbIjIwMjYtMTItMjEgMTM6Mjc6NDUuMjUxNTUzIiwiNXRzazcxZGluYSJdfQ==",
+      "has_more": false,
+      "full_reload_required": false
+    }
+  }
+}

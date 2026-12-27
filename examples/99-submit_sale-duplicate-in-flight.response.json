@@ -1,0 +1,15 @@
+{
+  "http_status": 409,
+  "body": {
+    "daybox_error": {
+      "code": "DuplicateInFlight",
+      "message": "A submit with this request_id is already running",
+      "retryable": true,
+      "details": {
+        "request_id": "d0a33202-5fcc-4d0e-86e5-1d6c3910659b"
+      }
+    },
+    "exc_type": "DuplicateInFlight",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"DuplicateInFlight\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"A submit with this request_id is already running\\\\\\\", \\\\\\\"retryable\\\\\\\": true, \\\\\\\"details\\\\\\\": {\\\\\\\"request_id\\\\\\\": \\\\\\\"d0a33202-5fcc-4d0e-86e5-1d6c3910659b\\\\\\\"}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"DuplicateInFlight\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

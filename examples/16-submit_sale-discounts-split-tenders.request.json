@@ -1,0 +1,46 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.submit_sale",
+  "as": "daybox.cashier1",
+  "body": {
+    "request_id": "eaf5ff91-8edb-46c8-bab1-bac8086e811d",
+    "payload_hash": "sha256:2929c6b5c205fc9f70e95995239a09d7b1996a6b62042d9628b8d96d1c6ea0ab",
+    "terminal_id": "T-01",
+    "opening_entry": "POS-OPE-2026-00338",
+    "cart": {
+      "pos_profile": "DBX P2 Counter",
+      "lines": [
+        {
+          "line_id": "L4",
+          "item_code": "DBX-0007",
+          "qty": 2,
+          "discount_pct": 5
+        },
+        {
+          "line_id": "L5",
+          "item_code": "DBX-0009",
+          "qty": 1,
+          "discount_amount_minor": 1000
+        }
+      ],
+      "additional_discount_pct": 10
+    },
+    "tenders": [
+      {
+        "mode_of_payment": "Cash",
+        "amount_minor": 10000,
+        "tendered_minor": 10000
+      },
+      {
+        "mode_of_payment": "Card",
+        "amount_minor": 5000,
+        "reference_no": "CARD-REF-1"
+      },
+      {
+        "mode_of_payment": "UPI",
+        "amount_minor": 18900
+      }
+    ],
+    "expected_total_minor": 33900
+  }
+}

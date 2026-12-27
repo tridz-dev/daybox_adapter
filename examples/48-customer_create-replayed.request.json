@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.customer_create",
+  "as": "daybox.cashier1",
+  "body": {
+    "request_id": "31236ecc-f815-4730-8736-ec4d483eec96",
+    "customer_name": "E2E Cust c39f47"
+  }
+}

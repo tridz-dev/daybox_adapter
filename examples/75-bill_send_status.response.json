@@ -1,0 +1,37 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:37.325279"
+      },
+      "invoice": "ACC-SINV-P2A-2026-00191",
+      "sends": [
+        {
+          "source": "manual",
+          "channel": "email",
+          "to": "tcredit@example.test",
+          "status": "queued",
+          "request_id": "4479b375-41b3-499e-b09e-f8387d666b78",
+          "provider_ref": "9u69ekj3lj",
+          "error": null,
+          "at": "2026-12-21T13:34:36.068729"
+        },
+        {
+          "source": "manual",
+          "channel": "sms",
+          "to": "+919000022222",
+          "status": "failed",
+          "request_id": "d86f5910-36b7-49ad-8ace-8304e55b42a1",
+          "provider_ref": null,
+          "error": "sms_not_configured",
+          "at": "2026-12-21T13:34:36.812066"
+        }
+      ],
+      "auto_send_active": false
+    }
+  }
+}

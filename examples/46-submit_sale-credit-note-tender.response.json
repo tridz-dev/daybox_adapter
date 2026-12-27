@@ -1,0 +1,92 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:24.603319"
+      },
+      "invoice": "ACC-SINV-P2A-2026-00193",
+      "doctype": "Sales Invoice",
+      "docstatus": 1,
+      "request_id": "2be62fd5-f350-46b9-9708-93352c84254e",
+      "replayed": false,
+      "totals": {
+        "total_minor": 9150,
+        "net_total_minor": 9150,
+        "discount_amount_minor": 0,
+        "total_taxes_minor": 1647,
+        "grand_total_minor": 10797,
+        "rounding_adjustment_minor": 3,
+        "rounded_total_minor": 10800,
+        "payable_minor": 10800,
+        "loyalty_amount_minor": 0,
+        "tender_due_minor": 10800
+      },
+      "paid_minor": 1000,
+      "change_minor": 0,
+      "outstanding_minor": 0,
+      "posting_datetime": "2026-12-21T13:34:23.066328",
+      "receipt": {
+        "invoice": "ACC-SINV-P2A-2026-00193",
+        "is_return": false,
+        "return_against": null,
+        "company": {
+          "name": "DayBox Test Co",
+          "address": null,
+          "tax_id": null
+        },
+        "terminal_id": "T-20",
+        "cashier": "daybox.cashier1@dbxr.test",
+        "customer": "DBX E2E Credit 0fa545e3",
+        "posting_datetime": "2026-12-21T13:34:23.066328",
+        "currency": "INR",
+        "lines": [
+          {
+            "item_code": "DBX-0012",
+            "item_name": "Grocery item 12",
+            "qty": 1.0,
+            "uom": "Nos",
+            "rate_minor": 9150,
+            "amount_minor": 9150,
+            "discount_minor": 0
+          }
+        ],
+        "taxes": [
+          {
+            "description": "GST 18 Exclusive",
+            "rate": 18.0,
+            "amount_minor": 1647
+          }
+        ],
+        "totals": {
+          "total_minor": 9150,
+          "net_total_minor": 9150,
+          "discount_amount_minor": 0,
+          "total_taxes_minor": 1647,
+          "grand_total_minor": 10797,
+          "rounding_adjustment_minor": 3,
+          "rounded_total_minor": 10800,
+          "payable_minor": 10800,
+          "loyalty_amount_minor": 0,
+          "tender_due_minor": 10800
+        },
+        "tenders": [
+          {
+            "mode_of_payment": "Cash",
+            "amount_minor": 1000,
+            "reference_no": null
+          }
+        ],
+        "change_minor": 0,
+        "coupon_code": null,
+        "remarks": null,
+        "credit_applied_minor": 9800
+      },
+      "effects": []
+    },
+    "_server_messages": "[\"{\\\"message\\\":\\\"Successfully Reconciled\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"Message\\\"}\"]"
+  }
+}

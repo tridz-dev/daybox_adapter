@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.find_sale",
+  "as": "daybox.cashier1",
+  "body": {
+    "request_id": "d9a94d4f-58f6-452e-a05d-194fe9e7e95c"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:03.624761"
+      },
+      "lines": [
+        {
+          "line_id": "L1",
+          "item_code": "DBX-0009",
+          "qty": 2.0,
+          "uom": "Nos",
+          "conversion_factor": 1.0,
+          "price_list_rate_minor": 12000,
+          "rate_minor": 12000,
+          "discount_pct": 0.0,
+          "discount_amount_minor": 0,
+          "amount_minor": 24000,
+          "net_rate_minor": 11400,
+          "net_amount_minor": 22800,
+          "item_tax_template": null,
+          "pricing_rules": [],
+          "is_free_item": false,
+          "warnings": []
+        },
+        {
+          "line_id": "L2",
+          "item_code": "DBX-0012",
+          "qty": 1.0,
+          "uom": "Nos",
+          "conversion_factor": 1.0,
+          "price_list_rate_minor": 9150,
+          "rate_minor": 9150,
+          "discount_pct": 0.0,
+          "discount_amount_minor": 0,
+          "amount_minor": 9150,
+          "net_rate_minor": 8692,
+          "net_amount_minor": 8692,
+          "item_tax_template": null,
+          "pricing_rules": [],
+          "is_free_item": false,
+          "warnings": []
+        }
+      ],
+      "taxes": [
+        {
+          "account_head": "Output Tax 18% - DBX",
+          "rate": 18.0,
+          "tax_amount_minor": 5669,
+          "total_minor": 37161,
+          "included_in_print_rate": false
+        }
+      ],
+      "totals": {
+        "total_minor": 33150,
+        "net_total_minor": 31492,
+        "discount_amount_minor": 1956,
+        "total_taxes_minor": 5669,
+        "grand_total_minor": 37161,
+        "rounding_adjustment_minor": 39,
+        "rounded_total_minor": 37200,
+        "payable_minor": 37200,
+        "loyalty_amount_minor": 0,
+        "tender_due_minor": 37200,
+        "offers_total_minor": 0
+      },
+      "free_items": [],
+      "extensions": {
+        "provider": "erpnext_native",
+        "available": true,
+        "effects": [],
+        "offers": [],
+        "warnings": []
+      },
+      "engine": {
+        "rounding_method": "Banker's Rounding",
+        "round_row_wise_tax": false,
+        "smallest_currency_fraction_minor": 0,
+        "passes": 1
+      },
+      "price_state_version": "e2e55aaacdbdc79c",
+      "offers": [],
+      "coupon": null,
+      "loyalty": null
+    }
+  }
+}

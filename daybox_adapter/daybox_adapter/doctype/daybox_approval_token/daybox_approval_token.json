@@ -1,0 +1,117 @@
+{
+ "doctype": "DocType",
+ "name": "DayBox Approval Token",
+ "module": "DayBox Adapter",
+ "custom": 0,
+ "autoname": "field:approval_id",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "approval_id",
+   "label": "Approval Id",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "reqd": 1,
+   "unique": 1,
+   "length": 64
+  },
+  {
+   "fieldname": "token_hash",
+   "label": "Token Hash",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "length": 64,
+   "unique": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "action",
+   "label": "Action",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "supervisor",
+   "label": "Supervisor",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cashier",
+   "label": "Cashier",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "search_index": 1
+  },
+  {
+   "fieldname": "terminal_id",
+   "label": "Terminal Id",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "request_id",
+   "label": "Request Id",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "search_index": 1
+  },
+  {
+   "fieldname": "opening_entry",
+   "label": "Opening Entry",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "amount_minor",
+   "label": "Amount Minor",
+   "fieldtype": "Long Int",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "payload_hash",
+   "label": "Payload Hash",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "expires_at",
+   "label": "Expires At",
+   "fieldtype": "Datetime",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "used_at",
+   "label": "Used At",
+   "fieldtype": "Datetime",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "used_request_id",
+   "label": "Used Request Id",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "reason",
+   "label": "Reason",
+   "fieldtype": "Small Text",
+   "in_list_view": 0
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "editable_grid": 0,
+ "index_web_pages_for_search": 0,
+ "naming_rule": "By fieldname"
+}

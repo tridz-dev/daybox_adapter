@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.customer_create",
+  "as": "daybox.cashier1",
+  "body": {
+    "request_id": "253dd9ac-fcb2-4ac0-bf44-9b1e34006c0e",
+    "customer_name": "Dup",
+    "mobile_no": "+91 98765 43210"
+  }
+}

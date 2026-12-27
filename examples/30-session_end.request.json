@@ -1,0 +1,6 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.session_end",
+  "as": "daybox.cashier1",
+  "body": {}
+}

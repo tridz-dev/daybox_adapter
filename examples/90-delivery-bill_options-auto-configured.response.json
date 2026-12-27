@@ -1,0 +1,60 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "5a253114a7b939ad",
+        "server_time": "2026-12-21T13:56:11.372391"
+      },
+      "channels": {
+        "email": {
+          "available": true,
+          "queued": true,
+          "reason": null,
+          "auto_configured": true,
+          "manual_send_offered": false,
+          "auto_notifications": [
+            "DBX Delivery Auto Bill"
+          ]
+        },
+        "sms": {
+          "available": false,
+          "queued": false,
+          "reason": "sms_not_configured",
+          "auto_configured": false,
+          "manual_send_offered": false,
+          "auto_notifications": []
+        },
+        "whatsapp": {
+          "available": false,
+          "queued": false,
+          "reason": "no_provider",
+          "auto_configured": false,
+          "manual_send_offered": false,
+          "auto_notifications": []
+        }
+      },
+      "auto_send": [
+        {
+          "notification": "DBX Delivery Auto Bill",
+          "channel": "email",
+          "event": "Submit",
+          "condition": null
+        }
+      ],
+      "auto_send_active": true,
+      "pdf_available": true,
+      "pdf_generator": "chrome",
+      "print_formats": [
+        "Sales Invoice Classic",
+        "Sales Invoice Modern",
+        "Sales Invoice Bordered",
+        "Sales Invoice Modern with Images",
+        "Sales Invoice Return",
+        "Sales Auditing Voucher"
+      ]
+    }
+  }
+}

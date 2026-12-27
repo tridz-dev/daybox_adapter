@@ -1,0 +1,32 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:26.412488"
+      },
+      "customers": [
+        {
+          "name": "DBX T Loyal",
+          "customer_name": "DBX T Loyal",
+          "mobile_no": "+91 98765 43210",
+          "email_id": "tloyal@example.test",
+          "customer_group": "Individual",
+          "default_price_list": null,
+          "tax_id": null,
+          "loyalty_program": "DBX Loyalty",
+          "is_default": false,
+          "default_payment_mode": null,
+          "modified": "2026-12-21T13:25:23.690423",
+          "loyalty_points": 150,
+          "loyalty_conversion_factor": 1.0,
+          "credit_balance_minor": 0,
+          "credit_notes": []
+        }
+      ]
+    }
+  }
+}

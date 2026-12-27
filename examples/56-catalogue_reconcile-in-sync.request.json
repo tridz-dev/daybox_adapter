@@ -1,0 +1,86 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.catalogue_reconcile",
+  "as": "daybox.cashier1",
+  "body": {
+    "mode": "buckets",
+    "buckets": [
+      {
+        "prefix": "DBX-00",
+        "count": 199,
+        "hash": "05456fad68f12826"
+      },
+      {
+        "prefix": "DBX-01",
+        "count": 200,
+        "hash": "552fb379b0e653df"
+      },
+      {
+        "prefix": "DBX-02",
+        "count": 2,
+        "hash": "ec8dabdcdc75ece5"
+      },
+      {
+        "prefix": "DBX-EX",
+        "count": 2,
+        "hash": "f5a6c721d2665261"
+      },
+      {
+        "prefix": "DBX-LA",
+        "count": 2,
+        "hash": "d0ff889968ddfbc1"
+      },
+      {
+        "prefix": "DBX-MI",
+        "count": 2,
+        "hash": "1afa7549aed9d42c"
+      },
+      {
+        "prefix": "DBX-NO",
+        "count": 2,
+        "hash": "14c2056f5b7dff14"
+      },
+      {
+        "prefix": "DBX-PH",
+        "count": 2,
+        "hash": "024d4f89d17bbaab"
+      },
+      {
+        "prefix": "DBX-RI",
+        "count": 2,
+        "hash": "8bcae03e97d52f20"
+      },
+      {
+        "prefix": "DBX-SE",
+        "count": 1,
+        "hash": "8c63075598cf420d"
+      },
+      {
+        "prefix": "DBX-TA",
+        "count": 2,
+        "hash": "02216bcc59277d83"
+      },
+      {
+        "prefix": "DBX-TS",
+        "count": 7,
+        "hash": "5330751ec8e7279e"
+      },
+      {
+        "prefix": "DBX-WA",
+        "count": 2,
+        "hash": "b3a6b21fc83911bf"
+      },
+      {
+        "prefix": "DBX-ZE",
+        "count": 2,
+        "hash": "0bfb8e426ba4ec8e"
+      },
+      {
+        "prefix": "R3-LAS",
+        "count": 2,
+        "hash": "f4935ed1d5014825"
+      }
+    ],
+    "bucket_prefix_len": 6
+  }
+}

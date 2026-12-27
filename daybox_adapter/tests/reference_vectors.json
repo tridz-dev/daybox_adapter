@@ -1,0 +1,113 @@
+{
+ "note": "R5 L5: one rule for a keyed payment or refund reference on the till (daybox-core paymode.rs) and the server (cardbatch.checked_reference): trimmed, upper-cased, lo..hi ASCII letters or digits, and never 13 or more digits in a row (a card number). Both sides test these vectors.",
+ "upi": {
+  "lo": 6,
+  "hi": 22
+ },
+ "refund": {
+  "lo": 4,
+  "hi": 22
+ },
+ "cases": [
+  {
+   "kind": "refund",
+   "in": " ab12 ",
+   "out": "AB12"
+  },
+  {
+   "kind": "refund",
+   "in": "abc",
+   "out": null
+  },
+  {
+   "kind": "refund",
+   "in": " rfnd4821 ",
+   "out": "RFND4821"
+  },
+  {
+   "kind": "refund",
+   "in": "ab12 3",
+   "out": null
+  },
+  {
+   "kind": "refund",
+   "in": "AB-123",
+   "out": null
+  },
+  {
+   "kind": "refund",
+   "in": "4111111111111111",
+   "out": null
+  },
+  {
+   "kind": "refund",
+   "in": "1234567890123",
+   "out": null
+  },
+  {
+   "kind": "refund",
+   "in": "123456789012",
+   "out": "123456789012"
+  },
+  {
+   "kind": "refund",
+   "in": "A1234567890123B",
+   "out": null
+  },
+  {
+   "kind": "refund",
+   "in": "TXN1234567A1234567B12",
+   "out": "TXN1234567A1234567B12"
+  },
+  {
+   "kind": "refund",
+   "in": "AAAAAAAAAAAAAAAAAAAAAAA",
+   "out": null
+  },
+  {
+   "kind": "refund",
+   "in": "AAAAAAAAAAAAAAAAAAAAAA",
+   "out": "AAAAAAAAAAAAAAAAAAAAAA"
+  },
+  {
+   "kind": "upi",
+   "in": "412345678901",
+   "out": "412345678901"
+  },
+  {
+   "kind": "upi",
+   "in": " t2412abc9 ",
+   "out": "T2412ABC9"
+  },
+  {
+   "kind": "upi",
+   "in": "12345",
+   "out": null
+  },
+  {
+   "kind": "upi",
+   "in": "1234567890123",
+   "out": null
+  },
+  {
+   "kind": "upi",
+   "in": "UPI1234567890123",
+   "out": null
+  },
+  {
+   "kind": "upi",
+   "in": "PAY1234567X1234567Y",
+   "out": "PAY1234567X1234567Y"
+  },
+  {
+   "kind": "upi",
+   "in": "12 34",
+   "out": null
+  },
+  {
+   "kind": "upi",
+   "in": "₹123456",
+   "out": null
+  }
+ ]
+}

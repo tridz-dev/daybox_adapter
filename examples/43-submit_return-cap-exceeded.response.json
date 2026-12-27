@@ -1,0 +1,18 @@
+{
+  "http_status": 422,
+  "body": {
+    "daybox_error": {
+      "code": "ReturnCapExceeded",
+      "message": "Return quantity is above what is left on the original row",
+      "retryable": false,
+      "details": {
+        "reason": "qty",
+        "row": "9lqpao4qnk",
+        "requested_qty": 5,
+        "returnable_qty": 1.0
+      }
+    },
+    "exc_type": "ReturnCapExceeded",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"ReturnCapExceeded\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"Return quantity is above what is left on the original row\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"reason\\\\\\\": \\\\\\\"qty\\\\\\\", \\\\\\\"row\\\\\\\": \\\\\\\"9lqpao4qnk\\\\\\\", \\\\\\\"requested_qty\\\\\\\": 5, \\\\\\\"returnable_qty\\\\\\\": 1.0}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"ReturnCapExceeded\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

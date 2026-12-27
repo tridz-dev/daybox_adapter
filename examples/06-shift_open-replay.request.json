@@ -1,0 +1,20 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.shift_open",
+  "as": "daybox.cashier1",
+  "body": {
+    "terminal_id": "T-01",
+    "pos_profile": "DBX P2 Counter",
+    "request_id": "c7f07067-a92c-444d-93a5-6a47a1250635",
+    "balance_details": [
+      {
+        "mode_of_payment": "Cash",
+        "amount_minor": 100000
+      },
+      {
+        "mode_of_payment": "Card",
+        "amount_minor": 0
+      }
+    ]
+  }
+}

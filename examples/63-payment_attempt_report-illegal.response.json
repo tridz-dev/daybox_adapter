@@ -1,0 +1,17 @@
+{
+  "http_status": 417,
+  "body": {
+    "daybox_error": {
+      "code": "ValidationFailed",
+      "message": "unknown to declined is not allowed",
+      "retryable": false,
+      "details": {
+        "reason": "illegal_transition",
+        "from": "unknown",
+        "to": "declined"
+      }
+    },
+    "exc_type": "ValidationFailed",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"ValidationFailed\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"unknown to declined is not allowed\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"reason\\\\\\\": \\\\\\\"illegal_transition\\\\\\\", \\\\\\\"from\\\\\\\": \\\\\\\"unknown\\\\\\\", \\\\\\\"to\\\\\\\": \\\\\\\"declined\\\\\\\"}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"ValidationFailed\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.send_bill",
+  "as": "daybox.cashier2",
+  "body": {
+    "request_id": "f1e78437-9a5a-4d96-98aa-c20d6696d539",
+    "invoice": "ACC-SINV-P2A-2026-00262",
+    "channel": "sms",
+    "to": "+919000022222"
+  }
+}

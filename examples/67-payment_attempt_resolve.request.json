@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.payment_attempt_resolve",
+  "as": "daybox.supervisor",
+  "body": {
+    "attempt_id": "e2e-f868875f-d",
+    "resolution": "not_charged",
+    "evidence": "terminal shows no charge, slip 0042",
+    "supervisor_token": "n/a"
+  }
+}

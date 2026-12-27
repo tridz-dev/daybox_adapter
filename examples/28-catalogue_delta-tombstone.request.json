@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.catalogue_delta",
+  "as": "daybox.cashier1",
+  "body": {
+    "cursor": "eyJpYXQiOiIyMDI2LTEyLTIxVDEzOjMxOjI0LjUyMzU4NSIsImkiOlsiMjAyNi0xMi0yMSAxMzozMToyNC4wOTcxMDciLCJEQlgtVEVNUC1UT01CIl0sInAiOlsiMjAyNi0xMi0yMSAxMzozMToyMy4zNTE5MTMiLCJqYzg0ZzU4ZzB2Il0sInMiOlsiMjAyNi0xMi0yMSAxMzozMToyMi4xNjY0NjciLCJqaTloZzlucjhiIl0sInQiOlsiMjAyNi0xMi0yMSAxMzoyNzo0NS4yNTE1NTMiLCI1dHNrNzFkaW5hIl19",
+    "limit": 100,
+    "pos_profile": "DBX P2 Counter"
+  }
+}

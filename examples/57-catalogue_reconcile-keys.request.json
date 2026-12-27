@@ -1,0 +1,12 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.catalogue_reconcile",
+  "as": "daybox.cashier1",
+  "body": {
+    "mode": "keys",
+    "keys": [
+      "DBX-0005",
+      "DBX-GONE"
+    ]
+  }
+}

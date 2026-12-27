@@ -1,0 +1,87 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:13.925393"
+      },
+      "invoice": "ACC-SINV-2026-00912",
+      "return_against": "ACC-SINV-P2A-2026-00191",
+      "request_id": "68aef1a3-8266-472f-a468-0b0a81b9d48a",
+      "replayed": false,
+      "totals": {
+        "total_minor": -12000,
+        "net_total_minor": -11400,
+        "discount_amount_minor": -708,
+        "total_taxes_minor": -2052,
+        "grand_total_minor": -13452,
+        "rounding_adjustment_minor": -48,
+        "rounded_total_minor": -13500,
+        "payable_minor": -13500,
+        "loyalty_amount_minor": 0,
+        "tender_due_minor": -13500
+      },
+      "refunded_minor": 13500,
+      "receipt": {
+        "invoice": "ACC-SINV-2026-00912",
+        "is_return": true,
+        "return_against": "ACC-SINV-P2A-2026-00191",
+        "company": {
+          "name": "DayBox Test Co",
+          "address": null,
+          "tax_id": null
+        },
+        "terminal_id": "T-20",
+        "cashier": "daybox.cashier1@dbxr.test",
+        "customer": "Walk-in Customer",
+        "posting_datetime": "2026-12-21T13:34:13.073138",
+        "currency": "INR",
+        "lines": [
+          {
+            "item_code": "DBX-0009",
+            "item_name": "Grocery item 9",
+            "qty": -1.0,
+            "uom": "Nos",
+            "rate_minor": 12000,
+            "amount_minor": -12000,
+            "discount_minor": 0
+          }
+        ],
+        "taxes": [
+          {
+            "description": "GST 18 Exclusive",
+            "rate": 18.0,
+            "amount_minor": -2052
+          }
+        ],
+        "totals": {
+          "total_minor": -12000,
+          "net_total_minor": -11400,
+          "discount_amount_minor": -708,
+          "total_taxes_minor": -2052,
+          "grand_total_minor": -13452,
+          "rounding_adjustment_minor": -48,
+          "rounded_total_minor": -13500,
+          "payable_minor": -13500,
+          "loyalty_amount_minor": 0,
+          "tender_due_minor": -13500
+        },
+        "tenders": [
+          {
+            "mode_of_payment": "Card",
+            "amount_minor": -13500,
+            "reference_no": "RRN-77"
+          }
+        ],
+        "change_minor": 0,
+        "coupon_code": null,
+        "remarks": null
+      },
+      "refund_mode": "original_tender",
+      "reason_code": "damaged"
+    }
+  }
+}

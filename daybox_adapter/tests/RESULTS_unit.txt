@@ -1,0 +1,103 @@
+### test_adapter
+test_error_codes_match_the_spec_table (daybox_adapter.tests.test_adapter.TestPure.test_error_codes_match_the_spec_table) ... ok
+test_golden_vectors_shared_with_daybox_core (daybox_adapter.tests.test_adapter.TestPure.test_golden_vectors_shared_with_daybox_core)
+Every vector of the file daybox-core also reads: canonical_json and sha256 reproduce exactly. ... ok
+test_money_inputs_are_validated_not_coerced (daybox_adapter.tests.test_adapter.TestPure.test_money_inputs_are_validated_not_coerced) ... ok
+test_the_wire_request_maps_to_the_core_sale_vector (daybox_adapter.tests.test_adapter.TestPure.test_the_wire_request_maps_to_the_core_sale_vector)
+A wire submit_sale rebuilt into core's SaleRequest object hashes to the golden vector sale_basic_ascii. ... ok
+test_to_minor_is_decimal_and_precision_follows_the_currency (daybox_adapter.tests.test_adapter.TestPure.test_to_minor_is_decimal_and_precision_follows_the_currency) ... ok
+test_close_waits_for_a_sale_holding_the_fence_then_rejects_later_sales (daybox_adapter.tests.test_adapter.TestSite.test_close_waits_for_a_sale_holding_the_fence_then_rejects_later_sales)
+Acceptance (f): a sale in flight finishes before close_prepare returns and is in its ... ok
+test_concurrent_shift_open_yields_one_open_entry (daybox_adapter.tests.test_adapter.TestSite.test_concurrent_shift_open_yields_one_open_entry)
+Native check-then-insert lets two openings through (runtime evidence D05); the POS Profile ... ok
+test_find_sale_in_flight_and_duplicate_in_flight_while_the_lock_is_held (daybox_adapter.tests.test_adapter.TestSite.test_find_sale_in_flight_and_duplicate_in_flight_while_the_lock_is_held) ... ok
+test_roles_are_enforced (daybox_adapter.tests.test_adapter.TestSite.test_roles_are_enforced) ... ok
+test_unique_index_backstop_when_the_named_lock_is_bypassed (daybox_adapter.tests.test_adapter.TestSite.test_unique_index_backstop_when_the_named_lock_is_bypassed)
+Both requests skip the lock and pass the lookup: the unique index decides, the loser rolls ... ok
+----------------------------------------------------------------------
+Ran 10 tests in 26.769s
+OK
+shift_open race rounds: [['ShiftAlreadyOpen', 'opened'], ['ShiftAlreadyOpen', 'opened'], ['ShiftAlreadyOpen', 'opened'], ['ShiftAlreadyOpen', 'opened']]
+backstop rounds: [['committed', 'replayed'], ['committed', 'replayed'], ['committed', 'replayed'], ['committed', 'replayed'], ['committed', 'replayed'], ['committed', 'replayed']]
+### test_review_fixes
+test_a_customer_label_that_is_not_a_customer_is_a_daybox_error_and_omitting_it_uses_the_profile_default (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_a_customer_label_that_is_not_a_customer_is_a_daybox_error_and_omitting_it_uses_the_profile_default) ... ok
+test_a_free_item_from_a_pricing_rule_does_not_break_the_line_mapping (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_a_free_item_from_a_pricing_rule_does_not_break_the_line_mapping) ... ok
+test_a_stale_total_is_a_totals_mismatch_even_with_short_tenders (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_a_stale_total_is_a_totals_mismatch_even_with_short_tenders) ... ok
+test_b2_cashier_cannot_steer_warehouse_customer_or_discount_basis (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_b2_cashier_cannot_steer_warehouse_customer_or_discount_basis) ... ok
+test_b2_elevated_restores_the_session (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_b2_elevated_restores_the_session) ... ok
+test_b2_user_permission_on_warehouse_is_not_widened (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_b2_user_permission_on_warehouse_is_not_widened)
+The cashier's warehouse comes from the profile; whatever the request says, the invoice rows carry it. ... ok
+test_b3_direct_close_waits_for_a_held_sale_and_includes_it (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_b3_direct_close_waits_for_a_held_sale_and_includes_it) ... ok
+test_b4_discount_caps_hold_for_amounts_and_for_supervisors (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_b4_discount_caps_hold_for_amounts_and_for_supervisors) ... ok
+test_b5_receipt_tax_rows_sum_to_the_invoice_tax_with_a_bill_discount (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_b5_receipt_tax_rows_sum_to_the_invoice_tax_with_a_bill_discount) ... ok
+test_each_profile_names_its_invoices_from_its_own_series (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_each_profile_names_its_invoices_from_its_own_series) ... ok
+test_every_method_answers_a_guest_with_auth_required_401 (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_every_method_answers_a_guest_with_auth_required_401) ... ok
+test_gl_and_stock_agree_for_a_split_cash_card_sale_with_change (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_gl_and_stock_agree_for_a_split_cash_card_sale_with_change) ... ok
+test_h1_lock_timeout_and_malformed_input_leave_as_daybox_errors (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_h1_lock_timeout_and_malformed_input_leave_as_daybox_errors) ... ok
+test_h2_shift_open_on_another_profile_does_not_wait_for_a_sale (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_h2_shift_open_on_another_profile_does_not_wait_for_a_sale) ... ok
+test_h3_prepare_then_abort_resumes_sales (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_h3_prepare_then_abort_resumes_sales) ... ok
+test_h4_a_supervisor_cannot_approve_their_own_variance_or_override (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_h4_a_supervisor_cannot_approve_their_own_variance_or_override) ... ok
+test_h4_drift_is_capped_for_a_supervisor (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_h4_drift_is_capped_for_a_supervisor) ... ok
+test_h4_supervisor_override_on_a_cashier_shift_is_stamped_to_the_cashier (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_h4_supervisor_override_on_a_cashier_shift_is_stamped_to_the_cashier) ... ok
+test_h5_money_fields_are_not_coerced (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_h5_money_fields_are_not_coerced) ... ok
+test_h6_precision_follows_the_currency (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_h6_precision_follows_the_currency) ... ok
+test_h7_update_stock_off_is_refused_and_item_groups_are_enforced (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_h7_update_stock_off_is_refused_and_item_groups_are_enforced) ... ok
+test_list_rate_minor_from_the_client_is_checked_against_the_price_list (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_list_rate_minor_from_the_client_is_checked_against_the_price_list) ... ok
+test_m2_another_cashier_cannot_read_or_replay_a_sale (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_m2_another_cashier_cannot_read_or_replay_a_sale) ... ok
+test_m2_catalogue_price_list_is_the_profiles (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_m2_catalogue_price_list_is_the_profiles) ... ok
+test_price_drift_and_an_unknown_item_are_not_reported_as_hash_mismatches (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_price_drift_and_an_unknown_item_are_not_reported_as_hash_mismatches) ... ok
+test_pricing_rule_rows_keep_their_discount_fields_when_the_client_sends_none (daybox_adapter.tests.test_review_fixes.TestReviewFixes.test_pricing_rule_rows_keep_their_discount_fields_when_the_client_sends_none)
+M8: the cashier sent no discount, so the pricing rule's percentage must still explain the rate. ... ok
+----------------------------------------------------------------------
+Ran 26 tests in 47.412s
+OK
+### test_customers_pricing
+test_create_is_idempotent_and_refuses_a_duplicate_mobile (daybox_adapter.tests.test_customers_pricing.TestCustomers.test_create_is_idempotent_and_refuses_a_duplicate_mobile) ... ok
+test_search_by_name_phone_in_any_format_and_balances (daybox_adapter.tests.test_customers_pricing.TestCustomers.test_search_by_name_phone_in_any_format_and_balances) ... ok
+test_search_respects_the_profile_customer_groups (daybox_adapter.tests.test_customers_pricing.TestCustomers.test_search_respects_the_profile_customer_groups) ... ok
+test_session_end_reports_the_open_shift_and_closes_nothing (daybox_adapter.tests.test_customers_pricing.TestCustomers.test_session_end_reports_the_open_shift_and_closes_nothing) ... ok
+test_update_contact_loyalty_mode_stale_and_replay (daybox_adapter.tests.test_customers_pricing.TestCustomers.test_update_contact_loyalty_mode_stale_and_replay) ... ok
+test_coupon_check_failures (daybox_adapter.tests.test_customers_pricing.TestPricingLoyaltyCoupons.test_coupon_check_failures) ... ok
+test_coupon_preview_returns_a_bill_discount_effect_and_submit_agrees (daybox_adapter.tests.test_customers_pricing.TestPricingLoyaltyCoupons.test_coupon_preview_returns_a_bill_discount_effect_and_submit_agrees) ... ok
+test_preview_equals_submit_and_effects_are_applied_effects (daybox_adapter.tests.test_customers_pricing.TestPricingLoyaltyCoupons.test_preview_equals_submit_and_effects_are_applied_effects) ... ok
+test_redeem_is_validated_at_preview_and_effects_must_match (daybox_adapter.tests.test_customers_pricing.TestPricingLoyaltyCoupons.test_redeem_is_validated_at_preview_and_effects_must_match) ... ok
+test_two_tills_cannot_spend_the_same_points (daybox_adapter.tests.test_customers_pricing.TestPricingLoyaltyCoupons.test_two_tills_cannot_spend_the_same_points)
+D9: the Customer row lock makes the balance check and the redemption one step. ... ok
+----------------------------------------------------------------------
+Ran 10 tests in 16.221s
+OK
+### test_returns
+test_filters_and_paging (daybox_adapter.tests.test_returns.TestRecentSales.test_filters_and_paging) ... ok
+test_a_non_native_loyalty_provider_leaves_no_native_points_on_sale_or_return (daybox_adapter.tests.test_returns.TestReturns.test_a_non_native_loyalty_provider_leaves_no_native_points_on_sale_or_return)
+Review D3 (e): an enrolled customer, another provider on the site: a sale and a partial return leave ... ok
+test_a_return_is_refused_once_its_points_were_redeemed (daybox_adapter.tests.test_returns.TestReturns.test_a_return_is_refused_once_its_points_were_redeemed) ... ok
+test_credit_note_return_then_applied_as_a_tender_on_a_later_sale (daybox_adapter.tests.test_returns.TestReturns.test_credit_note_return_then_applied_as_a_tender_on_a_later_sale) ... ok
+test_full_return_refunds_exactly_the_payable_and_restocks (daybox_adapter.tests.test_returns.TestReturns.test_full_return_refunds_exactly_the_payable_and_restocks) ... ok
+test_partial_returns_with_bill_discount_sum_to_the_original_and_the_last_takes_the_remainder (daybox_adapter.tests.test_returns.TestReturns.test_partial_returns_with_bill_discount_sum_to_the_original_and_the_last_takes_the_remainder) ... ok
+test_rows_caps_and_tenders_are_enforced_on_the_server (daybox_adapter.tests.test_returns.TestReturns.test_rows_caps_and_tenders_are_enforced_on_the_server) ... ok
+test_the_return_window_applies_to_a_cashier_not_a_supervisor (daybox_adapter.tests.test_returns.TestReturns.test_the_return_window_applies_to_a_cashier_not_a_supervisor) ... ok
+----------------------------------------------------------------------
+Ran 8 tests in 40.720s
+OK
+### test_ops
+test_auto_send_on_submit_is_detected_and_shows_in_the_status (daybox_adapter.tests.test_ops.TestBill.test_auto_send_on_submit_is_detected_and_shows_in_the_status) ... ok
+test_preview_of_a_saved_bill_and_of_an_unsaved_cart (daybox_adapter.tests.test_ops.TestBill.test_preview_of_a_saved_bill_and_of_an_unsaved_cart) ... ok
+test_send_email_queues_sms_fails_cleanly_whatsapp_goes_to_the_provider_hook (daybox_adapter.tests.test_ops.TestBill.test_send_email_queues_sms_fails_cleanly_whatsapp_goes_to_the_provider_hook) ... ok
+test_hold_confirmation_is_atomic_with_the_sale (daybox_adapter.tests.test_ops.TestBinLockAndHolds.test_hold_confirmation_is_atomic_with_the_sale) ... ok
+test_the_same_race_without_the_lock_is_recorded (daybox_adapter.tests.test_ops.TestBinLockAndHolds.test_the_same_race_without_the_lock_is_recorded)
+Evidence for what the lock is for: the bin lock off (test hook), same two concurrent sales. The ... ok
+test_two_concurrent_sales_of_the_last_unit_sell_it_once (daybox_adapter.tests.test_ops.TestBinLockAndHolds.test_two_concurrent_sales_of_the_last_unit_sell_it_once) ... ok
+test_a_journal_entry_posts_when_the_offset_account_is_configured (daybox_adapter.tests.test_ops.TestCashMovement.test_a_journal_entry_posts_when_the_offset_account_is_configured) ... ok
+test_movements_join_expected_cash_and_the_closing (daybox_adapter.tests.test_ops.TestCashMovement.test_movements_join_expected_cash_and_the_closing) ... ok
+test_item_modified_index_serves_the_delta_query (daybox_adapter.tests.test_ops.TestLookupStockReconcile.test_item_modified_index_serves_the_delta_query) ... ok
+test_lookup_barcode_code_search_ranking_and_batch (daybox_adapter.tests.test_ops.TestLookupStockReconcile.test_lookup_barcode_code_search_ranking_and_batch) ... ok
+test_reconcile_finds_exactly_the_drifted_prefix_and_missing_keys (daybox_adapter.tests.test_ops.TestLookupStockReconcile.test_reconcile_finds_exactly_the_drifted_prefix_and_missing_keys) ... ok
+test_stock_availability_is_advisory_and_profile_scoped (daybox_adapter.tests.test_ops.TestLookupStockReconcile.test_stock_availability_is_advisory_and_profile_scoped) ... ok
+test_resolve_approved_lets_the_sale_through (daybox_adapter.tests.test_ops.TestPaymentAttempts.test_resolve_approved_lets_the_sale_through) ... ok
+test_states_are_monotonic_and_an_approved_attempt_becomes_applied (daybox_adapter.tests.test_ops.TestPaymentAttempts.test_states_are_monotonic_and_an_approved_attempt_becomes_applied) ... ok
+test_unknown_blocks_sale_and_close_until_a_supervisor_resolves_it (daybox_adapter.tests.test_ops.TestPaymentAttempts.test_unknown_blocks_sale_and_close_until_a_supervisor_resolves_it) ... ok
+----------------------------------------------------------------------
+Ran 15 tests in 53.968s
+OK
+last-unit rounds WITHOUT the Bin lock and at REPEATABLE READ: [(['StockInsufficient', 'ok'], 0.0), (['StockInsufficient', 'ok'], 0.0), (['StockInsufficient', 'ok'], 0.0)]
+last-unit rounds with the Bin lock: [['StockInsufficient', 'ok'], ['StockInsufficient', 'ok'], ['StockInsufficient', 'ok']]

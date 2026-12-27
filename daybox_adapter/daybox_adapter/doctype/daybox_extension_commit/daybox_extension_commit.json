@@ -1,0 +1,92 @@
+{
+ "doctype": "DocType",
+ "name": "DayBox Extension Commit",
+ "module": "DayBox Adapter",
+ "custom": 0,
+ "autoname": "field:commit_key",
+ "naming_rule": "By fieldname",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "commit_key",
+   "label": "Commit Key",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "length": 140,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "request_id",
+   "label": "Request Id",
+   "fieldtype": "Data",
+   "length": 36,
+   "search_index": 1,
+   "reqd": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "hold_id",
+   "label": "Hold Id",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "provider",
+   "label": "Provider",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "invoice",
+   "label": "Invoice",
+   "fieldtype": "Link",
+   "options": "Sales Invoice",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "options": "Pending\nDelivered\nFailed",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "attempts",
+   "label": "Attempts",
+   "fieldtype": "Int",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "last_error",
+   "label": "Last Error",
+   "fieldtype": "Small Text",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "payload",
+   "label": "Payload",
+   "fieldtype": "Long Text",
+   "in_list_view": 0
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "editable_grid": 0,
+ "index_web_pages_for_search": 0
+}

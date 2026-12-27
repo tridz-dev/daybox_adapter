@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.shift_close_prepare",
+  "as": "daybox.cashier1",
+  "body": {
+    "opening_entry": "POS-OPE-2026-00338",
+    "request_id": "78077254-d4af-4ecb-a890-934129fad3f3"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.recent_sales",
+  "as": "daybox.cashier1",
+  "body": {
+    "limit": 5
+  }
+}

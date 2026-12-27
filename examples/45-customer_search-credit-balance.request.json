@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.customer_search",
+  "as": "daybox.cashier1",
+  "body": {
+    "term": "DBX E2E Credit 0fa545e3",
+    "include_balances": true
+  }
+}

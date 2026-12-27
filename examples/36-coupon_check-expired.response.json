@@ -1,0 +1,17 @@
+{
+  "http_status": 417,
+  "body": {
+    "daybox_error": {
+      "code": "ValidationFailed",
+      "message": "This coupon has expired",
+      "retryable": false,
+      "details": {
+        "reason": "coupon_expired",
+        "coupon_code": "R1-EXPIRED",
+        "valid_upto": "2026-02-01"
+      }
+    },
+    "exc_type": "ValidationFailed",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"ValidationFailed\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"This coupon has expired\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"reason\\\\\\\": \\\\\\\"coupon_expired\\\\\\\", \\\\\\\"coupon_code\\\\\\\": \\\\\\\"R1-EXPIRED\\\\\\\", \\\\\\\"valid_upto\\\\\\\": \\\\\\\"2026-02-01\\\\\\\"}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"ValidationFailed\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

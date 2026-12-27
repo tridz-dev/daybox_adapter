@@ -1,0 +1,16 @@
+{
+  "http_status": 409,
+  "body": {
+    "daybox_error": {
+      "code": "IdempotencyKeyReused",
+      "message": "request_id was used for a different payload",
+      "retryable": false,
+      "details": {
+        "request_id": "fd157207-d894-43c8-9c62-aafb9a015c7e",
+        "invoice": "ACC-SINV-P2A-2026-00149"
+      }
+    },
+    "exc_type": "IdempotencyKeyReused",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"IdempotencyKeyReused\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"request_id was used for a different payload\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"request_id\\\\\\\": \\\\\\\"fd157207-d894-43c8-9c62-aafb9a015c7e\\\\\\\", \\\\\\\"invoice\\\\\\\": \\\\\\\"ACC-SINV-P2A-2026-00149\\\\\\\"}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"IdempotencyKeyReused\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:31:19.439873"
+      },
+      "closing_entry": "POS-CLO-2026-00331",
+      "status": "Submitted",
+      "rows": [
+        {
+          "mode_of_payment": "Cash",
+          "expected_minor": 50000,
+          "counted_minor": 49300,
+          "difference_minor": -700
+        },
+        {
+          "mode_of_payment": "Card",
+          "expected_minor": 0,
+          "counted_minor": 0,
+          "difference_minor": 0
+        },
+        {
+          "mode_of_payment": "UPI",
+          "expected_minor": 0,
+          "counted_minor": 0,
+          "difference_minor": 0
+        }
+      ],
+      "total_difference_minor": -700,
+      "variance_approved_by": "daybox.supervisor@dbxr.test",
+      "replayed": false
+    }
+  }
+}

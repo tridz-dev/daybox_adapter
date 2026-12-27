@@ -1,0 +1,94 @@
+{
+ "doctype": "DocType",
+ "name": "DayBox Enrolment",
+ "module": "DayBox Adapter",
+ "custom": 0,
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "kind",
+   "label": "Kind",
+   "fieldtype": "Select",
+   "in_list_view": 0,
+   "options": "token\nmint\nrotate\nfail",
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "token_hash",
+   "label": "Token Hash",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "length": 64,
+   "search_index": 1
+  },
+  {
+   "fieldname": "manager",
+   "label": "Manager",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "search_index": 1
+  },
+  {
+   "fieldname": "ip",
+   "label": "Ip",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "search_index": 1
+  },
+  {
+   "fieldname": "expires_at",
+   "label": "Expires At",
+   "fieldtype": "Datetime",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "revoked_at",
+   "label": "Revoked At",
+   "fieldtype": "Datetime",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "request_id",
+   "label": "Request Id",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "length": 140,
+   "unique": 1
+  },
+  {
+   "fieldname": "request_hash",
+   "label": "Request Hash",
+   "fieldtype": "Data",
+   "in_list_view": 0,
+   "length": 64
+  },
+  {
+   "fieldname": "terminal_id",
+   "label": "Terminal Id",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "delivered",
+   "label": "Delivered",
+   "fieldtype": "Check",
+   "in_list_view": 0
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "editable_grid": 0,
+ "index_web_pages_for_search": 0,
+ "naming_rule": "Random"
+}

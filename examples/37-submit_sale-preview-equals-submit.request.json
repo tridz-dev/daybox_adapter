@@ -1,0 +1,34 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.submit_sale",
+  "as": "daybox.cashier1",
+  "body": {
+    "request_id": "d795b012-b817-4845-8190-4c038adbaf06",
+    "payload_hash": "sha256:05ef399010c992da232e46c5f2b0a72ec9ecd5e2ffb85c30ab9cee1dcb76506d",
+    "terminal_id": "T-20",
+    "opening_entry": "POS-OPE-2026-00346",
+    "cart": {
+      "pos_profile": "DBX P2 Counter",
+      "lines": [
+        {
+          "line_id": "L1",
+          "item_code": "DBX-0009",
+          "qty": 2
+        },
+        {
+          "line_id": "L2",
+          "item_code": "DBX-0012",
+          "qty": 1
+        }
+      ],
+      "additional_discount_pct": 5
+    },
+    "tenders": [
+      {
+        "mode_of_payment": "Card",
+        "amount_minor": 37200
+      }
+    ],
+    "expected_total_minor": 37200
+  }
+}

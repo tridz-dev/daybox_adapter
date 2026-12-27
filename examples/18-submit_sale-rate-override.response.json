@@ -1,0 +1,17 @@
+{
+  "http_status": 422,
+  "body": {
+    "daybox_error": {
+      "code": "RateNotAllowed",
+      "message": "Rate differs from the price list and no override is allowed",
+      "retryable": false,
+      "details": {
+        "item_code": "DBX-0006",
+        "price_list_minor": 10500,
+        "requested_minor": 100
+      }
+    },
+    "exc_type": "RateNotAllowed",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"RateNotAllowed\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"Rate differs from the price list and no override is allowed\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"item_code\\\\\\\": \\\\\\\"DBX-0006\\\\\\\", \\\\\\\"price_list_minor\\\\\\\": 10500, \\\\\\\"requested_minor\\\\\\\": 100}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"RateNotAllowed\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

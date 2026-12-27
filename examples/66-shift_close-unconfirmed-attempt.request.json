@@ -1,0 +1,15 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.shift_close",
+  "as": "daybox.cashier1",
+  "body": {
+    "opening_entry": "POS-OPE-2026-00346",
+    "request_id": "86420811-98d8-439a-90e7-a35b5425fc6e",
+    "counts": [
+      {
+        "mode_of_payment": "Cash",
+        "counted_minor": 0
+      }
+    ]
+  }
+}

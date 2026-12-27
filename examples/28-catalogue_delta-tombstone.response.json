@@ -1,0 +1,26 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:31:24.872455"
+      },
+      "items": [],
+      "prices": [],
+      "stock": [],
+      "tombstones": [
+        {
+          "doctype": "Item",
+          "name": "DBX-TEMP-TOMB",
+          "deleted_at": "2026-12-21T13:31:24.618773"
+        }
+      ],
+      "next_cursor": "eyJpYXQiOiIyMDI2LTEyLTIxVDEzOjMxOjI0Ljg0NTcwMCIsImkiOlsiMjAyNi0xMi0yMSAxMzozMToyNC4wOTcxMDciLCJEQlgtVEVNUC1UT01CIl0sInAiOlsiMjAyNi0xMi0yMSAxMzozMToyMy4zNTE5MTMiLCJqYzg0ZzU4ZzB2Il0sInMiOlsiMjAyNi0xMi0yMSAxMzozMToyMi4xNjY0NjciLCJqaTloZzlucjhiIl0sInQiOlsiMjAyNi0xMi0yMSAxMzozMToyNC42MTg3NzMiLCI4MmU5NmMycjlhIl19",
+      "has_more": false,
+      "full_reload_required": false
+    }
+  }
+}

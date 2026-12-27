@@ -1,0 +1,31 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:25.617228"
+      },
+      "replayed": true,
+      "customer": {
+        "name": "E2E Cust c39f47",
+        "customer_name": "E2E Cust c39f47",
+        "mobile_no": "+91 7012820295",
+        "email_id": "e2ec39f47@example.test",
+        "customer_group": "Individual",
+        "default_price_list": null,
+        "tax_id": null,
+        "loyalty_program": null,
+        "is_default": false,
+        "default_payment_mode": null,
+        "modified": "2026-12-21T13:34:25.315797",
+        "loyalty_points": 0,
+        "loyalty_conversion_factor": 0.0,
+        "credit_balance_minor": 0,
+        "credit_notes": []
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+ "doctype": "DocType",
+ "name": "DayBox Cash Movement",
+ "module": "DayBox Adapter",
+ "custom": 0,
+ "autoname": "field:movement_id",
+ "naming_rule": "By fieldname",
+ "engine": "InnoDB",
+ "fields": [
+  {
+   "fieldname": "movement_id",
+   "label": "Movement Id",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1,
+   "length": 64,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "request_id",
+   "label": "Request Id",
+   "fieldtype": "Data",
+   "length": 36,
+   "unique": 1,
+   "reqd": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "opening_entry",
+   "label": "Opening Entry",
+   "fieldtype": "Link",
+   "options": "POS Opening Entry",
+   "reqd": 1,
+   "search_index": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "terminal_id",
+   "label": "Terminal Id",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "kind",
+   "label": "Kind",
+   "fieldtype": "Select",
+   "options": "pay_in\npay_out\ndrop",
+   "reqd": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "mode_of_payment",
+   "label": "Mode Of Payment",
+   "fieldtype": "Link",
+   "options": "Mode of Payment",
+   "reqd": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "amount",
+   "label": "Amount",
+   "fieldtype": "Currency",
+   "reqd": 1,
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "reason_code",
+   "label": "Reason Code",
+   "fieldtype": "Data",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "remarks",
+   "label": "Remarks",
+   "fieldtype": "Small Text",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "approved_by",
+   "label": "Approved By",
+   "fieldtype": "Link",
+   "options": "User",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "journal_entry",
+   "label": "Journal Entry",
+   "fieldtype": "Link",
+   "options": "Journal Entry",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "posted_at",
+   "label": "Posted At",
+   "fieldtype": "Datetime",
+   "in_list_view": 0
+  },
+  {
+   "fieldname": "payload_hash",
+   "label": "Payload Hash",
+   "fieldtype": "Data",
+   "length": 64,
+   "in_list_view": 0
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "track_changes": 0,
+ "editable_grid": 0,
+ "index_web_pages_for_search": 0
+}

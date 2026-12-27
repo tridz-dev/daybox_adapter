@@ -1,0 +1,20 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:30:46.749806"
+      },
+      "items": [],
+      "prices": [],
+      "stock": [],
+      "tombstones": [],
+      "next_cursor": "eyJpYXQiOiIyMDI2LTEyLTIxVDEzOjMwOjQ2LjcyMzc3NiIsImkiOlsiMjAyNi0xMi0yMSAxMzozMDo0My4zMDk0NDgiLCJEQlgtMDAwNyJdLCJwIjpbIjIwMjYtMTItMjEgMTM6Mjc6NDMuNzA0OTYyIiwiamM4NGc1OGcwdiJdLCJzIjpbIjIwMjYtMTItMjEgMTM6Mjk6NTMuNDU2NzQ4Iiwiamk4OGtiNWVzYyJdLCJ0IjpbIjIwMjYtMTItMjEgMTM6Mjc6NDUuMjUxNTUzIiwiNXRzazcxZGluYSJdfQ==",
+      "has_more": false,
+      "full_reload_required": false
+    }
+  }
+}

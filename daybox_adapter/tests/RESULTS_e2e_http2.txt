@@ -1,0 +1,55 @@
+PASS session_end reports the open shift and keeps it open
+PASS price_preview totals and lines
+PASS coupon preview returns a BillDiscount AppliedEffect
+PASS loyalty preview returns a PaidByExtension AppliedEffect and the tender due
+PASS redeem without a programme is refused at preview
+PASS coupon_check resolves the printed code to the document name
+PASS coupon_check expired
+PASS a sale at the previewed payable commits
+PASS recent_sales lists the sale first and flags it returnable
+PASS recent_sales filters answer
+PASS return_prepare quotes a partial refund and lists the original tenders
+PASS partial return commits with the card refund
+PASS return replay
+PASS return above the quantity left: ReturnCapExceeded 422
+PASS a return of the wrong amount is refused (TotalsMismatch)
+PASS credit note return: no refund tender, balance equals the return
+PASS customer_search shows the credit balance and the note
+PASS credit note applied as a tender: invoice Paid, credit shown on the receipt
+PASS customer_create
+PASS customer_create replay
+PASS customer_create duplicate mobile refused
+PASS customer_update enrols and sets the default mode
+PASS customer_search by phone with loyalty balance
+PASS lookup_item by barcode
+PASS lookup_item search
+PASS stock_availability
+PASS catalogue_reconcile in sync
+PASS catalogue_reconcile keys
+PASS cash_movement pay_in
+PASS X report includes the movement
+PASS attempt is unknown
+PASS unknown to declined is refused
+PASS a sale on an unknown attempt: PaymentAttemptUnknown 409, no retry
+PASS prepare counts the unconfirmed attempt
+PASS close is refused while an attempt is unknown
+PASS a cashier cannot resolve: SupervisorRequired
+PASS a supervisor resolves it
+PASS shift_close_abort reopens the shift
+PASS bill_preview renders the saved bill with real assets
+PASS bill_preview renders an unsaved cart as a draft
+PASS bill_options: email on, sms off, no auto send
+PASS send_bill email goes to the queue
+PASS send_bill replay
+PASS send_bill sms without a gateway: recorded as failed
+PASS bill_send_status lists both sends
+PASS malformed cart: ValidationFailed, no traceback in the body
+PASS find_sale after a lost response says committed
+PASS the resubmit is a replay, one invoice
+PASS tills close clean
+load (one series per profile, the same item): 3 tills x 8 sales in 28.5s; per-sale ms p50 3604, p95 3695, max 4571; errors []
+PASS 3 tills selling at once (one series per profile, the same item): all 24 sales committed, no lock failures
+load (one series per profile, a different item per till): 3 tills x 8 sales in 14.8s; per-sale ms p50 1828, p95 1890, max 1931; errors []
+PASS 3 tills selling at once (one series per profile, a different item per till): all 24 sales committed, no lock failures
+
+51/51 checks passed

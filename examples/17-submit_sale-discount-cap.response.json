@@ -1,0 +1,17 @@
+{
+  "http_status": 422,
+  "body": {
+    "daybox_error": {
+      "code": "DiscountCapExceeded",
+      "message": "Maximum discount for DBX-0007 is 10.0%",
+      "retryable": false,
+      "details": {
+        "item_code": "DBX-0007",
+        "cap_pct": 10.0,
+        "requested_pct": 15
+      }
+    },
+    "exc_type": "DiscountCapExceeded",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"DiscountCapExceeded\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"Maximum discount for DBX-0007 is 10.0%\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"item_code\\\\\\\": \\\\\\\"DBX-0007\\\\\\\", \\\\\\\"cap_pct\\\\\\\": 10.0, \\\\\\\"requested_pct\\\\\\\": 15}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"DiscountCapExceeded\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

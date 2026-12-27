@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.shift_status",
+  "as": "daybox.cashier1",
+  "body": {
+    "pos_profile": "DBX P2 Counter"
+  }
+}

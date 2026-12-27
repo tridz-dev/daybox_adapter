@@ -1,0 +1,33 @@
+# DayBox Adapter
+
+A Frappe app that lets the **DayBox** point-of-sale till work with **ERPNext v16**.
+DayBox is a native desktop POS (macOS today) that sells, takes payments and closes shifts live against your ERPNext site;
+this app is the server side it talks to. Sales land as normal ERPNext Sales Invoices, POS Opening and Closing Entries.
+
+- ERPNext / Frappe: v16
+- Licence: GPL-3.0 (this adapter). The DayBox till app is a separate download (see Releases).
+
+## Install on your ERPNext site
+
+```sh
+bench get-app https://github.com/tridz-dev/daybox_adapter
+bench --site <your-site> install-app daybox_adapter
+bench --site <your-site> migrate
+bench restart
+```
+
+Frappe Cloud: custom apps need a private bench.
+
+## Get the till app
+
+Download the signed and notarised macOS installer (`.dmg` or `.pkg`) from
+[Releases](https://github.com/tridz-dev/daybox_adapter/releases). Each release has a `SHA256SUMS` file and its
+Ed25519 signature.
+
+## Getting started
+
+Step-by-step setup with screenshots: [docs/GETTING_STARTED.md](docs/GETTING_STARTED.md).
+
+## Help
+
+Open an issue: https://github.com/tridz-dev/daybox_adapter/issues

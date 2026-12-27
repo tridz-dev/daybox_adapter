@@ -1,0 +1,13 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.stock_availability",
+  "as": "daybox.cashier1",
+  "body": {
+    "items": [
+      {
+        "item_code": "DBX-LAST1",
+        "qty": 2
+      }
+    ]
+  }
+}

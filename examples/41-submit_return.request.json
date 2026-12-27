@@ -1,0 +1,29 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.submit_return",
+  "as": "daybox.cashier1",
+  "body": {
+    "request_id": "68aef1a3-8266-472f-a468-0b0a81b9d48a",
+    "payload_hash": "sha256:9dd48cc78cf4f9d88b3c32dbaed50625b79cd49ce4198cada949aa4fb30ecfb6",
+    "terminal_id": "T-20",
+    "opening_entry": "POS-OPE-2026-00346",
+    "return_against": "ACC-SINV-P2A-2026-00191",
+    "rows": [
+      {
+        "row": "9lqpao4qnk",
+        "qty": 1
+      }
+    ],
+    "refunds": [
+      {
+        "mode_of_payment": "Card",
+        "amount_minor": 13500,
+        "reference_no": "RRN-77"
+      }
+    ],
+    "expected_refund_minor": 13500,
+    "reason_code": "damaged",
+    "remarks": null,
+    "refund_mode": "original_tender"
+  }
+}

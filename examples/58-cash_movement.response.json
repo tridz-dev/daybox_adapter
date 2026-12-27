@@ -1,0 +1,23 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:28.722094"
+      },
+      "movement_id": "CM-5e8c72ff-2a2b-47b6-a201-9e2def6958c2",
+      "request_id": "5e8c72ff-2a2b-47b6-a201-9e2def6958c2",
+      "replayed": false,
+      "kind": "pay_in",
+      "amount_minor": 5000,
+      "journal_entry": null,
+      "mode_of_payment": "Cash",
+      "reason_code": "float",
+      "expected_cash_minor": 6000,
+      "posting_datetime": "2026-12-21T13:34:28.508863"
+    }
+  }
+}

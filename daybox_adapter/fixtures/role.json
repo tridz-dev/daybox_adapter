@@ -1,0 +1,5 @@
+[
+ {"doctype": "Role", "name": "DayBox Cashier", "role_name": "DayBox Cashier", "desk_access": 0, "disabled": 0, "is_custom": 1},
+ {"doctype": "Role", "name": "DayBox Supervisor", "role_name": "DayBox Supervisor", "desk_access": 0, "disabled": 0, "is_custom": 1},
+ {"doctype": "Role", "name": "DayBox Enroller", "role_name": "DayBox Enroller", "desk_access": 0, "disabled": 0, "is_custom": 1}
+]

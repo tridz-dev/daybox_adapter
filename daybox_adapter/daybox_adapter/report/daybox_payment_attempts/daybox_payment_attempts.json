@@ -1,0 +1,15 @@
+{
+ "doctype": "Report",
+ "name": "DayBox Payment Attempts",
+ "report_name": "DayBox Payment Attempts",
+ "ref_doctype": "DayBox Payment Attempt",
+ "report_type": "Script Report",
+ "module": "DayBox Adapter",
+ "is_standard": "Yes",
+ "disabled": 0,
+ "add_total_row": 0,
+ "roles": [
+  {"role": "System Manager"},
+  {"role": "DayBox Supervisor"}
+ ]
+}

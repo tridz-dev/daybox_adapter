@@ -1,0 +1,23 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.shift_close",
+  "as": "daybox.cashier1",
+  "body": {
+    "opening_entry": "POS-OPE-2026-00338",
+    "request_id": "d26fd82d-f221-4218-819c-6a2478c541af",
+    "counts": [
+      {
+        "mode_of_payment": "Cash",
+        "counted_minor": 148400
+      },
+      {
+        "mode_of_payment": "Card",
+        "counted_minor": 75000
+      },
+      {
+        "mode_of_payment": "UPI",
+        "counted_minor": 18900
+      }
+    ]
+  }
+}

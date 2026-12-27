@@ -1,0 +1,16 @@
+{
+  "http_status": 417,
+  "body": {
+    "daybox_error": {
+      "code": "ValidationFailed",
+      "message": "Customer is not in a loyalty program",
+      "retryable": false,
+      "details": {
+        "reason": "no_loyalty_program",
+        "customer": "DBX T Credit"
+      }
+    },
+    "exc_type": "ValidationFailed",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"ValidationFailed\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"Customer is not in a loyalty program\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"reason\\\\\\\": \\\\\\\"no_loyalty_program\\\\\\\", \\\\\\\"customer\\\\\\\": \\\\\\\"DBX T Credit\\\\\\\"}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"ValidationFailed\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

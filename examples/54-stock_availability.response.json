@@ -1,0 +1,26 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:27.379076"
+      },
+      "rows": [
+        {
+          "item_code": "DBX-LAST1",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 1.0,
+          "reserved_pos_qty": 0.0,
+          "available_qty": 1.0,
+          "is_stock_item": true,
+          "negative_allowed": false,
+          "sufficient": false
+        }
+      ],
+      "advisory": true
+    }
+  }
+}

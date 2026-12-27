@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.recent_sales",
+  "as": "daybox.cashier1",
+  "body": {
+    "scope": "profile",
+    "mobile": "98765 43210",
+    "date_from": "2026-12-21"
+  }
+}

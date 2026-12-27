@@ -1,0 +1,7 @@
+[pre_model_sync]
+# Frappe v16 reads both sections; bench migrate refuses a patches.txt without this one
+
+[post_model_sync]
+daybox_adapter.patches.add_item_modified_index
+daybox_adapter.patches.drop_duplicate_request_id_index
+daybox_adapter.patches.add_open_shift_user_guard

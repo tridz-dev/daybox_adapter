@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.catalogue_delta",
+  "as": "daybox.cashier1",
+  "body": {
+    "limit": 100,
+    "pos_profile": "DBX P2 Counter"
+  }
+}

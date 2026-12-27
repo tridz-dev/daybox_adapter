@@ -1,0 +1,39 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:20.842483"
+      },
+      "customers": [
+        {
+          "name": "DBX E2E Credit 0fa545e3",
+          "customer_name": "DBX E2E Credit 0fa545e3",
+          "mobile_no": null,
+          "email_id": null,
+          "customer_group": "Individual",
+          "default_price_list": null,
+          "tax_id": null,
+          "loyalty_program": null,
+          "is_default": false,
+          "default_payment_mode": null,
+          "modified": "2026-12-21T13:34:15.362950",
+          "loyalty_points": 0,
+          "loyalty_conversion_factor": 0.0,
+          "credit_balance_minor": 28300,
+          "credit_notes": [
+            {
+              "invoice": "ACC-SINV-2026-00913",
+              "balance_minor": 28300,
+              "posting_date": "2026-12-21",
+              "return_against": "ACC-SINV-P2A-2026-00192"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

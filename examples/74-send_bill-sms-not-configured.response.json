@@ -1,0 +1,22 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:37.014991"
+      },
+      "request_id": "d86f5910-36b7-49ad-8ace-8304e55b42a1",
+      "invoice": "ACC-SINV-P2A-2026-00191",
+      "channel": "sms",
+      "to": "+919000022222",
+      "status": "failed",
+      "replayed": false,
+      "provider_ref": null,
+      "error": "sms_not_configured",
+      "updated_at": "2026-12-21T13:34:36.812066"
+    }
+  }
+}

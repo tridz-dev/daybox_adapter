@@ -1,0 +1,16 @@
+{
+  "http_status": 417,
+  "body": {
+    "daybox_error": {
+      "code": "ValidationFailed",
+      "message": "Another customer already has this mobile number",
+      "retryable": false,
+      "details": {
+        "reason": "duplicate_mobile",
+        "customer": "DBX T Loyal"
+      }
+    },
+    "exc_type": "ValidationFailed",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"ValidationFailed\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"Another customer already has this mobile number\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"reason\\\\\\\": \\\\\\\"duplicate_mobile\\\\\\\", \\\\\\\"customer\\\\\\\": \\\\\\\"DBX T Loyal\\\\\\\"}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"ValidationFailed\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

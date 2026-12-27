@@ -1,0 +1,21 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.price_preview",
+  "as": "daybox.cashier1",
+  "body": {
+    "lines": [
+      {
+        "line_id": "L1",
+        "item_code": "DBX-0009",
+        "qty": 2
+      },
+      {
+        "line_id": "L2",
+        "item_code": "DBX-0012",
+        "qty": 1
+      }
+    ],
+    "pos_profile": "DBX P2 Counter",
+    "additional_discount_pct": 5
+  }
+}

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[project]
+name = "daybox_adapter"
+authors = [{ name = "Tridz Technologies", email = "info@tridz.com" }]
+description = "Thin server-side adapter exposing idempotent point-of-sale methods on ERPNext v16"
+requires-python = ">=3.10"
+dynamic = ["version"]
+# GPL-3.0-only, the same as ERPNext (license.txt; docs/research/LICENSING_RECOMMENDATION.md, pending owner confirmation)
+license = { text = "GPL-3.0-only" }
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"
+erpnext = ">=16.0.0,<17.0.0"

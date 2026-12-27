@@ -1,0 +1,4869 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:30:46.270938"
+      },
+      "items": [
+        {
+          "item_code": "DBX-0001",
+          "item_name": "Grocery item 1",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000001",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.880231"
+        },
+        {
+          "item_code": "DBX-0002",
+          "item_name": "Grocery item 2",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000002",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.900780"
+        },
+        {
+          "item_code": "DBX-0003",
+          "item_name": "Grocery item 3",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000003",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.906208"
+        },
+        {
+          "item_code": "DBX-0004",
+          "item_name": "Grocery item 4",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000004",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.911212"
+        },
+        {
+          "item_code": "DBX-0005",
+          "item_name": "Grocery item 5",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000005",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.915913"
+        },
+        {
+          "item_code": "DBX-0006",
+          "item_name": "Grocery item 6",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000006",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.920674"
+        },
+        {
+          "item_code": "DBX-0008",
+          "item_name": "Grocery item 8",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000008",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.930192"
+        },
+        {
+          "item_code": "DBX-0009",
+          "item_name": "Grocery item 9",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000009",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.936496"
+        },
+        {
+          "item_code": "DBX-0010",
+          "item_name": "Grocery item 10",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000010",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.941824"
+        },
+        {
+          "item_code": "DBX-0011",
+          "item_name": "Grocery item 11",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000011",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.946663"
+        },
+        {
+          "item_code": "DBX-0013",
+          "item_name": "Grocery item 13",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000013",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.956166"
+        },
+        {
+          "item_code": "DBX-0014",
+          "item_name": "Grocery item 14",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000014",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.960683"
+        },
+        {
+          "item_code": "DBX-0015",
+          "item_name": "Grocery item 15",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000015",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.964995"
+        },
+        {
+          "item_code": "DBX-0016",
+          "item_name": "Grocery item 16",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000016",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.969407"
+        },
+        {
+          "item_code": "DBX-0017",
+          "item_name": "Grocery item 17",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000017",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.973720"
+        },
+        {
+          "item_code": "DBX-0018",
+          "item_name": "Grocery item 18",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000018",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.977977"
+        },
+        {
+          "item_code": "DBX-0019",
+          "item_name": "Grocery item 19",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000019",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.982401"
+        },
+        {
+          "item_code": "DBX-0020",
+          "item_name": "Grocery item 20",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000020",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.986784"
+        },
+        {
+          "item_code": "DBX-0021",
+          "item_name": "Grocery item 21",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000021",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.991286"
+        },
+        {
+          "item_code": "DBX-0022",
+          "item_name": "Grocery item 22",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000022",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.995532"
+        },
+        {
+          "item_code": "DBX-0023",
+          "item_name": "Grocery item 23",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000023",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:15.999777"
+        },
+        {
+          "item_code": "DBX-0024",
+          "item_name": "Grocery item 24",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000024",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.004024"
+        },
+        {
+          "item_code": "DBX-0025",
+          "item_name": "Grocery item 25",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000025",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.008202"
+        },
+        {
+          "item_code": "DBX-0026",
+          "item_name": "Grocery item 26",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000026",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.012621"
+        },
+        {
+          "item_code": "DBX-0027",
+          "item_name": "Grocery item 27",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000027",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.017017"
+        },
+        {
+          "item_code": "DBX-0028",
+          "item_name": "Grocery item 28",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000028",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.021389"
+        },
+        {
+          "item_code": "DBX-0029",
+          "item_name": "Grocery item 29",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000029",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.025637"
+        },
+        {
+          "item_code": "DBX-0030",
+          "item_name": "Grocery item 30",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000030",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.030340"
+        },
+        {
+          "item_code": "DBX-0031",
+          "item_name": "Grocery item 31",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000031",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.035874"
+        },
+        {
+          "item_code": "DBX-0032",
+          "item_name": "Grocery item 32",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000032",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.040966"
+        },
+        {
+          "item_code": "DBX-0033",
+          "item_name": "Grocery item 33",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000033",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.045371"
+        },
+        {
+          "item_code": "DBX-0034",
+          "item_name": "Grocery item 34",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000034",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.049850"
+        },
+        {
+          "item_code": "DBX-0035",
+          "item_name": "Grocery item 35",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000035",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.054254"
+        },
+        {
+          "item_code": "DBX-0036",
+          "item_name": "Grocery item 36",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000036",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.058904"
+        },
+        {
+          "item_code": "DBX-0037",
+          "item_name": "Grocery item 37",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000037",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.063786"
+        },
+        {
+          "item_code": "DBX-0038",
+          "item_name": "Grocery item 38",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000038",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.068519"
+        },
+        {
+          "item_code": "DBX-0039",
+          "item_name": "Grocery item 39",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000039",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.073410"
+        },
+        {
+          "item_code": "DBX-0040",
+          "item_name": "Grocery item 40",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000040",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.078475"
+        },
+        {
+          "item_code": "DBX-0041",
+          "item_name": "Grocery item 41",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000041",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.083467"
+        },
+        {
+          "item_code": "DBX-0042",
+          "item_name": "Grocery item 42",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000042",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.088202"
+        },
+        {
+          "item_code": "DBX-0043",
+          "item_name": "Grocery item 43",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000043",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.092856"
+        },
+        {
+          "item_code": "DBX-0044",
+          "item_name": "Grocery item 44",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000044",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.097595"
+        },
+        {
+          "item_code": "DBX-0045",
+          "item_name": "Grocery item 45",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000045",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.102151"
+        },
+        {
+          "item_code": "DBX-0046",
+          "item_name": "Grocery item 46",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000046",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.106763"
+        },
+        {
+          "item_code": "DBX-0047",
+          "item_name": "Grocery item 47",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000047",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.111302"
+        },
+        {
+          "item_code": "DBX-0048",
+          "item_name": "Grocery item 48",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000048",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.115734"
+        },
+        {
+          "item_code": "DBX-0049",
+          "item_name": "Grocery item 49",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000049",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.120072"
+        },
+        {
+          "item_code": "DBX-0050",
+          "item_name": "Grocery item 50",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000050",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.124348"
+        },
+        {
+          "item_code": "DBX-0051",
+          "item_name": "Grocery item 51",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000051",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.128601"
+        },
+        {
+          "item_code": "DBX-0052",
+          "item_name": "Grocery item 52",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000052",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.134346"
+        },
+        {
+          "item_code": "DBX-0053",
+          "item_name": "Grocery item 53",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000053",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.140457"
+        },
+        {
+          "item_code": "DBX-0054",
+          "item_name": "Grocery item 54",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000054",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.145555"
+        },
+        {
+          "item_code": "DBX-0055",
+          "item_name": "Grocery item 55",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000055",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.150477"
+        },
+        {
+          "item_code": "DBX-0056",
+          "item_name": "Grocery item 56",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000056",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.155152"
+        },
+        {
+          "item_code": "DBX-0057",
+          "item_name": "Grocery item 57",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000057",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.159958"
+        },
+        {
+          "item_code": "DBX-0058",
+          "item_name": "Grocery item 58",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000058",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.165580"
+        },
+        {
+          "item_code": "DBX-0059",
+          "item_name": "Grocery item 59",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000059",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.171118"
+        },
+        {
+          "item_code": "DBX-0060",
+          "item_name": "Grocery item 60",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000060",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.176692"
+        },
+        {
+          "item_code": "DBX-0061",
+          "item_name": "Grocery item 61",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000061",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.182484"
+        },
+        {
+          "item_code": "DBX-0062",
+          "item_name": "Grocery item 62",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000062",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.188093"
+        },
+        {
+          "item_code": "DBX-0063",
+          "item_name": "Grocery item 63",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000063",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.192770"
+        },
+        {
+          "item_code": "DBX-0064",
+          "item_name": "Grocery item 64",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000064",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.197366"
+        },
+        {
+          "item_code": "DBX-0065",
+          "item_name": "Grocery item 65",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000065",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.201903"
+        },
+        {
+          "item_code": "DBX-0066",
+          "item_name": "Grocery item 66",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000066",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.206771"
+        },
+        {
+          "item_code": "DBX-0067",
+          "item_name": "Grocery item 67",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000067",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.212247"
+        },
+        {
+          "item_code": "DBX-0068",
+          "item_name": "Grocery item 68",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000068",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.216697"
+        },
+        {
+          "item_code": "DBX-0069",
+          "item_name": "Grocery item 69",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000069",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.221013"
+        },
+        {
+          "item_code": "DBX-0070",
+          "item_name": "Grocery item 70",
+          "item_group": "Grocery",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000070",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.225790"
+        },
+        {
+          "item_code": "DBX-0071",
+          "item_name": "Produce item 71",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000071",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.230938"
+        },
+        {
+          "item_code": "DBX-0072",
+          "item_name": "Produce item 72",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000072",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.237714"
+        },
+        {
+          "item_code": "DBX-0073",
+          "item_name": "Produce item 73",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000073",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.243023"
+        },
+        {
+          "item_code": "DBX-0074",
+          "item_name": "Produce item 74",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000074",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.248011"
+        },
+        {
+          "item_code": "DBX-0075",
+          "item_name": "Produce item 75",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000075",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.252812"
+        },
+        {
+          "item_code": "DBX-0076",
+          "item_name": "Produce item 76",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000076",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.257502"
+        },
+        {
+          "item_code": "DBX-0077",
+          "item_name": "Produce item 77",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000077",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.262223"
+        },
+        {
+          "item_code": "DBX-0078",
+          "item_name": "Produce item 78",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000078",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.267049"
+        },
+        {
+          "item_code": "DBX-0079",
+          "item_name": "Produce item 79",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000079",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.271760"
+        },
+        {
+          "item_code": "DBX-0080",
+          "item_name": "Produce item 80",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000080",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.276364"
+        },
+        {
+          "item_code": "DBX-0081",
+          "item_name": "Produce item 81",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000081",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.280967"
+        },
+        {
+          "item_code": "DBX-0082",
+          "item_name": "Produce item 82",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000082",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.285638"
+        },
+        {
+          "item_code": "DBX-0083",
+          "item_name": "Produce item 83",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000083",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.290304"
+        },
+        {
+          "item_code": "DBX-0084",
+          "item_name": "Produce item 84",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000084",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.294876"
+        },
+        {
+          "item_code": "DBX-0085",
+          "item_name": "Produce item 85",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000085",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.299458"
+        },
+        {
+          "item_code": "DBX-0086",
+          "item_name": "Produce item 86",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000086",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.304028"
+        },
+        {
+          "item_code": "DBX-0087",
+          "item_name": "Produce item 87",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000087",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.308610"
+        },
+        {
+          "item_code": "DBX-0088",
+          "item_name": "Produce item 88",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000088",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.313232"
+        },
+        {
+          "item_code": "DBX-0089",
+          "item_name": "Produce item 89",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000089",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.317839"
+        },
+        {
+          "item_code": "DBX-0090",
+          "item_name": "Produce item 90",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000090",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.322516"
+        },
+        {
+          "item_code": "DBX-0091",
+          "item_name": "Produce item 91",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000091",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.327212"
+        },
+        {
+          "item_code": "DBX-0092",
+          "item_name": "Produce item 92",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000092",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.332982"
+        },
+        {
+          "item_code": "DBX-0093",
+          "item_name": "Produce item 93",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000093",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.338787"
+        },
+        {
+          "item_code": "DBX-0094",
+          "item_name": "Produce item 94",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000094",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.344063"
+        },
+        {
+          "item_code": "DBX-0095",
+          "item_name": "Produce item 95",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000095",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.350585"
+        },
+        {
+          "item_code": "DBX-0096",
+          "item_name": "Produce item 96",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000096",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.355350"
+        },
+        {
+          "item_code": "DBX-0097",
+          "item_name": "Produce item 97",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000097",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.361245"
+        },
+        {
+          "item_code": "DBX-0098",
+          "item_name": "Produce item 98",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000098",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.365887"
+        },
+        {
+          "item_code": "DBX-0099",
+          "item_name": "Produce item 99",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000099",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.370295"
+        },
+        {
+          "item_code": "DBX-0100",
+          "item_name": "Produce item 100",
+          "item_group": "Produce",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000100",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.374609"
+        },
+        {
+          "item_code": "DBX-0101",
+          "item_name": "Beverages item 101",
+          "item_group": "Beverages",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000101",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.378900"
+        },
+        {
+          "item_code": "DBX-0102",
+          "item_name": "Beverages item 102",
+          "item_group": "Beverages",
+          "stock_uom": "Nos",
+          "sales_uom": "Nos",
+          "disabled": false,
+          "is_sales_item": true,
+          "has_variants": false,
+          "has_batch_no": false,
+          "has_serial_no": false,
+          "is_stock_item": true,
+          "max_discount_pct": 0.0,
+          "barcodes": [
+            {
+              "barcode": "890120000102",
+              "uom": null
+            }
+          ],
+          "uoms": [
+            {
+              "uom": "Nos",
+              "conversion_factor": 1.0
+            }
+          ],
+          "item_tax_templates": [],
+          "modified": "2026-12-21T02:55:16.383686"
+        }
+      ],
+      "prices": [
+        {
+          "item_code": "DBX-TSHIRT-L",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.328701"
+        },
+        {
+          "item_code": "DBX-TSHIRT-M",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.453761"
+        },
+        {
+          "item_code": "DBX-TSHIRT-S",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.461416"
+        },
+        {
+          "item_code": "DBX-NOSTOCK",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 9000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.468404"
+        },
+        {
+          "item_code": "DBX-TAX5",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 6500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.474934"
+        },
+        {
+          "item_code": "DBX-ZERO",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 0,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.482642"
+        },
+        {
+          "item_code": "DBX-PHONE-SERIAL",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 1200000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.489728"
+        },
+        {
+          "item_code": "DBX-MILK-BATCH",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 5000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.496953"
+        },
+        {
+          "item_code": "DBX-WATER-BOX",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 2000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.504296"
+        },
+        {
+          "item_code": "DBX-RICE-KG",
+          "price_list": "Standard Selling",
+          "uom": "Kg",
+          "currency": "INR",
+          "price_minor": 6000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.511928"
+        },
+        {
+          "item_code": "DBX-0200",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 8500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.519826"
+        },
+        {
+          "item_code": "DBX-0199",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 17000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.527252"
+        },
+        {
+          "item_code": "DBX-0198",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 16500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.534951"
+        },
+        {
+          "item_code": "DBX-0197",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 16000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.543039"
+        },
+        {
+          "item_code": "DBX-0196",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 15500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.551177"
+        },
+        {
+          "item_code": "DBX-0195",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 15000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.557989"
+        },
+        {
+          "item_code": "DBX-0194",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.564429"
+        },
+        {
+          "item_code": "DBX-0193",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.571144"
+        },
+        {
+          "item_code": "DBX-0192",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.577385"
+        },
+        {
+          "item_code": "DBX-0191",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.584140"
+        },
+        {
+          "item_code": "DBX-0190",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.591772"
+        },
+        {
+          "item_code": "DBX-0189",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 16500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.598548"
+        },
+        {
+          "item_code": "DBX-0188",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 16000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.606312"
+        },
+        {
+          "item_code": "DBX-0187",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 15500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.613747"
+        },
+        {
+          "item_code": "DBX-0186",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 15000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.621004"
+        },
+        {
+          "item_code": "DBX-0185",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.628460"
+        },
+        {
+          "item_code": "DBX-0184",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.636010"
+        },
+        {
+          "item_code": "DBX-0183",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.643965"
+        },
+        {
+          "item_code": "DBX-0182",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.650840"
+        },
+        {
+          "item_code": "DBX-0181",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.657339"
+        },
+        {
+          "item_code": "DBX-0180",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.664482"
+        },
+        {
+          "item_code": "DBX-0179",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 16000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.671408"
+        },
+        {
+          "item_code": "DBX-0178",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 15500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.678354"
+        },
+        {
+          "item_code": "DBX-0177",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 15000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.684736"
+        },
+        {
+          "item_code": "DBX-0176",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.692300"
+        },
+        {
+          "item_code": "DBX-0175",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.700382"
+        },
+        {
+          "item_code": "DBX-0174",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.709808"
+        },
+        {
+          "item_code": "DBX-0173",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.719408"
+        },
+        {
+          "item_code": "DBX-0172",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.726837"
+        },
+        {
+          "item_code": "DBX-0171",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.733339"
+        },
+        {
+          "item_code": "DBX-0170",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.739943"
+        },
+        {
+          "item_code": "DBX-0169",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 15500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.748446"
+        },
+        {
+          "item_code": "DBX-0168",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 15000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.756475"
+        },
+        {
+          "item_code": "DBX-0167",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.763336"
+        },
+        {
+          "item_code": "DBX-0166",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.769703"
+        },
+        {
+          "item_code": "DBX-0165",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.776062"
+        },
+        {
+          "item_code": "DBX-0164",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.782810"
+        },
+        {
+          "item_code": "DBX-0163",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.789414"
+        },
+        {
+          "item_code": "DBX-0162",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.796020"
+        },
+        {
+          "item_code": "DBX-0161",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.802613"
+        },
+        {
+          "item_code": "DBX-0160",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.810309"
+        },
+        {
+          "item_code": "DBX-0159",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 15000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.818221"
+        },
+        {
+          "item_code": "DBX-0158",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.826099"
+        },
+        {
+          "item_code": "DBX-0157",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.833525"
+        },
+        {
+          "item_code": "DBX-0156",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.840044"
+        },
+        {
+          "item_code": "DBX-0155",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.847292"
+        },
+        {
+          "item_code": "DBX-0154",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.853776"
+        },
+        {
+          "item_code": "DBX-0153",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.860124"
+        },
+        {
+          "item_code": "DBX-0152",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.866314"
+        },
+        {
+          "item_code": "DBX-0151",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.872775"
+        },
+        {
+          "item_code": "DBX-0150",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 10500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.879084"
+        },
+        {
+          "item_code": "DBX-0149",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.885289"
+        },
+        {
+          "item_code": "DBX-0148",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.892148"
+        },
+        {
+          "item_code": "DBX-0147",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.898908"
+        },
+        {
+          "item_code": "DBX-0146",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.905512"
+        },
+        {
+          "item_code": "DBX-0145",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.912939"
+        },
+        {
+          "item_code": "DBX-0144",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.920069"
+        },
+        {
+          "item_code": "DBX-0143",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.927177"
+        },
+        {
+          "item_code": "DBX-0142",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.933890"
+        },
+        {
+          "item_code": "DBX-0141",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 10500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.940407"
+        },
+        {
+          "item_code": "DBX-0140",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 10000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.948350"
+        },
+        {
+          "item_code": "DBX-0139",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 14000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.955675"
+        },
+        {
+          "item_code": "DBX-0138",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.962357"
+        },
+        {
+          "item_code": "DBX-0137",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.968830"
+        },
+        {
+          "item_code": "DBX-0136",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.975445"
+        },
+        {
+          "item_code": "DBX-0135",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.981753"
+        },
+        {
+          "item_code": "DBX-0134",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.988078"
+        },
+        {
+          "item_code": "DBX-0133",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:19.995357"
+        },
+        {
+          "item_code": "DBX-0132",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 10500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.001767"
+        },
+        {
+          "item_code": "DBX-0131",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 10000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.008404"
+        },
+        {
+          "item_code": "DBX-0130",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 9500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.015175"
+        },
+        {
+          "item_code": "DBX-0129",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.022387"
+        },
+        {
+          "item_code": "DBX-0128",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.029157"
+        },
+        {
+          "item_code": "DBX-0127",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.035679"
+        },
+        {
+          "item_code": "DBX-0126",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.042447"
+        },
+        {
+          "item_code": "DBX-0125",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.049969"
+        },
+        {
+          "item_code": "DBX-0124",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.057054"
+        },
+        {
+          "item_code": "DBX-0123",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 10500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.064089"
+        },
+        {
+          "item_code": "DBX-0122",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 10000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.071092"
+        },
+        {
+          "item_code": "DBX-0121",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 9500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.077797"
+        },
+        {
+          "item_code": "DBX-0120",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 9000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.085105"
+        },
+        {
+          "item_code": "DBX-0119",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 13000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.092778"
+        },
+        {
+          "item_code": "DBX-0118",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.100396"
+        },
+        {
+          "item_code": "DBX-0117",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 12000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.107759"
+        },
+        {
+          "item_code": "DBX-0116",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.115350"
+        },
+        {
+          "item_code": "DBX-0115",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 11000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.122815"
+        },
+        {
+          "item_code": "DBX-0114",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 10500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.130446"
+        },
+        {
+          "item_code": "DBX-0113",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 10000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.137911"
+        },
+        {
+          "item_code": "DBX-0112",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 9500,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.145749"
+        },
+        {
+          "item_code": "DBX-0111",
+          "price_list": "Standard Selling",
+          "uom": "Nos",
+          "currency": "INR",
+          "price_minor": 9000,
+          "valid_from": "2026-06-21",
+          "valid_upto": null,
+          "customer": null,
+          "batch_no": null,
+          "modified": "2026-12-21T02:55:20.153325"
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "DBX-TSHIRT-L",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.767678"
+        },
+        {
+          "item_code": "DBX-TSHIRT-S",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.790186"
+        },
+        {
+          "item_code": "DBX-0200",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.861365"
+        },
+        {
+          "item_code": "DBX-0199",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.874846"
+        },
+        {
+          "item_code": "DBX-0198",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.888249"
+        },
+        {
+          "item_code": "DBX-0197",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.898800"
+        },
+        {
+          "item_code": "DBX-0196",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.910418"
+        },
+        {
+          "item_code": "DBX-0195",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.920553"
+        },
+        {
+          "item_code": "DBX-0194",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.931132"
+        },
+        {
+          "item_code": "DBX-0193",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.942002"
+        },
+        {
+          "item_code": "DBX-0192",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.953061"
+        },
+        {
+          "item_code": "DBX-0191",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.965333"
+        },
+        {
+          "item_code": "DBX-0190",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.977226"
+        },
+        {
+          "item_code": "DBX-0189",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:37.988243"
+        },
+        {
+          "item_code": "DBX-0188",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.001204"
+        },
+        {
+          "item_code": "DBX-0187",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.014963"
+        },
+        {
+          "item_code": "DBX-0186",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.026214"
+        },
+        {
+          "item_code": "DBX-0185",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.037965"
+        },
+        {
+          "item_code": "DBX-0184",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.048353"
+        },
+        {
+          "item_code": "DBX-0183",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.059220"
+        },
+        {
+          "item_code": "DBX-0182",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.070080"
+        },
+        {
+          "item_code": "DBX-0181",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.080233"
+        },
+        {
+          "item_code": "DBX-0180",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.090347"
+        },
+        {
+          "item_code": "DBX-0179",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.102197"
+        },
+        {
+          "item_code": "DBX-0178",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.116285"
+        },
+        {
+          "item_code": "DBX-0177",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.129287"
+        },
+        {
+          "item_code": "DBX-0176",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.139297"
+        },
+        {
+          "item_code": "DBX-0175",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.149426"
+        },
+        {
+          "item_code": "DBX-0174",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.159410"
+        },
+        {
+          "item_code": "DBX-0173",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.169487"
+        },
+        {
+          "item_code": "DBX-0172",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.180771"
+        },
+        {
+          "item_code": "DBX-0171",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.191854"
+        },
+        {
+          "item_code": "DBX-0170",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.203106"
+        },
+        {
+          "item_code": "DBX-0169",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.214462"
+        },
+        {
+          "item_code": "DBX-0168",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.225988"
+        },
+        {
+          "item_code": "DBX-0167",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.237514"
+        },
+        {
+          "item_code": "DBX-0166",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.248030"
+        },
+        {
+          "item_code": "DBX-0165",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.260685"
+        },
+        {
+          "item_code": "DBX-0164",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.271516"
+        },
+        {
+          "item_code": "DBX-0163",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.281710"
+        },
+        {
+          "item_code": "DBX-0162",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.291693"
+        },
+        {
+          "item_code": "DBX-0161",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.302157"
+        },
+        {
+          "item_code": "DBX-0160",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.313775"
+        },
+        {
+          "item_code": "DBX-0159",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.324297"
+        },
+        {
+          "item_code": "DBX-0158",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.334782"
+        },
+        {
+          "item_code": "DBX-0157",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.351512"
+        },
+        {
+          "item_code": "DBX-0156",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.365615"
+        },
+        {
+          "item_code": "DBX-0155",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.378321"
+        },
+        {
+          "item_code": "DBX-0154",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.388535"
+        },
+        {
+          "item_code": "DBX-0153",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.398869"
+        },
+        {
+          "item_code": "DBX-0152",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.410952"
+        },
+        {
+          "item_code": "DBX-0151",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.422597"
+        },
+        {
+          "item_code": "DBX-0150",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.435893"
+        },
+        {
+          "item_code": "DBX-0149",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.448148"
+        },
+        {
+          "item_code": "DBX-0148",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.462237"
+        },
+        {
+          "item_code": "DBX-0147",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.472963"
+        },
+        {
+          "item_code": "DBX-0146",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.483975"
+        },
+        {
+          "item_code": "DBX-0145",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.495979"
+        },
+        {
+          "item_code": "DBX-0144",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.507757"
+        },
+        {
+          "item_code": "DBX-0143",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.519579"
+        },
+        {
+          "item_code": "DBX-0142",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.530471"
+        },
+        {
+          "item_code": "DBX-0141",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.541138"
+        },
+        {
+          "item_code": "DBX-0140",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.552395"
+        },
+        {
+          "item_code": "DBX-0139",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.563380"
+        },
+        {
+          "item_code": "DBX-0138",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.574319"
+        },
+        {
+          "item_code": "DBX-0137",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.585740"
+        },
+        {
+          "item_code": "DBX-0136",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.597002"
+        },
+        {
+          "item_code": "DBX-0135",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.609667"
+        },
+        {
+          "item_code": "DBX-0134",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.620521"
+        },
+        {
+          "item_code": "DBX-0133",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.630827"
+        },
+        {
+          "item_code": "DBX-0132",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.640986"
+        },
+        {
+          "item_code": "DBX-0131",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.652667"
+        },
+        {
+          "item_code": "DBX-0130",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.663608"
+        },
+        {
+          "item_code": "DBX-0129",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.674025"
+        },
+        {
+          "item_code": "DBX-0128",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.685679"
+        },
+        {
+          "item_code": "DBX-0127",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.697148"
+        },
+        {
+          "item_code": "DBX-0126",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.709084"
+        },
+        {
+          "item_code": "DBX-0125",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.721233"
+        },
+        {
+          "item_code": "DBX-0124",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.733859"
+        },
+        {
+          "item_code": "DBX-0123",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.746803"
+        },
+        {
+          "item_code": "DBX-0122",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.759167"
+        },
+        {
+          "item_code": "DBX-0121",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.771403"
+        },
+        {
+          "item_code": "DBX-0120",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.783823"
+        },
+        {
+          "item_code": "DBX-0119",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.795963"
+        },
+        {
+          "item_code": "DBX-0118",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.808749"
+        },
+        {
+          "item_code": "DBX-0117",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.820650"
+        },
+        {
+          "item_code": "DBX-0116",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.834955"
+        },
+        {
+          "item_code": "DBX-0115",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.846047"
+        },
+        {
+          "item_code": "DBX-0114",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.857472"
+        },
+        {
+          "item_code": "DBX-0113",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.871853"
+        },
+        {
+          "item_code": "DBX-0112",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.885066"
+        },
+        {
+          "item_code": "DBX-0111",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.895678"
+        },
+        {
+          "item_code": "DBX-0110",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.907839"
+        },
+        {
+          "item_code": "DBX-0109",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.920917"
+        },
+        {
+          "item_code": "DBX-0108",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.932582"
+        },
+        {
+          "item_code": "DBX-0107",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.943188"
+        },
+        {
+          "item_code": "DBX-0106",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.953471"
+        },
+        {
+          "item_code": "DBX-0105",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.964004"
+        },
+        {
+          "item_code": "DBX-0104",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.974426"
+        },
+        {
+          "item_code": "DBX-0103",
+          "warehouse": "Stores - DBX",
+          "actual_qty": 200.0,
+          "reserved_qty": 0.0,
+          "available_qty": 200.0,
+          "modified": "2026-12-21T02:55:38.985120"
+        }
+      ],
+      "tombstones": [
+        {
+          "doctype": "Item Price",
+          "name": "gq3459pjft",
+          "deleted_at": "2026-12-21T11:57:45.132613"
+        },
+        {
+          "doctype": "Item",
+          "name": "DBX-TEMP-TOMB",
+          "deleted_at": "2026-12-21T12:01:19.765901"
+        },
+        {
+          "doctype": "Item",
+          "name": "DBX-TEMP-TOMB",
+          "deleted_at": "2026-12-21T12:42:48.091510"
+        },
+        {
+          "doctype": "Item",
+          "name": "DBX-TEMP-TOMB",
+          "deleted_at": "2026-12-21T12:44:19.130121"
+        },
+        {
+          "doctype": "Item",
+          "name": "DBX-TEMP-TOMB",
+          "deleted_at": "2026-12-21T12:59:36.794793"
+        },
+        {
+          "doctype": "Item",
+          "name": "DBX-TEMP-TOMB",
+          "deleted_at": "2026-12-21T13:01:49.890864"
+        },
+        {
+          "doctype": "Item",
+          "name": "DBX-TEMP-TOMB",
+          "deleted_at": "2026-12-21T13:03:26.777314"
+        },
+        {
+          "doctype": "Item",
+          "name": "DBX-TEMP-TOMB",
+          "deleted_at": "2026-12-21T13:06:27.985015"
+        },
+        {
+          "doctype": "Item",
+          "name": "DBX-TEMP-TOMB",
+          "deleted_at": "2026-12-21T13:27:45.251553"
+        }
+      ],
+      "next_cursor": "eyJpYXQiOiIyMDI2LTEyLTIxVDEzOjMwOjQ2LjE3MzgxMiIsImkiOlsiMjAyNi0xMi0yMSAwMjo1NToxNi4zODM2ODYiLCJEQlgtMDEwMiJdLCJwIjpbIjIwMjYtMTItMjEgMDI6NTU6MjAuMTUzMzI1IiwiamMxNmFlNm05MiJdLCJzIjpbIjIwMjYtMTItMjEgMDI6NTU6MzguOTg1MTIwIiwiamh0Y3RlZnE2OSJdLCJ0IjpbIjIwMjYtMTItMjEgMTM6Mjc6NDUuMjUxNTUzIiwiNXRzazcxZGluYSJdfQ==",
+      "has_more": true,
+      "full_reload_required": false
+    }
+  }
+}

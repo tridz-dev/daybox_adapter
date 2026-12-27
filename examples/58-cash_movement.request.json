@@ -1,0 +1,14 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.cash_movement",
+  "as": "daybox.cashier1",
+  "body": {
+    "request_id": "5e8c72ff-2a2b-47b6-a201-9e2def6958c2",
+    "terminal_id": "T-20",
+    "opening_entry": "POS-OPE-2026-00346",
+    "kind": "pay_in",
+    "mode_of_payment": "Cash",
+    "amount_minor": 5000,
+    "reason_code": "float"
+  }
+}

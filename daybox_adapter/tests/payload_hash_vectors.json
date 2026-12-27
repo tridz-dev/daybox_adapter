@@ -1,0 +1,1056 @@
+{
+ "description": "Shared golden vectors for payload_hash. canonical_json is Python json.dumps(input, sort_keys=True, separators=(',',':'), ensure_ascii=False) over integer-only numbers, no Unicode normalisation; sha256 is lower-case hex of its UTF-8 bytes. request_id and credentials (supervisor_token) are never part of the input. Checked by daybox-core/tests/payload_vectors.rs and (another lane) daybox-adapter. Generated with Python 3 hashlib, independent of the Rust code. Vectors whose kind starts with wire_ (added 2026-12-21, review N1) hash the wire request body itself: input is the JSON body the client sends minus request_id, payload_hash and supervisor_token (doc 22 section 1.1), omitted fields are omitted, integral numbers are written without a fraction. They are produced from bodies captured by daybox-erp-http/tests/wire_hash.rs and re-hashed with Python; daybox-erp-http, daybox-core and daybox-adapter check them.",
+ "vectors": [
+  {
+   "name": "sale_basic_ascii",
+   "kind": "sale",
+   "note": "",
+   "input": {
+    "shift_id": "POS-OPE-2026-00001",
+    "lines": [
+     {
+      "item_code": "COF-001",
+      "qty_milli": 2000,
+      "list_rate_minor": 380,
+      "discount_kind": "none",
+      "discount_value": 0
+     },
+     {
+      "item_code": "BAK-002",
+      "qty_milli": 1000,
+      "list_rate_minor": 650,
+      "discount_kind": "percent_bp",
+      "discount_value": 1000
+     }
+    ],
+    "bill_discount_kind": "none",
+    "bill_discount_value": 0,
+    "tenders": [
+     {
+      "mode": "Cash",
+      "amount_minor": 1000,
+      "reference": null
+     },
+     {
+      "mode": "Card",
+      "amount_minor": 410,
+      "reference": "AUTH123"
+     }
+    ],
+    "expected_total_minor": 1410,
+    "customer": null,
+    "effects": [],
+    "ext_refs": {}
+   },
+   "canonical_json": "{\"bill_discount_kind\":\"none\",\"bill_discount_value\":0,\"customer\":null,\"effects\":[],\"expected_total_minor\":1410,\"ext_refs\":{},\"lines\":[{\"discount_kind\":\"none\",\"discount_value\":0,\"item_code\":\"COF-001\",\"list_rate_minor\":380,\"qty_milli\":2000},{\"discount_kind\":\"percent_bp\",\"discount_value\":1000,\"item_code\":\"BAK-002\",\"list_rate_minor\":650,\"qty_milli\":1000}],\"shift_id\":\"POS-OPE-2026-00001\",\"tenders\":[{\"amount_minor\":1000,\"mode\":\"Cash\",\"reference\":null},{\"amount_minor\":410,\"mode\":\"Card\",\"reference\":\"AUTH123\"}]}",
+   "sha256": "060452049b2e0cb4d4d0c74585c30293552ed132550e58fa0f0b0626cc9b4f51"
+  },
+  {
+   "name": "sale_unicode_and_controls",
+   "kind": "sale",
+   "note": "astral emoji, CJK, DEL, U+2028, quotes, backslash, \\b \\f and a C0 control",
+   "input": {
+    "shift_id": "S-1",
+    "lines": [
+     {
+      "item_code": "🍎-1",
+      "qty_milli": 1500,
+      "list_rate_minor": 299,
+      "discount_kind": "amount_minor",
+      "discount_value": 20
+     }
+    ],
+    "bill_discount_kind": "none",
+    "bill_discount_value": 0,
+    "tenders": [
+     {
+      "mode": "Cash",
+      "amount_minor": 500,
+      "reference": "tab\theredel ls \"q\" back\\slash\nnl\bbs\fff\u0001soh"
+     }
+    ],
+    "expected_total_minor": 449,
+    "customer": "Zoë 日本",
+    "effects": [],
+    "ext_refs": {}
+   },
+   "canonical_json": "{\"bill_discount_kind\":\"none\",\"bill_discount_value\":0,\"customer\":\"Zoë 日本\",\"effects\":[],\"expected_total_minor\":449,\"ext_refs\":{},\"lines\":[{\"discount_kind\":\"amount_minor\",\"discount_value\":20,\"item_code\":\"🍎-1\",\"list_rate_minor\":299,\"qty_milli\":1500}],\"shift_id\":\"S-1\",\"tenders\":[{\"amount_minor\":500,\"mode\":\"Cash\",\"reference\":\"tab\\theredel ls \\\"q\\\" back\\\\slash\\nnl\\bbs\\fff\\u0001soh\"}]}",
+   "sha256": "c69bb42308d6fcfc48bf6502cf3e32cd2a2976fd623d1b95969b565d282c60af"
+  },
+  {
+   "name": "sale_effects_and_ext_refs",
+   "kind": "sale",
+   "note": "key order is by code point, not insertion",
+   "input": {
+    "shift_id": "S-2",
+    "lines": [
+     {
+      "item_code": "A",
+      "qty_milli": 1000,
+      "list_rate_minor": 1000,
+      "discount_kind": "none",
+      "discount_value": 0
+     },
+     {
+      "item_code": "B",
+      "qty_milli": 3000,
+      "list_rate_minor": 250,
+      "discount_kind": "percent_bp",
+      "discount_value": 500
+     }
+    ],
+    "bill_discount_kind": "percent_on_net_bp",
+    "bill_discount_value": 250,
+    "tenders": [
+     {
+      "mode": "Loyalty Points",
+      "amount_minor": 100,
+      "reference": "20"
+     },
+     {
+      "mode": "Cash",
+      "amount_minor": 1500,
+      "reference": null
+     }
+    ],
+    "expected_total_minor": 1500,
+    "customer": "CUST-A",
+    "effects": [
+     {
+      "id": "coupon:SAVE10",
+      "kind": "discount",
+      "amount_minor": 130,
+      "provider_ref": "SAVE10",
+      "source": "coupon"
+     },
+     {
+      "id": "ext:SUR",
+      "kind": "surcharge",
+      "amount_minor": 15,
+      "provider_ref": "SUR-1",
+      "source": "ext"
+     }
+    ],
+    "ext_refs": {
+     "promotions.hold": "HOLD-1",
+     "loyalty.hold": "HOLD-2",
+     "a.b": "x"
+    }
+   },
+   "canonical_json": "{\"bill_discount_kind\":\"percent_on_net_bp\",\"bill_discount_value\":250,\"customer\":\"CUST-A\",\"effects\":[{\"amount_minor\":130,\"id\":\"coupon:SAVE10\",\"kind\":\"discount\",\"provider_ref\":\"SAVE10\",\"source\":\"coupon\"},{\"amount_minor\":15,\"id\":\"ext:SUR\",\"kind\":\"surcharge\",\"provider_ref\":\"SUR-1\",\"source\":\"ext\"}],\"expected_total_minor\":1500,\"ext_refs\":{\"a.b\":\"x\",\"loyalty.hold\":\"HOLD-2\",\"promotions.hold\":\"HOLD-1\"},\"lines\":[{\"discount_kind\":\"none\",\"discount_value\":0,\"item_code\":\"A\",\"list_rate_minor\":1000,\"qty_milli\":1000},{\"discount_kind\":\"percent_bp\",\"discount_value\":500,\"item_code\":\"B\",\"list_rate_minor\":250,\"qty_milli\":3000}],\"shift_id\":\"S-2\",\"tenders\":[{\"amount_minor\":100,\"mode\":\"Loyalty Points\",\"reference\":\"20\"},{\"amount_minor\":1500,\"mode\":\"Cash\",\"reference\":null}]}",
+   "sha256": "1f0d74f7d4d945d5864555f9ecf4f6eead2cdb340edce611f9c156319973bbd4"
+  },
+  {
+   "name": "sale_empty_optionals",
+   "kind": "sale",
+   "note": "",
+   "input": {
+    "shift_id": "S-3",
+    "lines": [
+     {
+      "item_code": "Z",
+      "qty_milli": 1,
+      "list_rate_minor": 1,
+      "discount_kind": "none",
+      "discount_value": 0
+     }
+    ],
+    "bill_discount_kind": "amount_minor",
+    "bill_discount_value": 0,
+    "tenders": [
+     {
+      "mode": "Cash",
+      "amount_minor": 1,
+      "reference": null
+     }
+    ],
+    "expected_total_minor": 1,
+    "customer": null,
+    "effects": [],
+    "ext_refs": {}
+   },
+   "canonical_json": "{\"bill_discount_kind\":\"amount_minor\",\"bill_discount_value\":0,\"customer\":null,\"effects\":[],\"expected_total_minor\":1,\"ext_refs\":{},\"lines\":[{\"discount_kind\":\"none\",\"discount_value\":0,\"item_code\":\"Z\",\"list_rate_minor\":1,\"qty_milli\":1}],\"shift_id\":\"S-3\",\"tenders\":[{\"amount_minor\":1,\"mode\":\"Cash\",\"reference\":null}]}",
+   "sha256": "f12e79269c7c03daf145711db83aaecf6a34a494a4ea35b6d9f492e9ee0b873d"
+  },
+  {
+   "name": "return_basic",
+   "kind": "return",
+   "note": "supervisor_token is not part of the payload",
+   "input": {
+    "shift_id": "S-1",
+    "return_against": "SINV-00003",
+    "rows": [
+     {
+      "row": "1",
+      "qty_milli": 1000
+     },
+     {
+      "row": "2",
+      "qty_milli": 500
+     }
+    ],
+    "refunds": [
+     {
+      "mode": "Card",
+      "amount_minor": 233,
+      "reference": "RFND-1"
+     },
+     {
+      "mode": "Cash",
+      "amount_minor": 167,
+      "reference": null
+     }
+    ],
+    "reason_code": "DAMAGED",
+    "remarks": "café \"seal\" broken",
+    "expected_refund_minor": 400
+   },
+   "canonical_json": "{\"expected_refund_minor\":400,\"reason_code\":\"DAMAGED\",\"refunds\":[{\"amount_minor\":233,\"mode\":\"Card\",\"reference\":\"RFND-1\"},{\"amount_minor\":167,\"mode\":\"Cash\",\"reference\":null}],\"remarks\":\"café \\\"seal\\\" broken\",\"return_against\":\"SINV-00003\",\"rows\":[{\"qty_milli\":1000,\"row\":\"1\"},{\"qty_milli\":500,\"row\":\"2\"}],\"shift_id\":\"S-1\"}",
+   "sha256": "6d593e2a1a7feb294ce0df4977d90648197dfc4728dec6c2cccce1273729d1ec"
+  },
+  {
+   "name": "customer_create_nfc",
+   "kind": "customer_create",
+   "note": "NFC spelling; the NFD vector below hashes differently by design",
+   "input": {
+    "customer_name": "Renée Fox",
+    "mobile_no": "+91 81111 33333",
+    "email_id": "",
+    "customer_group": null
+   },
+   "canonical_json": "{\"customer_group\":null,\"customer_name\":\"Renée Fox\",\"email_id\":\"\",\"mobile_no\":\"+91 81111 33333\"}",
+   "sha256": "e877265a0c3aa00e5e6db84bec0dce47659e0305afc7f4fa3e4ee6902e2e0298"
+  },
+  {
+   "name": "customer_create_nfd",
+   "kind": "customer_create",
+   "note": "NFD spelling of the same name: no normalisation is applied",
+   "input": {
+    "customer_name": "Renée Fox",
+    "mobile_no": "+91 81111 33333",
+    "email_id": "",
+    "customer_group": null
+   },
+   "canonical_json": "{\"customer_group\":null,\"customer_name\":\"Renée Fox\",\"email_id\":\"\",\"mobile_no\":\"+91 81111 33333\"}",
+   "sha256": "76e8d97f7e68a882dade7442e7c7efd6b1af146051b72ae524be6f675bb13921"
+  },
+  {
+   "name": "customer_create_group",
+   "kind": "customer_create",
+   "note": "",
+   "input": {
+    "customer_name": "Bo",
+    "mobile_no": "1",
+    "email_id": "bo@example.com",
+    "customer_group": "Wholesale"
+   },
+   "canonical_json": "{\"customer_group\":\"Wholesale\",\"customer_name\":\"Bo\",\"email_id\":\"bo@example.com\",\"mobile_no\":\"1\"}",
+   "sha256": "b3583d071644c3308be65a9ba00c848eec06682924af14b87698050ba983d60e"
+  },
+  {
+   "name": "park_basic",
+   "kind": "park",
+   "note": "",
+   "input": {
+    "lane": "T1",
+    "shift_id": "S-1",
+    "customer": "CUST-B",
+    "lines": [
+     {
+      "item_code": "COF-001",
+      "qty_milli": 1000,
+      "list_rate_minor": 380,
+      "discount_kind": "none",
+      "discount_value": 0
+     },
+     {
+      "item_code": "DRK-001",
+      "qty_milli": 2000,
+      "list_rate_minor": 120,
+      "discount_kind": "amount_minor",
+      "discount_value": 10
+     }
+    ],
+    "coupon_code": "SAVE10",
+    "note": "table 4"
+   },
+   "canonical_json": "{\"coupon_code\":\"SAVE10\",\"customer\":\"CUST-B\",\"lane\":\"T1\",\"lines\":[{\"discount_kind\":\"none\",\"discount_value\":0,\"item_code\":\"COF-001\",\"list_rate_minor\":380,\"qty_milli\":1000},{\"discount_kind\":\"amount_minor\",\"discount_value\":10,\"item_code\":\"DRK-001\",\"list_rate_minor\":120,\"qty_milli\":2000}],\"note\":\"table 4\",\"shift_id\":\"S-1\"}",
+   "sha256": "e1260f5e584d9a43b411d44628411465058d2ff0df6d5e44183c76f2be3a5fd9"
+  },
+  {
+   "name": "park_no_optionals",
+   "kind": "park",
+   "note": "",
+   "input": {
+    "lane": "T2",
+    "shift_id": "S-9",
+    "customer": null,
+    "lines": [
+     {
+      "item_code": "X",
+      "qty_milli": 500,
+      "list_rate_minor": 99,
+      "discount_kind": "none",
+      "discount_value": 0
+     }
+    ],
+    "coupon_code": null,
+    "note": ""
+   },
+   "canonical_json": "{\"coupon_code\":null,\"customer\":null,\"lane\":\"T2\",\"lines\":[{\"discount_kind\":\"none\",\"discount_value\":0,\"item_code\":\"X\",\"list_rate_minor\":99,\"qty_milli\":500}],\"note\":\"\",\"shift_id\":\"S-9\"}",
+   "sha256": "9e6a397acae394f218690180ea61b496485dc758783f45df021442af3026c918"
+  },
+  {
+   "name": "send_bill_basic",
+   "kind": "send_bill",
+   "note": "",
+   "input": {
+    "sale_id": "SINV-00007",
+    "channel": "whatsapp",
+    "destination": "+91 98765 43210"
+   },
+   "canonical_json": "{\"channel\":\"whatsapp\",\"destination\":\"+91 98765 43210\",\"sale_id\":\"SINV-00007\"}",
+   "sha256": "75ae4bf26edf05030626fc3bba0d4ad2e47ce7f737803c53b46fbb1496d9231a"
+  },
+  {
+   "name": "send_bill_default_destination",
+   "kind": "send_bill",
+   "note": "",
+   "input": {
+    "sale_id": "SINV-00008",
+    "channel": "email",
+    "destination": null
+   },
+   "canonical_json": "{\"channel\":\"email\",\"destination\":null,\"sale_id\":\"SINV-00008\"}",
+   "sha256": "d999a45696674f798b8ca08f25b179f8d05695d8a8f5ba3791bc39c3d321c845"
+  },
+  {
+   "name": "open_shift_basic",
+   "kind": "open_shift",
+   "note": "",
+   "input": {
+    "terminal": "T1",
+    "cashier": "ann",
+    "opening": {
+     "Cash": 10000,
+     "Card": 0
+    }
+   },
+   "canonical_json": "{\"cashier\":\"ann\",\"opening\":{\"Card\":0,\"Cash\":10000},\"terminal\":\"T1\"}",
+   "sha256": "b93e4a5190c08a88ce858944e9679fa6e3d4e7f829c4d18284209c05cd6d5626"
+  },
+  {
+   "name": "close_shift_basic",
+   "kind": "close_shift",
+   "note": "",
+   "input": {
+    "counted": {
+     "Cash": 10760,
+     "Card": 650
+    },
+    "variance_reason": null,
+    "carry_over_parked": false
+   },
+   "canonical_json": "{\"carry_over_parked\":false,\"counted\":{\"Card\":650,\"Cash\":10760},\"variance_reason\":null}",
+   "sha256": "24cab006dc1017f02c9be564191c6b902b387abe22c69ca7212a42a70200c304"
+  },
+  {
+   "name": "close_shift_variance",
+   "kind": "close_shift",
+   "note": "",
+   "input": {
+    "counted": {
+     "Cash": 10000
+    },
+    "variance_reason": "till short — recount done",
+    "carry_over_parked": true
+   },
+   "canonical_json": "{\"carry_over_parked\":true,\"counted\":{\"Cash\":10000},\"variance_reason\":\"till short — recount done\"}",
+   "sha256": "d6b83a880001c9a973a5bb96e9c77e8f54154beee6e1993fc5fe39d9adbdb48b"
+  },
+  {
+   "name": "wire_sale_plain",
+   "kind": "wire_sale",
+   "op": "submit_sale",
+   "note": "Plain cash sale on the wire: float qty written as an integer, no effects, ext_refs omitted.",
+   "input": {
+    "cart": {
+     "customer": "CUST-0007",
+     "lines": [
+      {
+       "item_code": "SKU-001",
+       "line_id": "l1",
+       "list_rate_minor": 1999,
+       "qty": 3
+      }
+     ],
+     "pos_profile": "Main Counter"
+    },
+    "customer": "CUST-0007",
+    "expected_total_minor": 7100,
+    "opening_entry": "POS-OPE-2026-00007",
+    "tenders": [
+     {
+      "amount_minor": 7100,
+      "mode_of_payment": "Cash",
+      "tendered_minor": 8000
+     }
+    ],
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"cart\":{\"customer\":\"CUST-0007\",\"lines\":[{\"item_code\":\"SKU-001\",\"line_id\":\"l1\",\"list_rate_minor\":1999,\"qty\":3}],\"pos_profile\":\"Main Counter\"},\"customer\":\"CUST-0007\",\"expected_total_minor\":7100,\"opening_entry\":\"POS-OPE-2026-00007\",\"tenders\":[{\"amount_minor\":7100,\"mode_of_payment\":\"Cash\",\"tendered_minor\":8000}],\"terminal_id\":\"T01\"}",
+   "sha256": "636ed2833b8871b7e4ffbe411f9605c980f5a9ebe050cba220a9a7f90c23fd7f"
+  },
+  {
+   "name": "wire_sale_coupon",
+   "kind": "wire_sale",
+   "op": "submit_sale",
+   "note": "Coupon sale: the coupon travels as cart.coupon_code and is not an effects row.",
+   "input": {
+    "cart": {
+     "coupon_code": "SAVE2-TEA",
+     "customer": "CUST-0007",
+     "lines": [
+      {
+       "item_code": "SKU-001",
+       "line_id": "l1",
+       "list_rate_minor": 1999,
+       "qty": 3
+      }
+     ],
+     "pos_profile": "Main Counter"
+    },
+    "customer": "CUST-0007",
+    "expected_total_minor": 7100,
+    "opening_entry": "POS-OPE-2026-00007",
+    "tenders": [
+     {
+      "amount_minor": 7100,
+      "mode_of_payment": "Cash",
+      "tendered_minor": 8000
+     }
+    ],
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"cart\":{\"coupon_code\":\"SAVE2-TEA\",\"customer\":\"CUST-0007\",\"lines\":[{\"item_code\":\"SKU-001\",\"line_id\":\"l1\",\"list_rate_minor\":1999,\"qty\":3}],\"pos_profile\":\"Main Counter\"},\"customer\":\"CUST-0007\",\"expected_total_minor\":7100,\"opening_entry\":\"POS-OPE-2026-00007\",\"tenders\":[{\"amount_minor\":7100,\"mode_of_payment\":\"Cash\",\"tendered_minor\":8000}],\"terminal_id\":\"T01\"}",
+   "sha256": "f0ff92131d0a197487175a2dc3d5058c0c3589c8109e49061043ebe7c1422915"
+  },
+  {
+   "name": "wire_sale_loyalty_redeem",
+   "kind": "wire_sale",
+   "op": "submit_sale",
+   "note": "Loyalty redemption: cart.redeem_loyalty_points and cart.loyalty_points, no points tender row.",
+   "input": {
+    "cart": {
+     "customer": "CUST-0007",
+     "lines": [
+      {
+       "item_code": "SKU-001",
+       "line_id": "l1",
+       "list_rate_minor": 1999,
+       "qty": 3
+      }
+     ],
+     "loyalty_points": 100,
+     "pos_profile": "Main Counter",
+     "redeem_loyalty_points": true
+    },
+    "customer": "CUST-0007",
+    "expected_total_minor": 7100,
+    "opening_entry": "POS-OPE-2026-00007",
+    "tenders": [
+     {
+      "amount_minor": 6100,
+      "mode_of_payment": "Cash",
+      "tendered_minor": 6100
+     }
+    ],
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"cart\":{\"customer\":\"CUST-0007\",\"lines\":[{\"item_code\":\"SKU-001\",\"line_id\":\"l1\",\"list_rate_minor\":1999,\"qty\":3}],\"loyalty_points\":100,\"pos_profile\":\"Main Counter\",\"redeem_loyalty_points\":true},\"customer\":\"CUST-0007\",\"expected_total_minor\":7100,\"opening_entry\":\"POS-OPE-2026-00007\",\"tenders\":[{\"amount_minor\":6100,\"mode_of_payment\":\"Cash\",\"tendered_minor\":6100}],\"terminal_id\":\"T01\"}",
+   "sha256": "4e47eb6c227be051f138b2142c6113a74efc765c79e95d9fa7d51ada14b36def"
+  },
+  {
+   "name": "wire_sale_ext_paid",
+   "kind": "wire_sale",
+   "op": "submit_sale",
+   "note": "Extension-paid sale: expected_total_minor is the server total (tenders plus what the extension pays), effects and ext_refs present.",
+   "input": {
+    "cart": {
+     "customer": "CUST-0007",
+     "lines": [
+      {
+       "item_code": "SKU-001",
+       "line_id": "l1",
+       "list_rate_minor": 1999,
+       "qty": 3
+      }
+     ],
+     "pos_profile": "Main Counter"
+    },
+    "customer": "CUST-0007",
+    "effects": [
+     {
+      "amount_minor": 500,
+      "ext": "loyalty",
+      "kind": "PaidByExtension",
+      "ref_id": "HOLD-7f3a"
+     }
+    ],
+    "expected_total_minor": 7100,
+    "ext_refs": {
+     "loyalty_hold": "HOLD-7f3a"
+    },
+    "opening_entry": "POS-OPE-2026-00007",
+    "tenders": [
+     {
+      "amount_minor": 6600,
+      "mode_of_payment": "Cash",
+      "tendered_minor": 7000
+     }
+    ],
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"cart\":{\"customer\":\"CUST-0007\",\"lines\":[{\"item_code\":\"SKU-001\",\"line_id\":\"l1\",\"list_rate_minor\":1999,\"qty\":3}],\"pos_profile\":\"Main Counter\"},\"customer\":\"CUST-0007\",\"effects\":[{\"amount_minor\":500,\"ext\":\"loyalty\",\"kind\":\"PaidByExtension\",\"ref_id\":\"HOLD-7f3a\"}],\"expected_total_minor\":7100,\"ext_refs\":{\"loyalty_hold\":\"HOLD-7f3a\"},\"opening_entry\":\"POS-OPE-2026-00007\",\"tenders\":[{\"amount_minor\":6600,\"mode_of_payment\":\"Cash\",\"tendered_minor\":7000}],\"terminal_id\":\"T01\"}",
+   "sha256": "be4586051049637189bbfc36672af29c66e82dd9f9eb6c765562f18a189f0230"
+  },
+  {
+   "name": "wire_return_no_remarks",
+   "kind": "wire_return",
+   "op": "submit_return",
+   "note": "Return without remarks: remarks is omitted from the wire and from the hash; supervisor_token is sent but never hashed.",
+   "input": {
+    "expected_refund_minor": 2400,
+    "opening_entry": "POS-OPE-2026-00007",
+    "reason_code": "DAMAGED",
+    "refund_mode": "original_tender",
+    "refunds": [
+     {
+      "amount_minor": 2400,
+      "mode_of_payment": "Cash"
+     }
+    ],
+    "return_against": "ACC-SINV-2026-00042",
+    "rows": [
+     {
+      "qty": 1,
+      "row": "a1b2c3d4e5"
+     }
+    ],
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"expected_refund_minor\":2400,\"opening_entry\":\"POS-OPE-2026-00007\",\"reason_code\":\"DAMAGED\",\"refund_mode\":\"original_tender\",\"refunds\":[{\"amount_minor\":2400,\"mode_of_payment\":\"Cash\"}],\"return_against\":\"ACC-SINV-2026-00042\",\"rows\":[{\"qty\":1,\"row\":\"a1b2c3d4e5\"}],\"terminal_id\":\"T01\"}",
+   "sha256": "65db9a922be22622b5e623b17d534472509f9a9b1b94fec45efd03ca2c181a47"
+  },
+  {
+   "name": "wire_return_with_remarks",
+   "kind": "wire_return",
+   "op": "submit_return",
+   "note": "Return with non-ASCII remarks: raw UTF-8 in the canonical form.",
+   "input": {
+    "expected_refund_minor": 2400,
+    "opening_entry": "POS-OPE-2026-00007",
+    "reason_code": "DAMAGED",
+    "refund_mode": "original_tender",
+    "refunds": [
+     {
+      "amount_minor": 2400,
+      "mode_of_payment": "Cash"
+     }
+    ],
+    "remarks": "Gläser zerbrochen, café",
+    "return_against": "ACC-SINV-2026-00042",
+    "rows": [
+     {
+      "qty": 1,
+      "row": "a1b2c3d4e5"
+     }
+    ],
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"expected_refund_minor\":2400,\"opening_entry\":\"POS-OPE-2026-00007\",\"reason_code\":\"DAMAGED\",\"refund_mode\":\"original_tender\",\"refunds\":[{\"amount_minor\":2400,\"mode_of_payment\":\"Cash\"}],\"remarks\":\"Gläser zerbrochen, café\",\"return_against\":\"ACC-SINV-2026-00042\",\"rows\":[{\"qty\":1,\"row\":\"a1b2c3d4e5\"}],\"terminal_id\":\"T01\"}",
+   "sha256": "51ccce4828e9a0658b1d1b9819c8011989f7b98a9cf96c8983ad632e103626b5"
+  },
+  {
+   "name": "wire_send_bill_default_destination",
+   "kind": "wire_send_bill",
+   "op": "send_bill",
+   "note": "send_bill with no destination chosen: the client resolves the customer address and sends it as `to`; that is what is hashed.",
+   "input": {
+    "channel": "email",
+    "invoice": "ACC-SINV-2026-00042",
+    "terminal_id": "T01",
+    "to": "asha@example.test"
+   },
+   "canonical_json": "{\"channel\":\"email\",\"invoice\":\"ACC-SINV-2026-00042\",\"terminal_id\":\"T01\",\"to\":\"asha@example.test\"}",
+   "sha256": "256f4b5f2c98e22da204c5f7c6b99c9d2d4a556a7a6d9e732e1cecaed82cbd7f"
+  },
+  {
+   "name": "wire_send_bill_explicit_destination",
+   "kind": "wire_send_bill",
+   "op": "send_bill",
+   "note": "send_bill with an explicit destination.",
+   "input": {
+    "channel": "email",
+    "invoice": "ACC-SINV-2026-00042",
+    "terminal_id": "T01",
+    "to": "asha@example.test"
+   },
+   "canonical_json": "{\"channel\":\"email\",\"invoice\":\"ACC-SINV-2026-00042\",\"terminal_id\":\"T01\",\"to\":\"asha@example.test\"}",
+   "sha256": "256f4b5f2c98e22da204c5f7c6b99c9d2d4a556a7a6d9e732e1cecaed82cbd7f"
+  },
+  {
+   "name": "wire_open_shift",
+   "kind": "wire_open_shift",
+   "op": "shift_open",
+   "note": "Shift open on the wire: the hash covers this body (balance_details, pos_profile, terminal_id), not the core request; request_id is the key and is not hashed.",
+   "input": {
+    "balance_details": [
+     {
+      "amount_minor": 5000,
+      "mode_of_payment": "Cash"
+     }
+    ],
+    "pos_profile": "Main Counter",
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"balance_details\":[{\"amount_minor\":5000,\"mode_of_payment\":\"Cash\"}],\"pos_profile\":\"Main Counter\",\"terminal_id\":\"T01\"}",
+   "sha256": "a58e97f5203d5f09d5df97eb284c47c3372f48fae008fad4edd0039a5de6658c"
+  },
+  {
+   "name": "wire_close_shift",
+   "kind": "wire_close_shift",
+   "op": "shift_close",
+   "note": "Shift close on the wire: counts, opening_entry, carry_over_parked and the variance reason are hashed; supervisor_token is sent but never hashed.",
+   "input": {
+    "carry_over_parked": true,
+    "counts": [
+     {
+      "counted_minor": 4000,
+      "mode_of_payment": "Card"
+     },
+     {
+      "counted_minor": 12300,
+      "mode_of_payment": "Cash"
+     }
+    ],
+    "opening_entry": "POS-OPE-2026-00007",
+    "variance_reason": "short at count"
+   },
+   "canonical_json": "{\"carry_over_parked\":true,\"counts\":[{\"counted_minor\":4000,\"mode_of_payment\":\"Card\"},{\"counted_minor\":12300,\"mode_of_payment\":\"Cash\"}],\"opening_entry\":\"POS-OPE-2026-00007\",\"variance_reason\":\"short at count\"}",
+   "sha256": "27d6de08fc4c436771fb2d4b0e67c072bb36768af65cb7b05238d773e5e1a454"
+  },
+  {
+   "name": "wire_customer_create",
+   "kind": "wire_customer_create",
+   "op": "customer_create",
+   "note": "Customer create on the wire: empty email is omitted from the body and from the hash.",
+   "input": {
+    "customer_group": "Individual",
+    "customer_name": "Asha K",
+    "mobile_no": "+919800000001"
+   },
+   "canonical_json": "{\"customer_group\":\"Individual\",\"customer_name\":\"Asha K\",\"mobile_no\":\"+919800000001\"}",
+   "sha256": "a9483a3fac16487604cd770b2a1eb3e39e8364ca8c108f4ce3904fd77f9f9801"
+  },
+  {
+   "name": "wire_sale_box_line",
+   "kind": "wire_sale",
+   "op": "submit_sale",
+   "note": "Pack line: uom Box and uom_factor_milli 12000 (qty 2 boxes) are on the wire and in the hash.",
+   "input": {
+    "cart": {
+     "customer": "CUST-0007",
+     "lines": [
+      {
+       "item_code": "SKU-001",
+       "line_id": "l1",
+       "list_rate_minor": 1999,
+       "qty": 2,
+       "uom": "Box",
+       "uom_factor_milli": 12000
+      }
+     ],
+     "pos_profile": "Main Counter"
+    },
+    "customer": "CUST-0007",
+    "expected_total_minor": 7100,
+    "opening_entry": "POS-OPE-2026-00007",
+    "tenders": [
+     {
+      "amount_minor": 7100,
+      "mode_of_payment": "Cash",
+      "tendered_minor": 8000
+     }
+    ],
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"cart\":{\"customer\":\"CUST-0007\",\"lines\":[{\"item_code\":\"SKU-001\",\"line_id\":\"l1\",\"list_rate_minor\":1999,\"qty\":2,\"uom\":\"Box\",\"uom_factor_milli\":12000}],\"pos_profile\":\"Main Counter\"},\"customer\":\"CUST-0007\",\"expected_total_minor\":7100,\"opening_entry\":\"POS-OPE-2026-00007\",\"tenders\":[{\"amount_minor\":7100,\"mode_of_payment\":\"Cash\",\"tendered_minor\":8000}],\"terminal_id\":\"T01\"}",
+   "sha256": "f1046428eb1e084139d26bdf4c2ebfdeb5a092221fb936044f9105dd7981a64b"
+  },
+  {
+   "name": "wire_sale_barcode_line",
+   "kind": "wire_sale",
+   "op": "submit_sale",
+   "note": "Weighed-label line: the scanned barcode and the embedded quantity 1.25 are on the wire and in the hash.",
+   "input": {
+    "cart": {
+     "customer": "CUST-0007",
+     "lines": [
+      {
+       "barcode": "2100123004567",
+       "item_code": "SKU-001",
+       "line_id": "l1",
+       "list_rate_minor": 1999,
+       "qty": 1.25
+      }
+     ],
+     "pos_profile": "Main Counter"
+    },
+    "customer": "CUST-0007",
+    "expected_total_minor": 7100,
+    "opening_entry": "POS-OPE-2026-00007",
+    "tenders": [
+     {
+      "amount_minor": 7100,
+      "mode_of_payment": "Cash",
+      "tendered_minor": 8000
+     }
+    ],
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"cart\":{\"customer\":\"CUST-0007\",\"lines\":[{\"barcode\":\"2100123004567\",\"item_code\":\"SKU-001\",\"line_id\":\"l1\",\"list_rate_minor\":1999,\"qty\":1.25}],\"pos_profile\":\"Main Counter\"},\"customer\":\"CUST-0007\",\"expected_total_minor\":7100,\"opening_entry\":\"POS-OPE-2026-00007\",\"tenders\":[{\"amount_minor\":7100,\"mode_of_payment\":\"Cash\",\"tendered_minor\":8000}],\"terminal_id\":\"T01\"}",
+   "sha256": "32aef289a7fd4a6cd15b9a3e0a2ee24b0e579de4b436392882cf2e7c090e6167"
+  },
+  {
+   "name": "wire_sale_uom_unit_line",
+   "kind": "wire_sale",
+   "op": "submit_sale",
+   "note": "Line with a UOM at factor 1000: uom is sent, uom_factor_milli is omitted (core hashes it only when it differs from the unit).",
+   "input": {
+    "cart": {
+     "customer": "CUST-0007",
+     "lines": [
+      {
+       "item_code": "SKU-001",
+       "line_id": "l1",
+       "list_rate_minor": 1999,
+       "qty": 3,
+       "uom": "Nos"
+      }
+     ],
+     "pos_profile": "Main Counter"
+    },
+    "customer": "CUST-0007",
+    "expected_total_minor": 7100,
+    "opening_entry": "POS-OPE-2026-00007",
+    "tenders": [
+     {
+      "amount_minor": 7100,
+      "mode_of_payment": "Cash",
+      "tendered_minor": 8000
+     }
+    ],
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"cart\":{\"customer\":\"CUST-0007\",\"lines\":[{\"item_code\":\"SKU-001\",\"line_id\":\"l1\",\"list_rate_minor\":1999,\"qty\":3,\"uom\":\"Nos\"}],\"pos_profile\":\"Main Counter\"},\"customer\":\"CUST-0007\",\"expected_total_minor\":7100,\"opening_entry\":\"POS-OPE-2026-00007\",\"tenders\":[{\"amount_minor\":7100,\"mode_of_payment\":\"Cash\",\"tendered_minor\":8000}],\"terminal_id\":\"T01\"}",
+   "sha256": "029d492c7f44173fcf8fb99184e1fe154bf25b1a9ae6ce8540a7b9e1a0ed4b5f"
+  },
+  {
+   "name": "sale_line_note_attribution_fields",
+   "kind": "sale",
+   "note": "A line note, the sales team split, sales partner, project, cost center and a POS Settings invoice field: all hashed; attribution appears only when set.",
+   "input": {
+    "shift_id": "POS-OPE-2026-00001",
+    "lines": [
+     {
+      "item_code": "COF-001",
+      "qty_milli": 1000,
+      "list_rate_minor": 380,
+      "discount_kind": "none",
+      "discount_value": 0,
+      "note": "No sugar, oat milk"
+     }
+    ],
+    "bill_discount_kind": "none",
+    "bill_discount_value": 0,
+    "tenders": [
+     {
+      "mode": "Cash",
+      "amount_minor": 380,
+      "reference": null
+     }
+    ],
+    "expected_total_minor": 380,
+    "customer": null,
+    "effects": [],
+    "ext_refs": {},
+    "attribution": {
+     "sales_team": [
+      {
+       "sales_person": "Asha",
+       "share_bp": 6000
+      },
+      {
+       "sales_person": "Ravi",
+       "share_bp": 4000
+      }
+     ],
+     "sales_partner": "Partner A",
+     "project": "PROJ-0001",
+     "cost_center": "Main - DBX",
+     "invoice_fields": {
+      "delivery_slot": "Evening"
+     }
+    }
+   },
+   "canonical_json": "{\"attribution\":{\"cost_center\":\"Main - DBX\",\"invoice_fields\":{\"delivery_slot\":\"Evening\"},\"project\":\"PROJ-0001\",\"sales_partner\":\"Partner A\",\"sales_team\":[{\"sales_person\":\"Asha\",\"share_bp\":6000},{\"sales_person\":\"Ravi\",\"share_bp\":4000}]},\"bill_discount_kind\":\"none\",\"bill_discount_value\":0,\"customer\":null,\"effects\":[],\"expected_total_minor\":380,\"ext_refs\":{},\"lines\":[{\"discount_kind\":\"none\",\"discount_value\":0,\"item_code\":\"COF-001\",\"list_rate_minor\":380,\"note\":\"No sugar, oat milk\",\"qty_milli\":1000}],\"shift_id\":\"POS-OPE-2026-00001\",\"tenders\":[{\"amount_minor\":380,\"mode\":\"Cash\",\"reference\":null}]}",
+   "sha256": "caae3a39c960189a099f161ff68dcb8d19bb9bdd5adbb553af1f2d5c0fd5ef6c"
+  },
+  {
+   "name": "close_shift_checklist",
+   "kind": "close_shift",
+   "note": "Closing checklist answers are hashed (only when answered): id, done and the note (null when none).",
+   "input": {
+    "counted": {
+     "Cash": 12300
+    },
+    "variance_reason": null,
+    "carry_over_parked": false,
+    "checklist": [
+     {
+      "id": "till_locked",
+      "done": true,
+      "note": null
+     },
+     {
+      "id": "floor",
+      "done": false,
+      "note": "wet floor"
+     }
+    ]
+   },
+   "canonical_json": "{\"carry_over_parked\":false,\"checklist\":[{\"done\":true,\"id\":\"till_locked\",\"note\":null},{\"done\":false,\"id\":\"floor\",\"note\":\"wet floor\"}],\"counted\":{\"Cash\":12300},\"variance_reason\":null}",
+   "sha256": "2039a003e15671f67a8366ce707c40cc2cb519865c4b9098d311a650972a3dea"
+  },
+  {
+   "name": "open_shift_checklist",
+   "kind": "open_shift",
+   "note": "Opening checklist answers are hashed with the open request.",
+   "input": {
+    "terminal": "T01",
+    "cashier": "cashier1@example.test",
+    "opening": {
+     "Cash": 5000
+    },
+    "checklist": [
+     {
+      "id": "float_counted",
+      "done": true,
+      "note": null
+     }
+    ]
+   },
+   "canonical_json": "{\"cashier\":\"cashier1@example.test\",\"checklist\":[{\"done\":true,\"id\":\"float_counted\",\"note\":null}],\"opening\":{\"Cash\":5000},\"terminal\":\"T01\"}",
+   "sha256": "f4cf9596cd974f56dfade022984e03a1e0c4ff27e809b09eb71640f7b1dbf61c"
+  },
+  {
+   "name": "wire_sale_note_attribution_fields",
+   "kind": "wire_sale",
+   "op": "submit_sale",
+   "note": "Sale on the wire with a line note, the sales team (allocated_percentage), sales partner, project and cost center on the cart and a POS Settings invoice field at the top level: all hashed.",
+   "input": {
+    "cart": {
+     "cost_center": "Main - DBX",
+     "customer": "CUST-0007",
+     "lines": [
+      {
+       "item_code": "SKU-001",
+       "line_id": "l1",
+       "list_rate_minor": 1999,
+       "note": "No sugar, oat milk",
+       "qty": 3
+      }
+     ],
+     "pos_profile": "Main Counter",
+     "project": "PROJ-0001",
+     "sales_partner": "Partner A",
+     "sales_team": [
+      {
+       "allocated_percentage": 60,
+       "sales_person": "Asha"
+      },
+      {
+       "allocated_percentage": 40,
+       "sales_person": "Ravi"
+      }
+     ]
+    },
+    "customer": "CUST-0007",
+    "expected_total_minor": 7100,
+    "invoice_fields": {
+     "delivery_slot": "Evening"
+    },
+    "opening_entry": "POS-OPE-2026-00007",
+    "tenders": [
+     {
+      "amount_minor": 7100,
+      "mode_of_payment": "Cash",
+      "tendered_minor": 8000
+     }
+    ],
+    "terminal_id": "T01"
+   },
+   "canonical_json": "{\"cart\":{\"cost_center\":\"Main - DBX\",\"customer\":\"CUST-0007\",\"lines\":[{\"item_code\":\"SKU-001\",\"line_id\":\"l1\",\"list_rate_minor\":1999,\"note\":\"No sugar, oat milk\",\"qty\":3}],\"pos_profile\":\"Main Counter\",\"project\":\"PROJ-0001\",\"sales_partner\":\"Partner A\",\"sales_team\":[{\"allocated_percentage\":60,\"sales_person\":\"Asha\"},{\"allocated_percentage\":40,\"sales_person\":\"Ravi\"}]},\"customer\":\"CUST-0007\",\"expected_total_minor\":7100,\"invoice_fields\":{\"delivery_slot\":\"Evening\"},\"opening_entry\":\"POS-OPE-2026-00007\",\"tenders\":[{\"amount_minor\":7100,\"mode_of_payment\":\"Cash\",\"tendered_minor\":8000}],\"terminal_id\":\"T01\"}",
+   "sha256": "d4c32e1936320f44ff96cac582051483f6fa884007da2912b1b10fd4e79f9beb"
+  },
+  {
+   "name": "wire_close_shift_checklist",
+   "kind": "wire_close_shift",
+   "op": "shift_close",
+   "note": "Shift close on the wire with closing checklist answers: id and done always, note only when written; all hashed.",
+   "input": {
+    "checklist": [
+     {
+      "done": true,
+      "id": "till_locked"
+     },
+     {
+      "done": false,
+      "id": "floor",
+      "note": "wet floor"
+     }
+    ],
+    "counts": [
+     {
+      "counted_minor": 12300,
+      "mode_of_payment": "Cash"
+     }
+    ],
+    "opening_entry": "POS-OPE-2026-00007"
+   },
+   "canonical_json": "{\"checklist\":[{\"done\":true,\"id\":\"till_locked\"},{\"done\":false,\"id\":\"floor\",\"note\":\"wet floor\"}],\"counts\":[{\"counted_minor\":12300,\"mode_of_payment\":\"Cash\"}],\"opening_entry\":\"POS-OPE-2026-00007\"}",
+   "sha256": "14c92a8142e81c5bde267b9481f7b0c5030f8d725bb6e1958dc136f1b51386e3"
+  },
+  {
+   "name": "wire_sale_plain_terminal_t2",
+   "kind": "wire_sale",
+   "note": "wire_sale_plain sent from another terminal: terminal_id is part of the money payload hash (THREAT_MODEL P0-12, T-ID4), so the same request_id replayed from another till is IdempotencyKeyReused",
+   "input": {
+    "cart": {
+     "customer": "CUST-0007",
+     "lines": [
+      {
+       "item_code": "SKU-001",
+       "line_id": "l1",
+       "list_rate_minor": 1999,
+       "qty": 3
+      }
+     ],
+     "pos_profile": "Main Counter"
+    },
+    "customer": "CUST-0007",
+    "expected_total_minor": 7100,
+    "opening_entry": "POS-OPE-2026-00007",
+    "tenders": [
+     {
+      "amount_minor": 7100,
+      "mode_of_payment": "Cash",
+      "tendered_minor": 8000
+     }
+    ],
+    "terminal_id": "T2"
+   },
+   "canonical_json": "{\"cart\":{\"customer\":\"CUST-0007\",\"lines\":[{\"item_code\":\"SKU-001\",\"line_id\":\"l1\",\"list_rate_minor\":1999,\"qty\":3}],\"pos_profile\":\"Main Counter\"},\"customer\":\"CUST-0007\",\"expected_total_minor\":7100,\"opening_entry\":\"POS-OPE-2026-00007\",\"tenders\":[{\"amount_minor\":7100,\"mode_of_payment\":\"Cash\",\"tendered_minor\":8000}],\"terminal_id\":\"T2\"}",
+   "sha256": "2aa0a332d6cdcbbd211e097d7126fe8cce5f317e52e6b39ad8078287db8b0b96",
+   "derived": true
+  },
+  {
+   "name": "wire_return_no_remarks_terminal_t2",
+   "kind": "wire_return",
+   "note": "wire_return_no_remarks sent from another terminal: terminal_id is part of the money payload hash (THREAT_MODEL P0-12, T-ID4), so the same request_id replayed from another till is IdempotencyKeyReused",
+   "input": {
+    "expected_refund_minor": 2400,
+    "opening_entry": "POS-OPE-2026-00007",
+    "reason_code": "DAMAGED",
+    "refund_mode": "original_tender",
+    "refunds": [
+     {
+      "amount_minor": 2400,
+      "mode_of_payment": "Cash"
+     }
+    ],
+    "return_against": "ACC-SINV-2026-00042",
+    "rows": [
+     {
+      "qty": 1,
+      "row": "a1b2c3d4e5"
+     }
+    ],
+    "terminal_id": "T2"
+   },
+   "canonical_json": "{\"expected_refund_minor\":2400,\"opening_entry\":\"POS-OPE-2026-00007\",\"reason_code\":\"DAMAGED\",\"refund_mode\":\"original_tender\",\"refunds\":[{\"amount_minor\":2400,\"mode_of_payment\":\"Cash\"}],\"return_against\":\"ACC-SINV-2026-00042\",\"rows\":[{\"qty\":1,\"row\":\"a1b2c3d4e5\"}],\"terminal_id\":\"T2\"}",
+   "sha256": "a75ce5f5fd29454d7769a27b0f8641d8861d5a84d165fcd967d79329ecec2965",
+   "derived": true
+  },
+  {
+   "name": "adapter_cash_movement",
+   "kind": "wire_cash_movement",
+   "input": {
+    "shift_id": "POS-OPE-2026-00001",
+    "terminal_id": "T1",
+    "kind": "pay_out",
+    "mode": "Cash",
+    "amount_minor": 25000,
+    "reason_code": "PETTY",
+    "remarks": null
+   },
+   "note": "The object the adapter hashes for cash_movement idempotency (api/cash.py; the client sends no hash). terminal_id is part of it (P0-12).",
+   "canonical_json": "{\"amount_minor\":25000,\"kind\":\"pay_out\",\"mode\":\"Cash\",\"reason_code\":\"PETTY\",\"remarks\":null,\"shift_id\":\"POS-OPE-2026-00001\",\"terminal_id\":\"T1\"}",
+   "sha256": "dc90f78cd1af5594b5425691a1dd05e8a645b6336a1022bce55a8e6432b1a29c",
+   "derived": true
+  }
+ ],
+ "strings": [
+  {
+   "name": "plain",
+   "raw": "abc",
+   "canonical": "\"abc\""
+  },
+  {
+   "name": "quote_backslash",
+   "raw": "a\"b\\c",
+   "canonical": "\"a\\\"b\\\\c\""
+  },
+  {
+   "name": "short_escapes",
+   "raw": "\n\r\t\b\f",
+   "canonical": "\"\\n\\r\\t\\b\\f\""
+  },
+  {
+   "name": "other_c0",
+   "raw": "\u0000\u0001\u001f",
+   "canonical": "\"\\u0000\\u0001\\u001f\""
+  },
+  {
+   "name": "del_and_line_separator",
+   "raw": "  ",
+   "canonical": "\"  \""
+  },
+  {
+   "name": "bmp_and_astral",
+   "raw": "é日本🍎",
+   "canonical": "\"é日本🍎\""
+  },
+  {
+   "name": "empty",
+   "raw": "",
+   "canonical": "\"\""
+  },
+  {
+   "name": "slash",
+   "raw": "a/b",
+   "canonical": "\"a/b\""
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.submit_return",
+  "as": "daybox.cashier1",
+  "body": {
+    "request_id": "73553123-830d-487b-9338-a342632af88a",
+    "payload_hash": "sha256:c505a48163aa90cca841c526d7b57239b7b7644d20e39cdbcb37fd0965416d5c",
+    "terminal_id": "T-20",
+    "opening_entry": "POS-OPE-2026-00346",
+    "return_against": "ACC-SINV-P2A-2026-00192",
+    "rows": [
+      {
+        "row": "9oidaadu1f",
+        "qty": 2
+      }
+    ],
+    "refunds": [],
+    "expected_refund_minor": 28300,
+    "reason_code": "damaged",
+    "remarks": null,
+    "refund_mode": "credit_note"
+  }
+}

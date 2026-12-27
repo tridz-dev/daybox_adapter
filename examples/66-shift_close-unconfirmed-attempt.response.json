@@ -1,0 +1,15 @@
+{
+  "http_status": 409,
+  "body": {
+    "daybox_error": {
+      "code": "PaymentAttemptUnknown",
+      "message": "A card or phone payment attempt is unconfirmed; resolve it before closing",
+      "retryable": false,
+      "details": {
+        "unconfirmed_attempts": 1
+      }
+    },
+    "exc_type": "PaymentAttemptUnknown",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"PaymentAttemptUnknown\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"A card or phone payment attempt is unconfirmed; resolve it before closing\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"unconfirmed_attempts\\\\\\\": 1}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"PaymentAttemptUnknown\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

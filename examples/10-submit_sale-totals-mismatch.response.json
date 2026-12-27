@@ -1,0 +1,28 @@
+{
+  "http_status": 422,
+  "body": {
+    "daybox_error": {
+      "code": "TotalsMismatch",
+      "message": "Server total differs from the client preview",
+      "retryable": false,
+      "details": {
+        "expected_minor": 12345,
+        "payable_minor": 38400,
+        "totals": {
+          "total_minor": 32500,
+          "net_total_minor": 32500,
+          "discount_amount_minor": 0,
+          "total_taxes_minor": 5850,
+          "grand_total_minor": 38350,
+          "rounding_adjustment_minor": 50,
+          "rounded_total_minor": 38400,
+          "payable_minor": 38400,
+          "loyalty_amount_minor": 0,
+          "tender_due_minor": 38400
+        }
+      }
+    },
+    "exc_type": "TotalsMismatch",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"TotalsMismatch\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"Server total differs from the client preview\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"expected_minor\\\\\\\": 12345, \\\\\\\"payable_minor\\\\\\\": 38400, \\\\\\\"totals\\\\\\\": {\\\\\\\"total_minor\\\\\\\": 32500, \\\\\\\"net_total_minor\\\\\\\": 32500, \\\\\\\"discount_amount_minor\\\\\\\": 0, \\\\\\\"total_taxes_minor\\\\\\\": 5850, \\\\\\\"grand_total_minor\\\\\\\": 38350, \\\\\\\"rounding_adjustment_minor\\\\\\\": 50, \\\\\\\"rounded_total_minor\\\\\\\": 38400, \\\\\\\"payable_minor\\\\\\\": 38400, \\\\\\\"loyalty_amount_minor\\\\\\\": 0, \\\\\\\"tender_due_minor\\\\\\\": 38400}}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"TotalsMismatch\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

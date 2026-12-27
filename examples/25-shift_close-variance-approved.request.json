@@ -1,0 +1,16 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.shift_close",
+  "as": "daybox.supervisor",
+  "body": {
+    "opening_entry": "POS-OPE-2026-00339",
+    "request_id": "8c168125-1e5d-41b7-af62-ebdb8dd82f5e",
+    "counts": [
+      {
+        "mode_of_payment": "Cash",
+        "counted_minor": 49300
+      }
+    ],
+    "variance_reason": "note found short"
+  }
+}

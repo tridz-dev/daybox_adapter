@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.lookup_item",
+  "as": "daybox.cashier1",
+  "body": {
+    "term": "DBX-001",
+    "kind": "search",
+    "limit": 3
+  }
+}

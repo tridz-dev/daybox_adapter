@@ -1,0 +1,118 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:11.206974"
+      },
+      "invoice": "ACC-SINV-P2A-2026-00191",
+      "returnable": true,
+      "reason_not_returnable": null,
+      "rows": [
+        {
+          "row": "9lqpao4qnk",
+          "item_code": "DBX-0009",
+          "item_name": "Grocery item 9",
+          "sold_qty": 2.0,
+          "returned_qty": 0.0,
+          "returnable_qty": 2.0,
+          "uom": "Nos",
+          "net_rate_minor": 11400,
+          "refundable_per_unit_minor": 13452,
+          "line_net_minor": 22800,
+          "line_tax_minor": 4104
+        },
+        {
+          "row": "9lq1gbcmfg",
+          "item_code": "DBX-0012",
+          "item_name": "Grocery item 12",
+          "sold_qty": 1.0,
+          "returned_qty": 0.0,
+          "returnable_qty": 1.0,
+          "uom": "Nos",
+          "net_rate_minor": 8692,
+          "refundable_per_unit_minor": 10257,
+          "line_net_minor": 8692,
+          "line_tax_minor": 1565
+        }
+      ],
+      "original_tenders": [
+        {
+          "mode_of_payment": "Card",
+          "net_of_change_minor": 37200,
+          "refunded_minor": 0,
+          "remaining_minor": 37200,
+          "allow_refund": true
+        }
+      ],
+      "refund_policy": {
+        "allowed_modes": [
+          "Cash",
+          "Card",
+          "UPI"
+        ],
+        "cash_only_over_minor": null,
+        "supervisor_required_over_minor": null,
+        "window_days": 30,
+        "reason_required": true,
+        "reasons": [
+          {
+            "code": "damaged",
+            "label": "Damaged or faulty",
+            "requires_note": false
+          },
+          {
+            "code": "wrong_item",
+            "label": "Wrong item",
+            "requires_note": false
+          },
+          {
+            "code": "changed_mind",
+            "label": "Customer changed mind",
+            "requires_note": false
+          },
+          {
+            "code": "price_dispute",
+            "label": "Price dispute",
+            "requires_note": true
+          },
+          {
+            "code": "other",
+            "label": "Other",
+            "requires_note": true
+          }
+        ],
+        "refund_modes": [
+          "original_tender",
+          "other_tender",
+          "credit_note"
+        ],
+        "credit_note_allowed": true
+      },
+      "payable_minor": 37200,
+      "refunded_minor": 0,
+      "remaining_refund_minor": 37200,
+      "customer": "Walk-in Customer",
+      "loyalty_points_to_reverse": 0,
+      "blocked_by_invoices": [],
+      "quote": {
+        "refund_minor": 13500,
+        "totals": {
+          "total_minor": -12000,
+          "net_total_minor": -11400,
+          "discount_amount_minor": -708,
+          "total_taxes_minor": -2052,
+          "grand_total_minor": -13452,
+          "rounding_adjustment_minor": -48,
+          "rounded_total_minor": -13500,
+          "payable_minor": -13500,
+          "loyalty_amount_minor": 0,
+          "tender_due_minor": -13500
+        }
+      }
+    }
+  }
+}

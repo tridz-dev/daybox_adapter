@@ -1,0 +1,16 @@
+{
+  "http_status": 409,
+  "body": {
+    "daybox_error": {
+      "code": "PaymentAttemptUnknown",
+      "message": "The payment attempt is not confirmed; a supervisor must resolve it",
+      "retryable": false,
+      "details": {
+        "attempt_id": "e2e-f868875f-d",
+        "state": "unknown"
+      }
+    },
+    "exc_type": "PaymentAttemptUnknown",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"PaymentAttemptUnknown\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"The payment attempt is not confirmed; a supervisor must resolve it\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"attempt_id\\\\\\\": \\\\\\\"e2e-f868875f-d\\\\\\\", \\\\\\\"state\\\\\\\": \\\\\\\"unknown\\\\\\\"}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"PaymentAttemptUnknown\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "http_status": 409,
+  "body": {
+    "daybox_error": {
+      "code": "ShiftAlreadyOpen",
+      "message": "DBX P2 Counter already has an open shift",
+      "retryable": false,
+      "details": {
+        "opening_entry": "POS-OPE-2026-00338"
+      }
+    },
+    "exc_type": "ShiftAlreadyOpen",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"ShiftAlreadyOpen\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"DBX P2 Counter already has an open shift\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"opening_entry\\\\\\\": \\\\\\\"POS-OPE-2026-00338\\\\\\\"}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"ShiftAlreadyOpen\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

@@ -1,0 +1,85 @@
+PASS health ok
+PASS health refuses anonymous
+PASS session_start
+PASS session_start refuses a profile the cashier is not on
+PASS bootstrap shape
+PASS shift_status None
+PASS shift_open creates Open entry
+PASS opening entry submitted on ERPNext
+PASS shift_open replay returns same entry
+PASS shift_open with a new id resumes the open shift
+PASS second cashier on the same profile: ShiftAlreadyOpen 409
+PASS still one open entry for the profile
+PASS shift_open on a profile the cashier is not on: 403
+PASS catalogue first page
+PASS catalogue paging returns every item
+PASS catalogue carries prices in minor units
+PASS catalogue carries stock for the profile warehouse
+PASS catalogue carries barcodes and uoms
+PASS catalogue item max_discount_pct
+PASS delta after a full read is empty
+PASS expected_total guard: TotalsMismatch 422 and nothing written
+PASS TotalsMismatch carries the server payable
+PASS submit_sale commits a Sales Invoice (2 x 105 + 115, GST 18%, rounded 384)
+PASS invoice row on ERPNext
+PASS stock moved once
+PASS stock ledger and GL posted
+PASS replay with the same id and payload: same invoice, replayed=true
+PASS replay did not post again
+PASS same id, different payload: IdempotencyKeyReused 409
+PASS client payload_hash that does not match: ValidationFailed 417
+PASS find_sale committed
+PASS find_sale absent
+PASS stale total and short tender: TotalsMismatch 422 first, with the payable
+PASS tender below total: TenderShort 422 with outstanding_minor
+PASS discounted payable matches the independent computation
+PASS discounted split-tender sale commits
+PASS three payment rows with accounts
+PASS line discounts stored on rows
+PASS bill discount stored
+PASS line discount over the item cap: DiscountCapExceeded 422
+PASS rate override by a cashier: RateNotAllowed 422
+PASS tender over the total: TenderInvalid 422
+PASS unknown mode: TenderInvalid 422
+PASS unknown item: ItemNotFound 404
+PASS more than the stock: StockInsufficient 409, nothing written
+PASS another cashier cannot sell on this shift: 403
+PASS a supervisor cannot sell on another cashier's shift: 403
+PASS receipt_data
+PASS concurrent submits (3 x 2 workers, 3 x 8 workers): exactly one invoice each, no other outcome
+PASS concurrent submits moved stock once per request id
+race outcomes (requests, committed, replayed, DuplicateInFlight, other, invoices): [(2, 1, 0, 1, 0, 1), (2, 1, 0, 1, 0, 1), (2, 1, 0, 1, 0, 1), (8, 1, 0, 7, 0, 1), (8, 1, 0, 7, 0, 1), (8, 1, 0, 7, 0, 1)]
+PASS close_prepare fences the shift and counts the invoices
+PASS expected cash = opening + cash rows - change (independent sum)
+PASS expected per mode includes card and upi sales
+PASS close_prepare is idempotent while Closing
+PASS sale after close_prepare: ShiftClosing 409
+PASS shift_close with exact counts: difference 0 whatever the client sent
+PASS closing entry submitted with the right figures
+PASS opening entry Closed
+PASS invoices stamped with the closing entry
+PASS shift_close replay returns the same closing entry
+PASS only one closing entry for the request id
+PASS closing a closed shift: ShiftNotOpen 409
+PASS sale on a closed shift: ShiftNotOpen 409
+PASS sale of an item with no stock in a no-negative-stock site is refused or sold
+PASS short cash by a cashier: VarianceApprovalRequired 403
+PASS counts for an unknown mode: ValidationFailed 417
+PASS supervisor closes with a recorded variance
+PASS variance stored on the closing entry
+PASS a cashier cannot override a rate
+PASS supervisor rate override on a cashier's shift (profile allows rate change)
+PASS the invoice belongs to the cashier and records the approver
+PASS that shift closes clean
+PASS delta carries the changed price
+PASS delta carries stock changed by the sales
+PASS malformed cursor: ValidationFailed
+PASS new item appears in the delta
+PASS deleted item comes back as a tombstone
+PASS cursor older than the retention: CursorTooOld 410
+submit_sale latency over 20 sequential single-line sales (ms): median 1972, p95 2140, max 2178
+find_sale absent (ms): 197
+shift_close with 20 invoices (ms): 1053
+PASS close of a 20-invoice shift
+
+79/79 checks passed

@@ -1,0 +1,100 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:05.000126"
+      },
+      "lines": [
+        {
+          "line_id": "L1",
+          "item_code": "DBX-0009",
+          "qty": 3.0,
+          "uom": "Nos",
+          "conversion_factor": 1.0,
+          "price_list_rate_minor": 12000,
+          "rate_minor": 12000,
+          "discount_pct": 0.0,
+          "discount_amount_minor": 0,
+          "amount_minor": 36000,
+          "net_rate_minor": 10200,
+          "net_amount_minor": 30600,
+          "item_tax_template": null,
+          "pricing_rules": [],
+          "is_free_item": false,
+          "warnings": []
+        }
+      ],
+      "taxes": [
+        {
+          "account_head": "Output Tax 18% - DBX",
+          "rate": 18.0,
+          "tax_amount_minor": 5508,
+          "total_minor": 36108,
+          "included_in_print_rate": false
+        }
+      ],
+      "totals": {
+        "total_minor": 36000,
+        "net_total_minor": 30600,
+        "discount_amount_minor": 6372,
+        "total_taxes_minor": 5508,
+        "grand_total_minor": 36108,
+        "rounding_adjustment_minor": -8,
+        "rounded_total_minor": 36100,
+        "payable_minor": 36100,
+        "loyalty_amount_minor": 0,
+        "tender_due_minor": 36100,
+        "offers_total_minor": 6372
+      },
+      "free_items": [],
+      "extensions": {
+        "provider": "erpnext_native",
+        "available": true,
+        "effects": [
+          {
+            "ext": "erpnext_native",
+            "ref_id": "coupon:R1-CART15",
+            "kind": "BillDiscount",
+            "amount_minor": 6372
+          }
+        ],
+        "offers": [],
+        "warnings": []
+      },
+      "engine": {
+        "rounding_method": "Banker's Rounding",
+        "round_row_wise_tax": false,
+        "smallest_currency_fraction_minor": 0,
+        "passes": 1
+      },
+      "price_state_version": "e2e55aaacdbdc79c",
+      "offers": [
+        {
+          "pricing_rule": {
+            "docstatus": 0,
+            "idx": 1,
+            "pricing_rule": "PRLE-0007",
+            "rule_applied": 1,
+            "parentfield": "pricing_rules",
+            "parenttype": "Sales Invoice",
+            "doctype": "Pricing Rule Detail",
+            "__islocal": 1
+          },
+          "source": "pricing_rule",
+          "kind": "bill_discount",
+          "saving_minor": 6372
+        }
+      ],
+      "coupon": {
+        "coupon_code": "R1-CART15",
+        "pricing_rule": "PRLE-0007",
+        "applied": true
+      },
+      "loyalty": null
+    }
+  }
+}

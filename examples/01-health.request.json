@@ -1,0 +1,6 @@
+{
+  "method": "GET",
+  "path": "/api/method/daybox_adapter.api.health",
+  "as": "daybox.cashier1",
+  "body": null
+}

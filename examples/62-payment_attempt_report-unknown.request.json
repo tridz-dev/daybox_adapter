@@ -1,0 +1,15 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.payment_attempt_report",
+  "as": "daybox.cashier1",
+  "body": {
+    "attempt": {
+      "attempt_id": "e2e-f868875f-d",
+      "state": "unknown",
+      "mode_of_payment": "Card",
+      "amount_minor": 5900,
+      "note": "timeout"
+    },
+    "opening_entry": "POS-OPE-2026-00346"
+  }
+}

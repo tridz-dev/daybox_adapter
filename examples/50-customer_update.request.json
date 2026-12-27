@@ -1,0 +1,11 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.customer_update",
+  "as": "daybox.cashier1",
+  "body": {
+    "request_id": "c71f0afd-a0cd-40bf-855b-4f6001fee824",
+    "customer": "E2E Cust c39f47",
+    "loyalty_program": "DBX Loyalty",
+    "default_payment_mode": "UPI"
+  }
+}

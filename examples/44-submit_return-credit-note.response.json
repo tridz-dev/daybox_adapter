@@ -1,0 +1,85 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:20.627620"
+      },
+      "invoice": "ACC-SINV-2026-00913",
+      "return_against": "ACC-SINV-P2A-2026-00192",
+      "request_id": "73553123-830d-487b-9338-a342632af88a",
+      "replayed": false,
+      "totals": {
+        "total_minor": -24000,
+        "net_total_minor": -24000,
+        "discount_amount_minor": 0,
+        "total_taxes_minor": -4320,
+        "grand_total_minor": -28320,
+        "rounding_adjustment_minor": 20,
+        "rounded_total_minor": -28300,
+        "payable_minor": -28300,
+        "loyalty_amount_minor": 0,
+        "tender_due_minor": -28300
+      },
+      "refunded_minor": 0,
+      "receipt": {
+        "invoice": "ACC-SINV-2026-00913",
+        "is_return": true,
+        "return_against": "ACC-SINV-P2A-2026-00192",
+        "company": {
+          "name": "DayBox Test Co",
+          "address": null,
+          "tax_id": null
+        },
+        "terminal_id": "T-20",
+        "cashier": "daybox.cashier1@dbxr.test",
+        "customer": "DBX E2E Credit 0fa545e3",
+        "posting_datetime": "2026-12-21T13:34:19.768828",
+        "currency": "INR",
+        "lines": [
+          {
+            "item_code": "DBX-0009",
+            "item_name": "Grocery item 9",
+            "qty": -2.0,
+            "uom": "Nos",
+            "rate_minor": 12000,
+            "amount_minor": -24000,
+            "discount_minor": 0
+          }
+        ],
+        "taxes": [
+          {
+            "description": "GST 18 Exclusive",
+            "rate": 18.0,
+            "amount_minor": -4320
+          }
+        ],
+        "totals": {
+          "total_minor": -24000,
+          "net_total_minor": -24000,
+          "discount_amount_minor": 0,
+          "total_taxes_minor": -4320,
+          "grand_total_minor": -28320,
+          "rounding_adjustment_minor": 20,
+          "rounded_total_minor": -28300,
+          "payable_minor": -28300,
+          "loyalty_amount_minor": 0,
+          "tender_due_minor": -28300
+        },
+        "tenders": [],
+        "change_minor": 0,
+        "coupon_code": null,
+        "remarks": null
+      },
+      "refund_mode": "credit_note",
+      "reason_code": "damaged",
+      "credit_note": {
+        "invoice": "ACC-SINV-2026-00913",
+        "balance_minor": 28300
+      }
+    }
+  }
+}

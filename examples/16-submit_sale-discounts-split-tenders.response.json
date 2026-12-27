@@ -1,0 +1,109 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:30:55.025830"
+      },
+      "invoice": "ACC-SINV-P2A-2026-00150",
+      "doctype": "Sales Invoice",
+      "docstatus": 1,
+      "request_id": "eaf5ff91-8edb-46c8-bab1-bac8086e811d",
+      "replayed": false,
+      "totals": {
+        "total_minor": 31900,
+        "net_total_minor": 28710,
+        "discount_amount_minor": 3764,
+        "total_taxes_minor": 5168,
+        "grand_total_minor": 33878,
+        "rounding_adjustment_minor": 22,
+        "rounded_total_minor": 33900,
+        "payable_minor": 33900,
+        "loyalty_amount_minor": 0,
+        "tender_due_minor": 33900
+      },
+      "paid_minor": 33900,
+      "change_minor": 0,
+      "outstanding_minor": 0,
+      "posting_datetime": "2026-12-21T13:30:54.259212",
+      "receipt": {
+        "invoice": "ACC-SINV-P2A-2026-00150",
+        "is_return": false,
+        "return_against": null,
+        "company": {
+          "name": "DayBox Test Co",
+          "address": null,
+          "tax_id": null
+        },
+        "terminal_id": "T-01",
+        "cashier": "daybox.cashier1@dbxr.test",
+        "customer": "Walk-in Customer",
+        "posting_datetime": "2026-12-21T13:30:54.259212",
+        "currency": "INR",
+        "lines": [
+          {
+            "item_code": "DBX-0007",
+            "item_name": "Grocery item 7",
+            "qty": 2.0,
+            "uom": "Nos",
+            "rate_minor": 10450,
+            "amount_minor": 20900,
+            "discount_minor": 1100
+          },
+          {
+            "item_code": "DBX-0009",
+            "item_name": "Grocery item 9",
+            "qty": 1.0,
+            "uom": "Nos",
+            "rate_minor": 11000,
+            "amount_minor": 11000,
+            "discount_minor": 1000
+          }
+        ],
+        "taxes": [
+          {
+            "description": "GST 18 Exclusive",
+            "rate": 18.0,
+            "amount_minor": 5168
+          }
+        ],
+        "totals": {
+          "total_minor": 31900,
+          "net_total_minor": 28710,
+          "discount_amount_minor": 3764,
+          "total_taxes_minor": 5168,
+          "grand_total_minor": 33878,
+          "rounding_adjustment_minor": 22,
+          "rounded_total_minor": 33900,
+          "payable_minor": 33900,
+          "loyalty_amount_minor": 0,
+          "tender_due_minor": 33900
+        },
+        "tenders": [
+          {
+            "mode_of_payment": "Cash",
+            "amount_minor": 10000,
+            "reference_no": null
+          },
+          {
+            "mode_of_payment": "Card",
+            "amount_minor": 5000,
+            "reference_no": "CARD-REF-1"
+          },
+          {
+            "mode_of_payment": "UPI",
+            "amount_minor": 18900,
+            "reference_no": null
+          }
+        ],
+        "change_minor": 0,
+        "coupon_code": null,
+        "remarks": null
+      },
+      "effects": []
+    }
+  }
+}

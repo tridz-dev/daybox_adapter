@@ -1,0 +1,18 @@
+{
+  "http_status": 403,
+  "body": {
+    "daybox_error": {
+      "code": "VarianceApprovalRequired",
+      "message": "Cash difference above tolerance needs a supervisor",
+      "retryable": false,
+      "details": {
+        "differences_minor": {
+          "Cash": -700
+        },
+        "tolerance_minor": 0
+      }
+    },
+    "exc_type": "VarianceApprovalRequired",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"VarianceApprovalRequired\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"Cash difference above tolerance needs a supervisor\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"differences_minor\\\\\\\": {\\\\\\\"Cash\\\\\\\": -700}, \\\\\\\"tolerance_minor\\\\\\\": 0}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"VarianceApprovalRequired\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

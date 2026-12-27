@@ -1,0 +1,8 @@
+{
+  "method": "POST",
+  "path": "/api/method/daybox_adapter.api.cash_reconciliation",
+  "as": "daybox.cashier1",
+  "body": {
+    "opening_entry": "POS-OPE-2026-00346"
+  }
+}

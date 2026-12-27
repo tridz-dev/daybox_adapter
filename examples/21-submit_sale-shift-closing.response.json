@@ -1,0 +1,15 @@
+{
+  "http_status": 409,
+  "body": {
+    "daybox_error": {
+      "code": "ShiftClosing",
+      "message": "The shift is being closed",
+      "retryable": false,
+      "details": {
+        "opening_entry": "POS-OPE-2026-00338"
+      }
+    },
+    "exc_type": "ShiftClosing",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"ShiftClosing\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"The shift is being closed\\\\\\\", \\\\\\\"retryable\\\\\\\": false, \\\\\\\"details\\\\\\\": {\\\\\\\"opening_entry\\\\\\\": \\\\\\\"POS-OPE-2026-00338\\\\\\\"}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"ShiftClosing\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}

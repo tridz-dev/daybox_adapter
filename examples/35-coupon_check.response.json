@@ -1,0 +1,21 @@
+{
+  "http_status": 200,
+  "body": {
+    "message": {
+      "meta": {
+        "adapter_version": "0.1.0",
+        "erpnext_version": "16.61.0",
+        "config_version": "e2e55aaacdbdc79c",
+        "server_time": "2026-12-21T13:34:07.379698"
+      },
+      "coupon_code": "R1-CART15",
+      "printed_code": "R-CART",
+      "coupon_type": "Promotional",
+      "pricing_rule": "PRLE-0007",
+      "valid_from": "2026-12-01",
+      "valid_upto": "2027-03-31",
+      "remaining_uses": 1,
+      "customer_bound": false
+    }
+  }
+}

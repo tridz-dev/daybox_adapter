@@ -1,0 +1,15 @@
+{
+  "http_status": 410,
+  "body": {
+    "daybox_error": {
+      "code": "CursorTooOld",
+      "message": "Cursor is older than the tombstone retention; reload the catalogue",
+      "retryable": true,
+      "details": {
+        "retention_days": 30
+      }
+    },
+    "exc_type": "CursorTooOld",
+    "_server_messages": "[\"{\\\"message\\\":\\\"{\\\\\\\"code\\\\\\\": \\\\\\\"CursorTooOld\\\\\\\", \\\\\\\"message\\\\\\\": \\\\\\\"Cursor is older than the tombstone retention; reload the catalogue\\\\\\\", \\\\\\\"retryable\\\\\\\": true, \\\\\\\"details\\\\\\\": {\\\\\\\"retention_days\\\\\\\": 30}}\\\",\\\"as_table\\\":false,\\\"title\\\":\\\"CursorTooOld\\\",\\\"indicator\\\":\\\"red\\\"}\"]"
+  }
+}
