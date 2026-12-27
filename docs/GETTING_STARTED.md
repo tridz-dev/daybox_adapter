@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/cover.png" alt="DayBox: the fast, keyboard-first point of sale for ERPNext" width="100%">
+  <img src="images/cover.gif" alt="DayBox: a sale from scan to change in seconds" width="100%">
 </p>
 
 <h1 align="center">Getting started with DayBox</h1>

@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/cover.png" alt="DayBox" width="100%"></p>
+<p align="center"><img src="docs/images/cover.gif" alt="DayBox: a sale from scan to change in seconds" width="100%"></p>
 
 # DayBox Adapter
 
