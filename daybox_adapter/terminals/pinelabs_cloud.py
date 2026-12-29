@@ -89,7 +89,7 @@ class PineLabsCloud(Connector):
 		ref = data.get("PlutusTransactionReferenceID")
 		if data.get("ResponseCode") == 0 and ref:
 			return Result(PENDING, str(ref), message="sent to the Pine Labs terminal",
-				display={"text": f"Pay on the card machine. Reference {ref}"})
+				display={"text": f"Reference {ref}"})
 		# A refusal with no reference never reached a terminal (bad IMEI, token, store code): nothing to pay.
 		return Result(DECLINED, None, message=str(data.get("ResponseMessage") or "refused by Pine Labs"))
 
@@ -129,7 +129,7 @@ class PineLabsCloud(Connector):
 		ref = data.get("PlutusTransactionReferenceID")
 		if data.get("ResponseCode") == 0 and ref:
 			return Result(PENDING, str(ref), message="refund sent to the Pine Labs terminal",
-				display={"text": f"Complete the refund on the card machine. Reference {ref}"})
+				display={"text": f"Refund reference {ref}"})
 		return Result(DECLINED, None, message=str(data.get("ResponseMessage") or "refund refused by Pine Labs"))
 
 	def cancel(self, charge: Charge, terminal_ref: str) -> Result:
