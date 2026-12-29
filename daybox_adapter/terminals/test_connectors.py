@@ -152,6 +152,31 @@ class RegistryTest(unittest.TestCase):
 		self.assertEqual(Result(APPROVED, evidence={"PAN": "4111", "RRN": "1"}).evidence, {"RRN": "1"})
 
 
+class RefundTest(unittest.TestCase):
+	def test_pine_labs_linked_refund_needs_the_sale_log_id(self):
+		http = Recorded((200, {"ResponseCode": 0, "ResponseMessage": "APPROVED", "PlutusTransactionReferenceID": 9001}))
+		c = connector_for(PL, http=http)
+		r = c.refund(Charge("DBXCREFUND", 5000, "INR"), "501", {"TransactionLogId": "4295207237"})
+		self.assertEqual((r.state, r.terminal_ref), (PENDING, "9001"))
+		self.assertEqual((http.calls[0][3]["TxnType"], http.calls[0][3]["TransactionId"]), (3, "4295207237"))
+		with self.assertRaises(ConnectorError):
+			c.refund(Charge("DBXCREFUND", 5000, "INR"), "501", {})
+		self.assertEqual(connector_for(PL, http=Recorded(TransportError)).refund(Charge("X", 1, "INR"), "1", {"TransactionLogId": "9"}).state, UNKNOWN)
+
+	def test_n_genius_refund_through_the_payment_link(self):
+		link = "https://h/refund"
+		http = Recorded(TOKEN, (200, {"_embedded": {"payment": [{"state": "PURCHASED", "_links": {"cnp:refund": {"href": link}}}]}}),
+			(201, {"_embedded": {"cnp:refund": [{"state": "SUCCESS", "reference": "rf-1"}]}}))
+		r = connector_for(NG, http=http).refund(Charge("DBXCR", 4200, "AED"), "ord-9", {})
+		self.assertEqual((r.state, r.approval_code, http.calls[2][1]), (APPROVED, "rf-1", link))
+		with self.assertRaises(ConnectorError):  # nothing refundable: nothing sent
+			connector_for(NG, http=Recorded(TOKEN, (200, {"_embedded": {"payment": [{"state": "STARTED"}]}}))).refund(Charge("X", 1, "AED"), "o", {})
+		lost = Recorded(TOKEN, (200, {"_embedded": {"payment": [{"_links": {"cnp:refund": {"href": link}}}]}}), TransportError)
+		self.assertEqual(connector_for(NG, http=lost).refund(Charge("X", 1, "AED"), "o", {}).state, UNKNOWN)
+		done = Recorded(TOKEN, (200, {"_embedded": {"payment": [{"state": "REFUNDED"}]}}))
+		self.assertEqual(connector_for(NG, http=done).refund_status(Charge("X", 1, "AED"), "o", "o").state, APPROVED)
+
+
 class AddOn(Connector):
 	name = "addon_demo"
 

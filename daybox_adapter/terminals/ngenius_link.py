@@ -42,6 +42,7 @@ class NGeniusLink(Connector):
 	label = "N-Genius pay by QR (Network International)"
 	countries = ("AE",)
 	can_cancel = False
+	can_refund = True
 	required = ("base_url", "api_key", "outlet_ref")
 	secret_keys = ("api_key",)
 
@@ -121,3 +122,47 @@ class NGeniusLink(Connector):
 		if states and states <= DECLINED_STATES:
 			return Result(DECLINED, terminal_ref, message=",".join(sorted(states)))
 		return Result(PENDING, terminal_ref, message=",".join(sorted(states)) or "STARTED")
+
+	def _order(self, ref):
+		token = self._bearer()
+		code, data = self.http.get(f"{self._base()}/transactions/outlets/{self.cfg['outlet_ref']}/orders/{ref}",
+			{"Authorization": f"Bearer {token}", "Accept": "application/vnd.ni-payment.v2+json"})
+		if code != 200:
+			raise TransportError(f"N-Genius HTTP {code}")
+		return token, ((data.get("_embedded") or {}).get("payment")) or []
+
+	def refund(self, charge: Charge, original_ref: str, original: dict) -> Result:
+		"""Refund the paid order: the payment's ``cnp:refund`` link (Retrieve Order Status) with the amount. Answers at once."""
+		try:
+			token, payments = self._order(original_ref)
+		except (TransportError, ConnectorError) as e:
+			raise ConnectorError(f"N-Genius refund: the order could not be read ({e}); nothing was sent") from e
+		link = next((((p.get("_links") or {}).get("cnp:refund") or {}).get("href") for p in payments
+			if ((p.get("_links") or {}).get("cnp:refund") or {}).get("href")), None)
+		if not link:
+			raise ConnectorError("N-Genius refund: the order has no refundable payment (only PURCHASED or CAPTURED can be refunded)")
+		try:
+			code, data = self.http.post(link, {"Authorization": f"Bearer {token}", "Content-Type": "application/vnd.ni-payment.v2+json",
+				"Accept": "application/vnd.ni-payment.v2+json"}, {"amount": {"currencyCode": charge.currency, "value": int(charge.amount_minor)}})
+		except TransportError as e:
+			return Result(UNKNOWN, original_ref, message=f"refund not confirmed: {e}")
+		if code >= 500:
+			return Result(UNKNOWN, original_ref, message=f"N-Genius HTTP {code}")
+		refunds = (data.get("_embedded") or {}).get("cnp:refund") or []
+		state = str((refunds[-1] if refunds else data).get("state") or "").upper()
+		if code in (200, 201) and state in ("SUCCESS", "REFUNDED", "PARTIALLY_REFUNDED"):
+			return Result(APPROVED, original_ref, approval_code=(refunds[-1] if refunds else data).get("reference") or original_ref,
+				message="refunded", evidence={"state": state, "orderReference": original_ref})
+		if code in (200, 201):
+			return Result(PENDING, original_ref, message=state or "refund requested")
+		return Result(DECLINED, original_ref, message=str(data.get("message") or f"refund refused (HTTP {code})"))
+
+	def refund_status(self, charge: Charge, refund_ref: str, original_ref: str) -> Result:
+		try:
+			_, payments = self._order(original_ref)
+		except (TransportError, ConnectorError) as e:
+			return Result(UNKNOWN, original_ref, message=str(e))
+		states = {str(p.get("state") or "").upper() for p in payments}
+		if states & {"REFUNDED", "PARTIALLY_REFUNDED"}:
+			return Result(APPROVED, original_ref, message="refunded", evidence={"state": ",".join(sorted(states))})
+		return Result(PENDING, original_ref, message=",".join(sorted(states)))

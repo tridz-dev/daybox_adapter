@@ -41,8 +41,9 @@ DECLINE_WORDS = ("DECLINE", "FAILED", "REJECT", "INVALID CARD", "INSUFFICIENT")
 def _evidence(data):
 	rows = data.get("TransactionData") or []
 	ev = {r.get("Tag"): r.get("Value") for r in rows if isinstance(r, dict) and r.get("Tag")}
-	if "CardNumber" in ev:  # the guide's sample is already masked (RBI); keep only the last four
-		ev["MaskedCardNumber"] = "XXXX" + str(ev.pop("CardNumber"))[-4:]
+	for k in ("CardNumber", "Card Number"):  # the guide's samples are already masked (RBI); keep only the last four
+		if k in ev:
+			ev["MaskedCardNumber"] = "XXXX" + str(ev.pop(k))[-4:]
 	return ev
 
 
@@ -51,6 +52,7 @@ class PineLabsCloud(Connector):
 	label = "Pine Labs (Plutus cloud)"
 	countries = ("IN",)
 	can_cancel = True
+	can_refund = True
 	required = ("base_url", "merchant_id", "security_token", "store_pos_code")
 	secret_keys = ("security_token",)
 
@@ -108,6 +110,27 @@ class PineLabsCloud(Connector):
 		if data.get("ResponseCode") not in (0, None) and any(w.replace(" ", "") in msg for w in DECLINE_WORDS):
 			return Result(DECLINED, terminal_ref, message=data.get("ResponseMessage"), evidence=ev)
 		return Result(PENDING, terminal_ref, message=data.get("ResponseMessage") or "waiting at the terminal")
+
+	def refund(self, charge: Charge, original_ref: str, original: dict) -> Result:
+		"""Linked refund of a card sale (guide 5.4.12): an upload with ``TxnType`` 3 naming the sale's ``TransactionId``
+		(its ``TransactionLogId``). The cashier completes it on the terminal; ``refund_status`` reads it like a sale."""
+		txn_id = (original or {}).get("TransactionLogId")
+		if not txn_id:
+			raise ConnectorError("Pine Labs refund: the sale's TransactionLogId was not recorded; refund on the terminal")
+		body = {**self._auth(), "TransactionNumber": charge.attempt_id, "SequenceNumber": 1, "AllowedPaymentMode": "1",
+			"Amount": int(charge.amount_minor), "AutoCancelDurationInMinutes": int(self.cfg.get("auto_cancel_minutes") or 5),
+			"TxnType": 3, "TransactionId": str(txn_id)}
+		if charge.cashier:
+			body["UserID"] = charge.cashier[:30]
+		try:
+			data = self._post("upload_path", UPLOAD, body)
+		except TransportError as e:
+			return Result(UNKNOWN, message=f"refund upload not confirmed: {e}")
+		ref = data.get("PlutusTransactionReferenceID")
+		if data.get("ResponseCode") == 0 and ref:
+			return Result(PENDING, str(ref), message="refund sent to the Pine Labs terminal",
+				display={"text": f"Complete the refund on the card machine. Reference {ref}"})
+		return Result(DECLINED, None, message=str(data.get("ResponseMessage") or "refund refused by Pine Labs"))
 
 	def cancel(self, charge: Charge, terminal_ref: str) -> Result:
 		body = {**self._auth(), "PlutusTransactionReferenceID": int(terminal_ref) if str(terminal_ref).isdigit() else terminal_ref,

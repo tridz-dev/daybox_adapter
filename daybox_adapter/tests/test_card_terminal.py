@@ -235,6 +235,86 @@ class TestCardTerminal(Cross):
 		self.assertEqual(frappe.db.count(DT), before)
 
 
+	# ---- refunds through the provider (a return of a connected card sale) ----------------------------------------------
+
+	def card_sale(self, cfg, vendor_answers, lines):
+		self.as_(C1)
+		payable, _ = quote(lines, profile=P4A)
+		with self.conf(cfg), Vendor(*vendor_answers(payable)):
+			r = self.start(payable)
+			self.status(r["attempt"]["attempt_id"])
+			out = self.sell(lines, payable, r)
+		return out, r["attempt"]["attempt_id"], payable
+
+	def test_a_return_of_a_pine_labs_sale_is_refunded_on_the_terminal_and_the_attempt_follows(self):
+		sold = dict(APPROVED, TransactionData=APPROVED["TransactionData"] + [{"Tag": "TransactionLogId", "Value": "4295207237"}])
+		out, aid, payable = self.card_sale(PL, lambda amt: [
+			(200, {"ResponseCode": 0, "ResponseMessage": "APPROVED", "PlutusTransactionReferenceID": 501}), (200, sold)], [line(ITEM, 1)])
+		rows = self.rows(out["invoice"])
+		refund = self.refund_quote(C1, out["invoice"], rows)
+		with self.conf(PL), Vendor((200, {"ResponseCode": 0, "ResponseMessage": "APPROVED", "PlutusTransactionReferenceID": 9001}),
+				(200, {"ResponseCode": 0, "ResponseMessage": "TXN APPROVED", "PlutusTransactionReferenceID": 9001,
+					"TransactionData": [{"Tag": "ApprovalCode", "Value": "RF0001"}]})) as v:
+			ret = self.do_return(C1, P4A, out["invoice"], rows, [{"mode_of_payment": self.mode, "amount_minor": refund}], refund)
+			up = v.calls[0][2]
+			self.assertEqual((up["TxnType"], up["TransactionId"], up["Amount"]), (3, "4295207237", refund), "a linked refund of the sale")
+			cr = ret["card_refunds"]
+			self.assertEqual((len(cr), cr[0]["state"]), (1, "sent_to_device"), "completed on the terminal, then read")
+			from daybox_adapter.api import cardterm
+
+			cardterm.poll_open_refunds()
+		r = self.doc(cr[0]["attempt_id"])
+		self.assertEqual((r.state, r.invoice, r.approval_code), ("applied", ret["invoice"], "RF0001"))
+		self.assertEqual(self.doc(aid).state, "refunded", "the sale's attempt is refunded once the money went back")
+		row = frappe.get_doc("Sales Invoice", ret["invoice"]).payments[0]
+		self.assertEqual((row.mode_of_payment, round(row.amount * 100)), (self.mode, -refund))
+
+	def test_a_return_of_an_n_genius_sale_is_refunded_at_once(self):
+		token = (200, {"access_token": "t", "expires_in": 300})
+
+		def sale_answers(amt):
+			return [token, (201, {"reference": "ord-r", "_links": {"payment": {"href": "https://paypage.sandbox/r"}}}), token,
+				(200, {"_embedded": {"payment": [{"state": "PURCHASED", "amount": {"value": amt}, "authResponse": {"authorizationCode": "NGR1"}}]}})]
+
+		out, aid, payable = self.card_sale(NG, sale_answers, [line(ITEM, 1)])
+		rows = self.rows(out["invoice"])
+		refund = self.refund_quote(C1, out["invoice"], rows)
+		link = "https://api-gateway.sandbox.ngenius-payments.com/transactions/outlets/out-1/orders/ord-r/payments/p1/captures/c1/refund"
+		with self.conf(NG), Vendor(token, (200, {"_embedded": {"payment": [{"state": "PURCHASED", "_links": {"cnp:refund": {"href": link}}}]}}),
+				(201, {"_embedded": {"cnp:refund": [{"state": "SUCCESS", "reference": "rf-1"}]}})) as v:
+			ret = self.do_return(C1, P4A, out["invoice"], rows, [{"mode_of_payment": self.mode, "amount_minor": refund}], refund)
+			self.assertEqual((v.calls[2][1], v.calls[2][2]["amount"]["value"]), (link, refund))
+		cr = ret["card_refunds"][0]
+		self.assertEqual(cr["state"], "applied")
+		self.assertEqual(self.doc(aid).state, "refunded")
+
+	def test_a_refused_provider_refund_keeps_the_return_and_says_so(self):
+		sold = dict(APPROVED)  # no TransactionLogId recorded: Pine Labs cannot link the refund
+		out, aid, payable = self.card_sale(PL, lambda amt: [
+			(200, {"ResponseCode": 0, "ResponseMessage": "APPROVED", "PlutusTransactionReferenceID": 502}), (200, sold)], [line(ITEM, 1)])
+		rows = self.rows(out["invoice"])
+		refund = self.refund_quote(C1, out["invoice"], rows)
+		with self.conf(PL), Vendor():
+			ret = self.do_return(C1, P4A, out["invoice"], rows, [{"mode_of_payment": self.mode, "amount_minor": refund}], refund)
+		cr = ret["card_refunds"][0]
+		self.assertEqual(cr["state"], "declined")
+		self.assertIn("TransactionLogId", cr["message"])
+		self.assertEqual(self.doc(aid).state, "applied", "nothing went back: the sale's attempt is not marked refunded")
+
+	def test_without_a_connected_machine_a_card_refund_still_needs_its_reference(self):
+		lines = [line(ITEM, 1)]
+		self.as_(C1)
+		payable, _ = quote(lines, profile=P4A)
+		from daybox_adapter.api import submit_sale
+
+		out = submit_sale(**sale(uid(), self.oe[P4A], lines, [{"mode_of_payment": self.mode, "amount_minor": payable, "approval_code": uid().replace("-", "")[:6].upper()}],
+			payable, profile=P4A))
+		rows = self.rows(out["invoice"])
+		refund = self.refund_quote(C1, out["invoice"], rows)
+		with self.conf(PL), self.assertRaises(E.RefundTenderInvalid):
+			self.do_return(C1, P4A, out["invoice"], rows, [{"mode_of_payment": self.mode, "amount_minor": refund}], refund)
+
+
 def unittest_skip(msg):
 	import unittest
 

@@ -14,6 +14,10 @@ class FakeTerminal(Connector):
 	label = "Demo card machine"
 	countries = ("IN", "AE")
 	can_cancel = True
+	can_refund = True
+
+	def refund(self, charge: Charge, original_ref: str, original: dict) -> Result:
+		return Result(APPROVED, f"FAKE-R-{charge.attempt_id}", approval_code="R" + charge.attempt_id[-6:], message="refunded")
 
 	def start(self, charge: Charge) -> Result:
 		ref = f"FAKE-{charge.attempt_id}"
@@ -35,7 +39,7 @@ class FakeTerminal(Connector):
 		if cents == 99:
 			return Result(UNKNOWN, terminal_ref, message="terminal went silent")
 		return Result(APPROVED, terminal_ref, approval_code=f"A{sum(map(ord, terminal_ref)) % 1_000_000:06d}",
-			evidence={"TID": "DEMO0001", "PaymentMode": "CARD", "MaskedCardNumber": "XXXX4242"})
+			evidence={"TID": "DEMO0001", "PaymentMode": "CARD", "MaskedCardNumber": "XXXX4242", "TransactionLogId": terminal_ref})
 
 	def cancel(self, charge: Charge, terminal_ref: str) -> Result:
 		s = _STATE.get(terminal_ref)

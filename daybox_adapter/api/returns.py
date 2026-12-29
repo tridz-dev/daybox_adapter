@@ -790,9 +790,14 @@ def _submit_return_body(request_id, server_hash, terminal_id, return_against, ro
 	result = _return_result(ret, False)
 	if dn_returns:
 		result["stock_returns"] = dn_returns
+	card_refunds = [(r["_card_refund_of"], r["amount_minor"]) for r in refunds if r.get("_card_refund_of")]
 	if reconciled_by and result.get("loyalty") is not None:
 		result["loyalty"]["points_share_reconciled_by"] = reconciled_by  # the share is settled, not left as credit
 	frappe.db.commit()
+	if card_refunds:
+		from daybox_adapter.api import cardterm
+
+		result["card_refunds"] = cardterm.start_refunds(ret.name, oe.name, card_refunds)
 	return result
 
 
@@ -931,6 +936,14 @@ def _apply_refunds(ret, orig, refunds, refund_mode, refund_minor, profile, appr,
 				fail("RefundTenderInvalid", "The payment attempt is not an applied attempt of this sale in this mode",
 					reason="attempt", attempt_id=r["attempt_id"])
 		if mop.type != "Cash" and not (r.get("reference_no") or r.get("attempt_id")):
+			# a connected card sale is refunded through its provider after the return is saved (cardterm.start_refunds)
+			from daybox_adapter.api import cardterm
+
+			linked = cardterm.refundable_attempt(orig.name, mode, r["amount_minor"], profile.name)
+			if linked:
+				att = frappe.get_doc("DayBox Payment Attempt", linked)
+				r["_card_refund_of"] = linked
+		if mop.type != "Cash" and not (r.get("reference_no") or r.get("attempt_id") or r.get("_card_refund_of")):
 			fail("RefundTenderInvalid", "A non-cash refund needs reference_no or attempt_id", reason="reference_required", mode=mode)
 		from daybox_adapter.api import cardbatch
 		account = frappe.db.get_value("Mode of Payment Account", {"parent": mode, "company": ret.company}, "default_account")

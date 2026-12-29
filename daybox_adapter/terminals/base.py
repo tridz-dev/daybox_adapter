@@ -25,6 +25,7 @@ STATES = (APPROVED, DECLINED, CANCELLED, PENDING, UNKNOWN)
 # What a connector may keep from a vendor answer as evidence; anything else is dropped (no PAN, no expiry).
 EVIDENCE_KEYS = ("TID", "MID", "RRN", "ApprovalCode", "PaymentMode", "CardType", "MaskedCardNumber", "AcquirerName",
 	"BatchNumber", "Invoice", "TransactionDate", "TransactionTime", "state", "reference", "orderReference", "paymentUrl",
+	"TransactionLogId",
 	# set on an ``unknown`` that is an outcome, not a failed read: money moved but not as asked (a supervisor decides)
 	"review")
 
@@ -127,3 +128,14 @@ class Connector:
 
 	def cancel(self, charge: Charge, terminal_ref: str) -> Result:
 		return Result(UNKNOWN, terminal_ref, message="cancel not supported: cancel on the terminal, then refresh the status")
+
+	# Refunds of an approved payment (a return). ``charge`` is the refund (its own transaction number and amount);
+	# ``original_ref`` and ``original`` are the sale's vendor reference and kept evidence. Same states and rules as a sale:
+	# ``pending`` while the terminal completes it, ``unknown`` when the answer is lost, never ``declined`` for a transport error.
+	can_refund = False
+
+	def refund(self, charge: Charge, original_ref: str, original: dict) -> Result:
+		raise ConnectorError(f"{self.name}: refunds are not supported; refund on the terminal and key its reference")
+
+	def refund_status(self, charge: Charge, refund_ref: str, original_ref: str) -> Result:
+		return self.status(charge, refund_ref)

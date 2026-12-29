@@ -138,10 +138,14 @@ Done, in both halves:
   checking, and takes an approval as a Card tender. Tests: `daybox-ui/tests/card_terminal.rs`.
 - Providers: Pine Labs cloud (India), N-Genius pay-by-QR (UAE), the demo machine, and on-demand add-ons.
 
+- Refunds: a return of a connected card sale sends the refund back through the provider after the return is saved, with
+  no slip reference to type. Pine Labs: a linked refund (`TxnType` 3 naming the sale), which the cashier completes on the
+  terminal; the server checks it every minute. N-Genius: the paid order is refunded at once. The till says whether the
+  money went back, is waiting on the machine, or did not go through (then the return stays saved and the card is refunded
+  by hand or a supervisor resolves it).
+
 Next:
 
 1. Pine Labs post-back URL (guide section 8) as a faster alternative to polling.
-2. Refunds of a connected card on a return: Pine Labs linked refund (`OriginalPlutusTransactionReferenceID`), N-Genius
-   refund of the capture. Today a return refunds the card as before (cash or a keyed card refund).
-3. Shift close: the Pine Labs batch total as the card count.
-4. Certification: Pine Labs UAT sign-off, and an N-Genius sandbox run with live keys.
+2. Shift close: the Pine Labs batch total as the card count.
+3. Certification: Pine Labs UAT sign-off, and an N-Genius sandbox run with live keys.

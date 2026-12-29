@@ -26,7 +26,8 @@ after_migrate = "daybox_adapter.api.common.ensure_indexes"
 
 # Commit outbox rows for external extension providers are delivered here (DayBox Extension Commit).
 # ERPNext's own scheduled backups are written world-readable (mode 644); harden_backups makes them private (BACKUP_RESTORE.md 4).
-scheduler_events = {"cron": {"* * * * *": ["daybox_adapter.api.extension.deliver_pending_commits"],
+scheduler_events = {"cron": {"* * * * *": ["daybox_adapter.api.extension.deliver_pending_commits",
+		"daybox_adapter.api.cardterm.poll_open_refunds"],
 	"*/15 * * * *": ["daybox_adapter.api.common.harden_backups"]}}
 
 # The stored DayBox Bill Send status follows the Email Queue row it points at (ADAPTER_REQUESTS 10); bill_send_status also

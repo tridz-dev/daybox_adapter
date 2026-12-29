@@ -149,6 +149,13 @@ def record(doc, result, source):
 			_save(doc, ev=ev, by=by)
 		return status
 	state = {APPROVED: "approved", DECLINED: "declined", CANCELLED: "cancelled", UNKNOWN: "unknown"}[result.state]
+	if state == "approved" and ev.get("kind") == "refund":
+		# money went back to the card: booked on the return at once (never an orphan), the sale's attempt is refunded
+		_save(doc, state="applied", ev=ev, by=by, approval_code=result.approval_code or None, invoice=ev.get("for_invoice"))
+		_mark_original_refunded(ev.get("original"), common.to_minor(doc.amount))
+		identity.audit("payment.card_refund_approved", user=doc.owner, opening_entry=doc.opening_entry,
+			amount_minor=common.to_minor(doc.amount), details={"attempt": doc.name, "original": ev.get("original"), "source": source})
+		return status
 	_save(doc, state=state, ev=ev, by=by, approval_code=(result.approval_code or None) if state == "approved" else doc.approval_code)
 	identity.audit(f"payment.card_{state}", user=doc.owner, opening_entry=doc.opening_entry, amount_minor=common.to_minor(doc.amount),
 		details={"attempt": doc.name, "source": source, "message": (result.message or "")[:140]})
@@ -240,7 +247,11 @@ def refresh(doc):
 	if not conn or conn.name != ev.get("provider"):
 		return "unreachable"  # the configuration changed under an open attempt: a supervisor resolves it
 	try:
-		result = conn.status(_charge(doc, currency), ref)
+		if ev.get("kind") == "refund":
+			orig_ref = _ev(frappe.get_doc(DT, ev["original"])).get("vendor_ref")
+			result = conn.refund_status(_charge(doc, currency), ref, orig_ref)
+		else:
+			result = conn.status(_charge(doc, currency), ref)
 	except Exception:  # noqa: BLE001
 		return "unreachable"
 	if result.state == UNKNOWN and not result.evidence.get("review"):
@@ -281,3 +292,107 @@ def card_terminal_cancel(attempt_id: str):
 			details={"attempt": doc.name, "message": (message or "")[:140]})
 		frappe.db.commit()
 	return {"meta": common.meta(), "attempt": attempt_dict(doc), "requested": requested, "message": message}
+
+
+# ---- refunds of a connected card payment (a return) -------------------------------------------------------------------
+
+
+def _mark_original_refunded(original, amount_minor):
+	if not original or not frappe.db.exists(DT, original):
+		return
+	o = frappe.get_doc(DT, original)
+	if o.state == "applied" and amount_minor >= common.to_minor(o.amount):
+		_save(o, state="refunded", by="card:refund")
+
+
+def refundable_attempt(orig_invoice, mode, amount_minor, profile_name):
+	"""The connected card attempt of ``orig_invoice`` in ``mode`` a refund of ``amount_minor`` goes back to, when the profile's
+	connector can refund; ``None`` keeps the keyed refund (the cashier types the terminal's reference)."""
+	conn = terminals.connector_for(_site_conf(), profile_name) if _site_conf() else None
+	if not conn or not getattr(conn, "can_refund", False):
+		return None
+	rows = frappe.get_all(DT, filters={"invoice": orig_invoice, "mode_of_payment": mode, "state": "applied",
+		"attempt_id": ["like", PREFIX + "%"]}, fields=["name", "amount", "evidence"], order_by="creation asc")
+	for a in rows:
+		if _ev_raw(a.evidence).get("provider") == conn.name and _ev_raw(a.evidence).get("kind") != "refund" \
+			and common.to_minor(a.amount) >= amount_minor:
+			return a.name
+	return None
+
+
+def _ev_raw(raw):
+	try:
+		v = json.loads(raw or "{}")
+	except ValueError:
+		return {}
+	return v if isinstance(v, dict) else {}
+
+
+def _vendor_evidence(doc):
+	out = {}
+	for e in _ev(doc).get("events") or []:
+		out.update(e.get("vendor") or {})
+	return out
+
+
+def start_refunds(ret_name, opening_entry, rows):
+	"""After the return is committed: send each ``(original attempt, amount_minor)`` back to the provider as its own refund
+	attempt (journal first, like a sale). Returns what the till shows: one ``{attempt, state, message, display_text}`` per
+	refund. A refused or lost refund is never retried here; it stays for a supervisor (``unknown``) or is refunded by hand."""
+	out = []
+	for original, amount in rows:
+		o = frappe.get_doc(DT, original)
+		oev = _ev(o)
+		aid = attempt_id_for(f"refund:{ret_name}:{original}")
+		if frappe.db.exists(DT, aid):
+			d = frappe.get_doc(DT, aid)
+			out.append(_refund_answer(d))
+			continue
+		profile, currency = _currency(o)
+		conn = connector_for_profile(profile)
+		d = frappe.new_doc(DT)
+		now = now_datetime()
+		d.update({
+			"attempt_id": aid, "request_id": hashlib.sha256(aid.encode()).hexdigest()[:32], "opening_entry": opening_entry, "mode_of_payment": o.mode_of_payment,
+			"amount": common.to_money(amount), "state": "sent_to_device", "terminal_ref": txn_ref_for(aid),
+			"evidence": json.dumps({"provider": conn.name, "kind": "refund", "original": original, "for_invoice": ret_name, "events": []}),
+			"history": json.dumps([{"state": "sent_to_device", "at": now.isoformat(), "by": frappe.session.user}]),
+		})
+		d.insert(ignore_permissions=True)
+		identity.audit("payment.card_refund_start", opening_entry=opening_entry, amount_minor=amount,
+			details={"attempt": aid, "original": original, "invoice": ret_name, "connector": conn.name})
+		frappe.db.commit()
+		try:
+			result = conn.refund(_charge(d, currency), oev.get("vendor_ref"), _vendor_evidence(o))
+		except ConnectorError as e:
+			_save(d, state="declined", ev={**_ev(d), "events": [{"status": "failed", "source": "start", "message": str(e)}]}, by="card:refund")
+			frappe.db.commit()
+			d.reload()
+			out.append(_refund_answer(d, str(e)))
+			continue
+		except Exception as e:  # noqa: BLE001
+			from daybox_adapter.terminals.base import Result
+
+			result = Result(UNKNOWN, message=f"connector error: {type(e).__name__}")
+		record(d, result, "start")
+		frappe.db.commit()
+		d.reload()
+		out.append(_refund_answer(d, result.message))
+	return out
+
+
+def _refund_answer(d, message=None):
+	ev = _ev(d)
+	return {"attempt_id": d.name, "amount_minor": common.to_minor(d.amount), "state": d.state, "message": message or ev.get("last_message"),
+		"display_text": (ev.get("display") or {}).get("text")}
+
+
+def poll_open_refunds():
+	"""Scheduler (every minute): ask the provider about refunds still at the terminal (Pine Labs completes them there)."""
+	for name in frappe.get_all(DT, filters={"state": "sent_to_device", "attempt_id": ["like", PREFIX + "%"],
+		"evidence": ["like", '%"kind": "refund"%']}, pluck="name", limit=50):
+		try:
+			refresh(frappe.get_doc(DT, name))
+		except Exception:  # noqa: BLE001
+			frappe.db.rollback()
+			frappe.log_error(title=f"DayBox card refund poll {name}")
