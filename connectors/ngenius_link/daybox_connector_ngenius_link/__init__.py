@@ -27,10 +27,12 @@ When Network issues an ECR or terminal API to the merchant, it becomes a second 
 
 from __future__ import annotations
 
+__version__ = "0.1.0"
+
 import time
 
 from daybox_adapter.terminals.base import (APPROVED, CANCELLED, DECLINED, PENDING, UNKNOWN, Charge, Connector, ConnectorError,
-	Result, TransportError)
+	Result, TransportError, masked)
 
 APPROVED_STATES = {"PURCHASED", "CAPTURED", "AUTHORISED"}
 DECLINED_STATES = {"FAILED", "DECLINED"}
@@ -43,6 +45,7 @@ class NGeniusLink(Connector):
 	countries = ("AE",)
 	can_cancel = False
 	can_refund = True
+	shows_qr = True
 	required = ("base_url", "api_key", "outlet_ref")
 	secret_keys = ("api_key",)
 
@@ -116,7 +119,7 @@ class NGeniusLink(Connector):
 			return Result(APPROVED, terminal_ref, approval_code=auth.get("authorizationCode") or p.get("reference"),
 				message="paid", evidence={"state": p.get("state"), "reference": p.get("reference"), "orderReference": terminal_ref,
 					"PaymentMode": (p.get("paymentMethod") or {}).get("name"),
-					"MaskedCardNumber": (p.get("paymentMethod") or {}).get("pan")})
+					"MaskedCardNumber": masked((p.get("paymentMethod") or {}).get("pan"))})
 		if states & CANCELLED_STATES:
 			return Result(CANCELLED, terminal_ref, message=",".join(sorted(states)))
 		if states and states <= DECLINED_STATES:

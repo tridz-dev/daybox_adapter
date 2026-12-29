@@ -64,11 +64,14 @@ def settings(profile_name=None):
 	cfg = terminals.config_for(_site_conf(), profile_name)
 	if not cfg:
 		return {"enabled": False}
-	cls = terminals.registry().get(cfg.get("connector"))
+	try:
+		cls = terminals.registry().get(cfg.get("connector"))
+	except ConnectorError as e:
+		return {"enabled": False, "problem": str(e)}
 	if not cls:
 		return {"enabled": False, "problem": f"connector {cfg.get('connector')!r} is not installed"}
 	return {"enabled": True, "connector": cls.name, "label": cls.label, "can_cancel": bool(cls.can_cancel),
-		"shows_qr": cls.name == "ngenius_link", "poll_secs": 3}
+		"shows_qr": bool(getattr(cls, "shows_qr", False)), "poll_secs": 3}
 
 
 def _mode(profile, cfg):
@@ -105,8 +108,8 @@ def _save(doc, state=None, ev=None, by="card", **fields):
 	doc.save(ignore_permissions=True)
 
 
-def _charge(doc, currency):
-	return Charge(txn_ref_for(doc.attempt_id), common.to_minor(doc.amount), currency, cashier=doc.owner)
+def _charge(doc, currency, phone=None):
+	return Charge(txn_ref_for(doc.attempt_id), common.to_minor(doc.amount), currency, cashier=doc.owner, phone=phone)
 
 
 def _currency(doc):
@@ -164,7 +167,8 @@ def record(doc, result, source):
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @common.api
-def card_terminal_start(request_id: str, terminal_id: str, opening_entry: str, amount_minor: int, invoice: str | None = None):
+def card_terminal_start(request_id: str, terminal_id: str, opening_entry: str, amount_minor: int, invoice: str | None = None,
+	customer_mobile: str | None = None):
 	"""Send ``amount_minor`` to the card terminal (or pay-by-QR) of the caller's open shift. Idempotent by ``request_id``: a
 	replay returns the same attempt and never charges twice."""
 	common.require_cashier()
@@ -209,7 +213,8 @@ def card_terminal_start(request_id: str, terminal_id: str, opening_entry: str, a
 			details={"attempt": aid, "connector": conn.name, "invoice": invoice})
 		frappe.db.commit()  # journal first: the attempt exists before the provider hears of it
 		try:
-			result = conn.start(_charge(doc, currency))
+			# the customer's mobile goes to the provider only (mobile money push); it is not stored on the attempt
+			result = conn.start(_charge(doc, currency, phone=(customer_mobile or "")[:20] or None))
 		except ConnectorError as e:
 			# refused before anything was sent (config, currency, credentials): no money can have moved
 			_save(doc, state="declined", ev={**_ev(doc), "events": [{"status": "failed", "source": "start", "message": str(e)}]},
@@ -308,7 +313,10 @@ def _mark_original_refunded(original, amount_minor):
 def refundable_attempt(orig_invoice, mode, amount_minor, profile_name):
 	"""The connected card attempt of ``orig_invoice`` in ``mode`` a refund of ``amount_minor`` goes back to, when the profile's
 	connector can refund; ``None`` keeps the keyed refund (the cashier types the terminal's reference)."""
-	conn = terminals.connector_for(_site_conf(), profile_name) if _site_conf() else None
+	try:
+		conn = terminals.connector_for(_site_conf(), profile_name) if _site_conf() else None
+	except ConnectorError:
+		return None  # not installed or misconfigured: the cashier keys the refund as before
 	if not conn or not getattr(conn, "can_refund", False):
 		return None
 	rows = frappe.get_all(DT, filters={"invoice": orig_invoice, "mode_of_payment": mode, "state": "applied",

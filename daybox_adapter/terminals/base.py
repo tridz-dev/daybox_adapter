@@ -45,6 +45,8 @@ class Charge:
 	currency: str
 	cashier: str | None = None
 	mode_hint: str | None = None  # e.g. "card", "upi", "all"
+	# The customer's mobile, when the bill names a customer (mobile money push such as M-Pesa needs it).
+	phone: str | None = None
 
 
 @dataclass
@@ -94,6 +96,69 @@ class Http:
 	def get(self, url, headers=None):
 		return self._send("GET", url, headers, None)
 
+	def delete(self, url, headers=None):
+		return self._send("DELETE", url, headers, None)
+
+
+# ---- shared helpers every connector uses (one way to do each thing) ----------------------------------------------------
+
+# ISO 4217 numeric codes, for providers that want them (terminal push APIs, Viva.com).
+NUMERIC_CURRENCY = {"AED": "784", "SAR": "682", "QAR": "634", "OMR": "512", "BHD": "048", "KWD": "414", "JOD": "400", "EGP": "818",
+	"INR": "356", "IDR": "360", "KES": "404", "TZS": "834", "UGX": "800", "RWF": "646", "ZMW": "967", "MWK": "454", "BWP": "072",
+	"ZAR": "710", "NGN": "566", "GHS": "936", "ETB": "230", "MUR": "480", "USD": "840", "EUR": "978", "GBP": "826", "PLN": "985",
+	"RON": "946", "BGN": "975", "CZK": "203", "HUF": "348", "DKK": "208", "SEK": "752", "NOK": "578", "CHF": "756", "MYR": "458",
+	"SGD": "702", "AUD": "036", "NZD": "554", "CAD": "124", "JPY": "392"}
+# Currencies a provider counts in whole units (DayBox always keeps two minor digits) and in three decimals.
+ZERO_DECIMAL = {"BIF", "CLP", "DJF", "GNF", "JPY", "KMF", "KRW", "MGA", "PYG", "RWF", "UGX", "VND", "VUV", "XAF", "XOF", "XPF"}
+THREE_DECIMAL = {"BHD", "KWD", "OMR", "JOD", "TND", "LYD", "IQD"}
+
+
+def numeric_currency(code: str) -> str:
+	try:
+		return NUMERIC_CURRENCY[code.upper()]
+	except KeyError:
+		raise ConnectorError(f"currency {code} has no ISO numeric code in NUMERIC_CURRENCY") from None
+
+
+def decimal_amount(charge) -> float:
+	"""The amount in the currency's own unit (12.50), for providers that take decimals."""
+	return round(charge.amount_minor / 100, 2)
+
+
+def masked(pan) -> str | None:
+	"""Only the last four digits of a card number the provider already masked, as ``XXXX1234``."""
+	digits = "".join(c for c in str(pan or "") if c.isdigit())
+	return f"XXXX{digits[-4:]}" if len(digits) >= 4 else None
+
+
+def stable_id(ref: str, kind: str = "pay", length: int = 32, alnum: bool = False) -> str:
+	"""An id derived from our transaction number and the step, so a replay of the same step names the same thing."""
+	import hashlib
+
+	h = hashlib.sha256(f"{kind}:{ref}".encode()).hexdigest()
+	out = h.upper() if alnum else h
+	return out[:length]
+
+
+class TokenCache:
+	"""An OAuth or provider access token, fetched with ``fetch() -> (token, expires_in_seconds)`` and reused until a minute
+	before it expires. One per connector instance."""
+
+	def __init__(self, fetch, clock=None):
+		import time
+
+		self._fetch = fetch
+		self._clock = clock or time.monotonic
+		self._token = None
+		self._until = 0.0
+
+	def get(self, renew: bool = False) -> str:
+		if self._token and not renew and self._clock() < self._until:
+			return self._token
+		token, ttl = self._fetch()
+		self._token, self._until = token, self._clock() + max(30, int(ttl or 300) - 60)
+		return token
+
 
 class Connector:
 	"""Base class. ``name`` is what ``daybox_card_terminal.connector`` names in site config."""
@@ -102,6 +167,8 @@ class Connector:
 	label = ""
 	countries: tuple = ()
 	can_cancel = False
+	# The customer pays by scanning a QR on the customer display (a pay link) rather than on a card machine.
+	shows_qr = False
 	# Fields of ``daybox_card_terminal`` this connector needs; checked by ``validate``.
 	required: tuple = ()
 	secret_keys: tuple = ()  # never echoed by ``describe``
@@ -128,6 +195,34 @@ class Connector:
 
 	def cancel(self, charge: Charge, terminal_ref: str) -> Result:
 		return Result(UNKNOWN, terminal_ref, message="cancel not supported: cancel on the terminal, then refresh the status")
+
+	# ---- calls: one way to talk to a provider --------------------------------------------------------------------------
+
+	def call(self, method: str, url: str, headers: dict | None = None, body=None) -> tuple:
+		"""``(status, json)`` of one request. A 5xx is a ``TransportError`` (the request may have been processed); 4xx comes back
+		for the connector to read. Lost connections raise ``TransportError`` from ``Http``."""
+		fn = {"GET": self.http.get, "DELETE": getattr(self.http, "delete", None)}.get(method.upper())
+		code, data = fn(url, headers) if fn else self.http.post(url, headers, body)
+		if code >= 500:
+			raise TransportError(f"{self.label or self.name} HTTP {code}")
+		return code, (data if isinstance(data, (dict, list)) else {} if data in (None, "") else data)
+
+	def basic_token(self, url: str, user: str, secret: str, form: bytes | None = None, method: str = "POST",
+		token_key: str = "access_token") -> tuple:
+		"""Client-credentials sign-in with HTTP Basic: ``(token, expires_in)``. 400/401/403 is a ``ConnectorError`` (bad keys:
+		nothing was sent), anything else unexpected a ``TransportError``."""
+		import base64
+
+		basic = base64.b64encode(f"{user}:{secret}".encode()).decode()
+		headers = {"Authorization": f"Basic {basic}"}
+		if form is not None:
+			headers["Content-Type"] = "application/x-www-form-urlencoded"
+		code, data = self.http.get(url, headers) if method == "GET" else self.http.post(url, headers, form if form is not None else b"")
+		if code in (400, 401, 403):
+			raise ConnectorError(f"{self.label or self.name} refused the credentials")
+		if code != 200 or not isinstance(data, dict) or not data.get(token_key):
+			raise TransportError(f"{self.label or self.name} sign-in HTTP {code}")
+		return data[token_key], data.get("expires_in") or 300
 
 	# Refunds of an approved payment (a return). ``charge`` is the refund (its own transaction number and amount);
 	# ``original_ref`` and ``original`` are the sale's vendor reference and kept evidence. Same states and rules as a sale:

@@ -12,39 +12,55 @@ the last four digits the provider already masked. That keeps your till out of PC
 
 ## Which connector for which shop
 
-| Country | Provider | Connector | How the customer pays | Installed |
-|---|---|---|---|---|
-| India | Pine Labs (Plutus Smart terminals) | `pinelabs_cloud` | Card, UPI, EMI on the Pine Labs machine | Built in, off until configured |
-| UAE | Network International (N-Genius) | `ngenius_link` | Scans a QR on the customer display and pays by card, Apple Pay or Google Pay | Built in, off until configured |
-| Both | Any machine whose SDK is a Windows DLL or a Java JAR (Pine Labs wired, Magnati ECR, others) | `local_bridge` (example add-on) | On the card machine | On demand, as its own app |
-| Both | Demo shop and tests | `fake` | Simulated | Built in |
+Every provider is a small package you install only where it is used (see "Install a provider on demand"). The adapter
+itself ships only the demo machine.
 
-Why N-Genius uses a QR rather than the N-Genius terminal: Network International does not publish an API for sending an amount
-to its physical POS terminals. Its developer docs cover N-Genius Online (payment links, orders, refunds) and treat the terminal
-as a stand-alone device, with integration specs available only through the account team. When your account manager gives you
-the terminal (ECR) spec, it becomes one more connector next to `ngenius_link`. Until then, a shop can use the N-Genius terminal
-in manual mode and pay-by-QR side by side.
+| Region | Provider | Connector (`connector` name) | How the customer pays | Package folder |
+|---|---|---|---|---|
+| India | Pine Labs (Plutus Smart) | `pinelabs_cloud` | Card, UPI, EMI on the Pine Labs machine | `connectors/pinelabs` |
+| India | Razorpay POS (Ezetap) | `razorpay_pos` | Card or UPI on the Razorpay device | `connectors/razorpay_pos` |
+| UAE | N-Genius (Network International) | `ngenius_link` | Scans a QR, pays by card, Apple Pay or Google Pay | `connectors/ngenius_link` |
+| Kenya, Tanzania, East and Southern Africa (UAE to confirm) | N-Genius / DPO Pay terminals | `ngenius_push` | Card or mobile money (M-Pesa, Airtel) on the terminal | `connectors/ngenius_push` |
+| Kenya | Safaricom M-Pesa Express | `mpesa_express` | Approves a prompt on their phone (needs the customer's number on the bill) | `connectors/mpesa` |
+| Saudi Arabia, UAE, Kuwait, Bahrain, Qatar, Oman, Egypt, Jordan | Tap Payments | `tap_checkout` | Scans a QR: card, mada, Apple Pay, KNET, Benefit, QPay | `connectors/tap` |
+| Egypt (also KSA, UAE, Oman) | Paymob | `paymob_checkout` | Scans a QR: card or wallet | `connectors/paymob` |
+| Indonesia | Xendit QRIS | `xendit_qris` | Scans a QRIS code with any banking or wallet app | `connectors/xendit_qris` |
+| UK and EU (and 40+ countries) | Stripe Terminal | `stripe_terminal` | Card on a Stripe smart reader | `connectors/stripe_terminal` |
+| EU, UK, UAE, Saudi Arabia and more | Adyen | `adyen_terminal` | Card on an Adyen terminal | `connectors/adyen_terminal` |
+| EU, UK | Viva.com | `viva_terminal` | Card on a Viva terminal or Viva's tap-on-phone app | `connectors/viva` |
+| UK, EU | SumUp | `sumup_reader` | Card on a SumUp Solo reader | `connectors/sumup` |
+| Anywhere | Any machine with only a DLL or JAR SDK (Geidea ECR, Magnati, Pine Labs wired) | your add-on | On the card machine, through a small bridge on the shop PC | `examples/terminals/daybox_pay_example` |
+| Demo shop, tests | Simulated | `fake` | Simulated | built in |
+
+Not built yet, and why:
+
+- **Geidea** (Saudi Arabia, UAE, Egypt): its terminal (ECR) protocol and Web ECR service are issued with the merchant account,
+  not published. Use the bridge add-on with Geidea's Windows service once you have the spec.
+- **N-Genius terminals in the UAE**: Network publishes no terminal API for UAE merchants. `ngenius_push` speaks Network's
+  terminal push API, live for DPO Pay in Africa; ask the account manager whether a UAE terminal can be enabled for it.
+  Until then use `ngenius_link` (pay by QR) or the manual approval code.
+- **Nearpay** (Saudi Arabia): a phone-as-terminal SDK for Android; there is no server API that pushes an amount to a terminal.
+- **Qatar and Oman banks** (QNB, Commercial Bank, Bank Muscat terminals): no public terminal API. Tap covers QPay and cards by
+  QR; Paymob covers Oman.
 
 ## Turn on a connector
 
 Connectors are set per site, or per POS Profile when stores use different providers. Run on the ERPNext server:
 
-**Pine Labs (India).** Pine Labs gives you the merchant id, security token and store POS code when they enable cloud
-integration; register each till's id with them as its IMEI.
+Install the provider's package first (next section). Examples for two; every package's README has its own keys.
+
+**Pine Labs (India).** Pine Labs gives you the merchant id, security token, and store and client ids (or the store POS
+code) when they enable cloud integration. The Plutus hosts answer only from India: a server elsewhere sets `base_url` to a
+proxy in India.
 
 ```sh
 bench --site shop.example set-config -p daybox_card_terminal '{
-  "connector": "pinelabs_cloud",
-  "base_url": "https://www.plutuscloudserviceuat.in:8201",
+  "connector": "pinelabs_cloud", "test_mode": true,
   "merchant_id": "1234", "security_token": "<from Pine Labs>",
-  "store_pos_code": "MP123015", "imei": "<till id registered with Pine Labs>",
-  "allowed_payment_mode": "1", "auto_cancel_minutes": 5
+  "store_id": "<store id>", "client_id": "<client id>",
+  "allowed_payment_mode": "1", "auto_cancel_minutes": 10
 }'
 ```
-
-`allowed_payment_mode`: `0` all modes enabled on the machine, `1` card, `10` UPI, `20` bank EMI, `6` brand EMI, or several
-joined with `|` (for example `1|10`). The URL above is Pine Labs' test (UAT) server; use the live URL from your onboarding pack.
-The pack also lists the endpoint paths. If they differ from the defaults, set `upload_path`, `status_path` and `cancel_path`.
 
 **N-Genius (UAE).** In the N-Genius portal, create a service account API key and note the outlet reference.
 
@@ -69,25 +85,40 @@ The sandbox URL is public; the live gateway URL comes with your live account.
 
 A profile not listed stays manual.
 
-## Add a provider on demand
+## Install a provider on demand
 
-Only the connectors a shop uses get installed. A provider that is not built in comes as a small Frappe app that depends on
-`daybox_adapter` and adds one line to its `hooks.py`:
-
-```python
-daybox_terminal_connectors = ["daybox_pay_geidea.connector.GeideaEcr"]
-```
+Install only the connector the shop uses, into the bench's Python, straight from this repository:
 
 ```sh
-bench get-app <git url of the add-on>
-bench --site shop.example install-app daybox_pay_geidea
+cd ~/frappe-bench
+./env/bin/pip install "git+https://github.com/tridz-dev/daybox_adapter@<release tag>#subdirectory=connectors/stripe_terminal"
+bench restart
+bench --site shop.example set-config -p daybox_card_terminal '{"connector": "stripe_terminal", "secret_key": "sk_...", "reader": "tmr_..."}'
 ```
 
-No DayBox release and no till update are needed: the till talks to the adapter, and the adapter talks to the provider.
+The package announces itself (Python entry point `daybox.terminal_connectors`), so nothing else is configured. A connector
+that is named in the site config but not installed shows as "not installed" in the till's setup and Card stays manual.
+Each package's README lists its site config keys.
 
-Vendor SDKs that only run on a Windows PC (a DLL) or need Java (a socket JAR) never go into the adapter. The add-on talks to a
-small **bridge** on the shop PC that has the card machine, and only that bridge links the vendor binary. See
-`examples/terminals/daybox_pay_example` for a complete add-on, the bridge protocol and a fake bridge you can run to try it.
+Two other ways to add one: a Frappe app that declares `daybox_terminal_connectors = ["my_app.connector.MyConnector"]` in its
+`hooks.py` (see `examples/terminals/daybox_pay_example`, which also shows the bridge for DLL or JAR SDKs), or the site key
+`daybox_terminal_connector_paths` for development.
+
+## Write a connector
+
+Every provider follows one standard, so they behave the same at the till and are reviewed the same way:
+
+1. `python3 connectors/new_connector.py <folder> <module> <Class> <name> "<summary>"` writes the package: the entry point,
+   a connector skeleton on the shared helpers, a README and a test file wired to the conformance suite.
+2. Fill in `start` and `status` (and `cancel`, `refund`, `refund_status` when the provider has them) using the shared helpers in
+   `daybox_adapter/terminals/base.py`: `call` (a 5xx is a transport error), `basic_token` with `TokenCache` (sign-in),
+   `numeric_currency`, `decimal_amount`, `masked`, `stable_id`.
+3. Record the provider's answers in the tests and fill in the conformance fixtures (`SIGN_IN`, `STATUS_PREFIX`, `APPROVED`).
+4. `bash connectors/run_tests.sh` runs every package alone, as it is installed.
+
+The conformance suite (`daybox_adapter/terminals/conformance.py`) checks the rules that keep money safe: missing config is
+refused, secrets never appear, a lost start or status is never "declined", an approval keeps only the last four card digits,
+a cancel never decides the payment, and a lost refund is never "declined".
 
 ## What happens during a payment
 
@@ -119,12 +150,11 @@ Rules every connector keeps:
 
 ## For developers
 
-- Contract and helpers: `daybox_adapter/terminals/base.py` (`Connector`, `Charge`, `Result`, states).
-- Built-ins: `pinelabs_cloud.py`, `ngenius_link.py`, `fake.py`. Registry and config: `daybox_adapter/terminals/__init__.py`.
-- Tests with recorded vendor answers, no bench needed:
-  `cd daybox-adapter && python3 -m unittest daybox_adapter.terminals.test_connectors`.
-- A new connector subclasses `Connector`. It sets `name`, `required` and `secret_keys`, and implements `start`, `status` and
-  `cancel`. It returns `unknown` for any transport error after a send, and keeps only the evidence keys allowed in `base.py`.
+- Contract and helpers: `daybox_adapter/terminals/base.py` (`Connector`, `Charge`, `Result`, states, helpers).
+- Registry (entry points, hooks, site paths) and config: `daybox_adapter/terminals/__init__.py`. Demo machine: `fake.py`.
+- Connector packages: `connectors/<name>`; conformance suite: `daybox_adapter/terminals/conformance.py`.
+- Tests with recorded vendor answers, no bench needed: `bash connectors/run_tests.sh` (every package) and
+  `python3 -m unittest daybox_adapter.terminals.test_connectors` (registry and demo machine).
 
 ## Status of this feature
 
@@ -136,7 +166,9 @@ Done, in both halves:
 - Till: Card sends the amount once (replays keep the same key), waits on the UPI QR beat and deadline, shows the
   provider's words or the pay-by-QR on the till and the customer display, cancels at the machine on Esc and keeps
   checking, and takes an approval as a Card tender. Tests: `daybox-ui/tests/card_terminal.rs`.
-- Providers: Pine Labs cloud (India), N-Genius pay-by-QR (UAE), the demo machine, and on-demand add-ons.
+- Providers: twelve on-demand packages (table at the top), each passing the conformance suite, plus the demo machine.
+  End to end on a site through the adapter: Pine Labs, N-Genius pay-by-QR, Stripe Terminal and Tap; the rest by their
+  package tests with recorded answers.
 
 - Refunds: a return of a connected card sale sends the refund back through the provider after the return is saved, with
   no slip reference to type. Pine Labs: a linked refund (`TxnType` 3 naming the sale), which the cashier completes on the
@@ -148,4 +180,5 @@ Next:
 
 1. Pine Labs post-back URL (guide section 8) as a faster alternative to polling.
 2. Shift close: the Pine Labs batch total as the card count.
-3. Certification: Pine Labs UAT sign-off, and an N-Genius sandbox run with live keys.
+3. A first live run per provider with its test keys (Stripe's simulated reader and Xendit's payment simulation need no
+   hardware), then the provider's certification where it has one (Pine Labs UAT sign-off).

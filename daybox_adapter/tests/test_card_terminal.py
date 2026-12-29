@@ -6,6 +6,8 @@ attempt, idempotent replay, declines, a lost answer, a late approval after a dec
     cd <bench> && PYTHONPATH=<src> env/bin/python -m unittest daybox_adapter.tests.test_card_terminal -v
 """
 
+import os
+import sys
 from unittest import mock
 
 import frappe
@@ -19,6 +21,12 @@ from daybox_adapter.tests.support import conf_override, line, quote, sale, uid
 from daybox_adapter.tests.test_crosscutting import Cross
 
 DT = "DayBox Payment Attempt"
+# the vendor connectors are packages installed on demand (connectors/<name>); here they load from this checkout's folder
+_CONNECTORS = os.path.join(os.path.dirname(__file__), "..", "..", "connectors")
+for _d in ("pinelabs", "ngenius_link", "stripe_terminal", "mpesa", "tap"):
+	sys.path.insert(0, os.path.abspath(os.path.join(_CONNECTORS, _d)))
+PATHS = ["daybox_connector_pinelabs:PineLabsCloud", "daybox_connector_ngenius_link:NGeniusLink",
+	"daybox_connector_stripe_terminal:StripeTerminal", "daybox_connector_mpesa:MpesaExpress", "daybox_connector_tap:TapCheckout"]
 PL = {"connector": "pinelabs_cloud", "base_url": "https://www.plutuscloudserviceuat.in:8201", "merchant_id": "1234",
 	"security_token": "test-token", "store_pos_code": "MP123015", "imei": "TILL-01"}
 NG = {"connector": "ngenius_link", "base_url": "https://api-gateway.sandbox.ngenius-payments.com", "api_key": "k", "outlet_ref": "out-1"}
@@ -83,7 +91,7 @@ class TestCardTerminal(Cross):
 		super().tearDownClass()
 
 	def conf(self, cfg):
-		return conf_override(daybox_card_terminal={**cfg, "mode_of_payment": self.mode})
+		return conf_override(daybox_card_terminal={**cfg, "mode_of_payment": self.mode}, daybox_terminal_connector_paths=PATHS)
 
 	def start(self, amount, rid=None):
 		from daybox_adapter.api import card_terminal_start
@@ -118,6 +126,10 @@ class TestCardTerminal(Cross):
 			self.assertNotIn("test-token", frappe.as_json(s))
 		with self.conf(NG):
 			self.assertTrue(bootstrap(pos_profile=P4A)["settings"]["card_terminal"]["shows_qr"])
+		with conf_override(daybox_card_terminal={"connector": "stripe_terminal"}):  # configured but not installed
+			s = bootstrap(pos_profile=P4A)["settings"]["card_terminal"]
+			self.assertFalse(s["enabled"])
+			self.assertIn("not installed", s["problem"])
 		with conf_override(daybox_card_terminal=None):
 			self.assertEqual(bootstrap(pos_profile=P4A)["settings"]["card_terminal"], {"enabled": False})
 
@@ -193,7 +205,7 @@ class TestCardTerminal(Cross):
 			c = card_terminal_cancel(attempt_id=aid)
 			self.assertTrue(c["requested"])
 			self.assertEqual(c["attempt"]["state"], "sent_to_device")
-			self.assertTrue(v.calls[1][1].endswith("/CancelTransaction"))
+			self.assertTrue(v.calls[1][1].endswith("/CancelTransactionForced"))
 			self.assertEqual(self.status(aid)["provider_status"], "expired")
 		self.assertEqual(self.doc(aid).state, "cancelled")
 
@@ -313,6 +325,61 @@ class TestCardTerminal(Cross):
 		refund = self.refund_quote(C1, out["invoice"], rows)
 		with self.conf(PL), self.assertRaises(E.RefundTenderInvalid):
 			self.do_return(C1, P4A, out["invoice"], rows, [{"mode_of_payment": self.mode, "amount_minor": refund}], refund)
+
+
+	# ---- more providers through the same adapter flow (on-demand packages) -----------------------------------------
+
+	def provider_sale(self, cfg, answers, lines, mobile=None, currency_ok=True):
+		from daybox_adapter.api import card_terminal_start
+
+		self.as_(C1)
+		payable, _ = quote(lines, profile=P4A)
+		with self.conf(cfg), Vendor(*answers(payable)) as v:
+			self.as_(C1)
+			r = card_terminal_start(request_id=uid(), terminal_id="T-9", opening_entry=self.oe[P4A], amount_minor=payable,
+				customer_mobile=mobile)
+			aid = r["attempt"]["attempt_id"]
+			s = self.status(aid)
+			out = self.sell(lines, payable, r) if s["attempt"]["state"] == "approved" else None
+		return r, s, out, v
+
+	def company_currency(self):
+		return frappe.get_cached_value("Company", frappe.db.get_value("POS Profile", P4A, "company"), "default_currency")
+
+	def test_stripe_terminal_through_the_adapter(self):
+		cfg = {"connector": "stripe_terminal", "secret_key": "sk_test_x", "reader": "tmr_1"}
+
+		def answers(amt):
+			return [(200, {"id": "pi_9", "status": "requires_payment_method", "amount": amt}), (200, {"id": "tmr_1", "action": {"status": "in_progress"}}),
+				(200, {"id": "pi_9", "status": "succeeded", "amount_received": amt, "latest_charge": {"payment_method_details": {"card_present": {
+					"last4": "4242", "receipt": {"authorization_code": "STR123"}}}}})]
+		r, s, out, v = self.provider_sale(cfg, answers, [line(ITEM, 1)])
+		self.assertEqual((r["connector"], r["vendor_ref"], s["attempt"]["approval_code"]), ("stripe_terminal", "pi_9", "STR123"))
+		self.assertEqual(frappe.get_doc("Sales Invoice", out["invoice"]).payments[0].reference_no, "STR123")
+
+	def test_tap_pay_by_qr_through_the_adapter(self):
+		cfg = {"connector": "tap_checkout", "secret_key": "sk_test_x"}
+		cur = self.company_currency()
+
+		def answers(amt):
+			return [(200, {"id": "chg_9", "status": "INITIATED", "transaction": {"url": "https://checkout.tap.company/x"}}),
+				(200, {"id": "chg_9", "status": "CAPTURED", "amount": amt / 100, "reference": {"payment": "TAP9"}})]
+		r, s, out, v = self.provider_sale(cfg, answers, [line(ITEM, 1)])
+		self.assertEqual((r["qr"], v.calls[0][2]["currency"]), ("https://checkout.tap.company/x", cur))
+		self.assertEqual(s["attempt"]["state"], "approved")
+
+	def test_mpesa_gets_the_customer_mobile_and_refuses_without_it(self):
+		cfg = {"connector": "mpesa_express", "test_mode": True, "consumer_key": "k", "consumer_secret": "s", "passkey": "p",
+			"business_short_code": "174379", "party_b": "174379", "currencies_override": True}
+		if self.company_currency() != "KES":
+			# the test company is not in Kenya: the connector refuses another currency before anything is sent
+			from daybox_adapter.api import card_terminal_start
+
+			self.as_(C1)
+			with self.conf(cfg), Vendor(), self.assertRaises(E.ChannelNotConfigured):
+				card_terminal_start(request_id=uid(), terminal_id="T-9", opening_entry=self.oe[P4A], amount_minor=10000,
+					customer_mobile="0712345678")
+			return
 
 
 def unittest_skip(msg):

@@ -1,15 +1,16 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Card-terminal connectors: registry and configuration (docs/CARD_TERMINALS.md).
 
-Built in, off until configured: ``fake`` (tests and demo shop), ``pinelabs_cloud`` (India), ``ngenius_link`` (UAE).
+Only the contract (``base``) and the demo machine (``fake``) ship with the adapter. Every provider is its own small package
+under ``connectors/<name>`` in this repository, installed on demand into the bench's Python, straight from git::
 
-More connectors install on demand as their own Frappe app, so a shop installs only the vendor it uses and a vendor SDK never
-ships with the adapter. Such an app declares in its ``hooks.py``::
+    ./env/bin/pip install "git+https://github.com/tridz-dev/daybox_adapter@<tag>#subdirectory=connectors/pinelabs"
 
-    daybox_terminal_connectors = ["daybox_pay_geidea.connector.GeideaEcr"]
+A package announces its connector class through the Python entry point group ``daybox.terminal_connectors``, so a shop
+carries only the one or two providers it uses. Two more ways to add one, for add-on Frappe apps and for development:
 
-and the class (a ``daybox_adapter.terminals.base.Connector``) becomes selectable by its ``name``. See
-``examples/terminals/daybox_pay_example`` for a complete add-on app.
+    hooks.py of an installed app:   daybox_terminal_connectors = ["daybox_pay_example.connector.LocalBridge"]
+    site config:                    "daybox_terminal_connector_paths": ["my_module.MyConnector"]
 
 Configuration is site config ``daybox_card_terminal``: one connector for the site, or one per POS Profile::
 
@@ -20,37 +21,53 @@ Configuration is site config ``daybox_card_terminal``: one connector for the sit
 from __future__ import annotations
 
 import importlib
+from importlib import metadata
 
 from daybox_adapter.terminals.base import Connector, ConnectorError
 from daybox_adapter.terminals.fake import FakeTerminal
-from daybox_adapter.terminals.ngenius_link import NGeniusLink
-from daybox_adapter.terminals.pinelabs_cloud import PineLabsCloud
 
-BUILT_IN = {c.name: c for c in (FakeTerminal, PineLabsCloud, NGeniusLink)}
+ENTRY_POINT_GROUP = "daybox.terminal_connectors"
+BUILT_IN = {FakeTerminal.name: FakeTerminal}
 
 
 def _load(path):
-	mod, _, attr = path.rpartition(".")
+	mod, sep, attr = path.replace(":", ".").rpartition(".")
+	if not sep:
+		raise ConnectorError(f"{path} is not a dotted path")
 	cls = getattr(importlib.import_module(mod), attr)
 	if not (isinstance(cls, type) and issubclass(cls, Connector) and cls.name):
 		raise ConnectorError(f"{path} is not a named Connector")
 	return cls
 
 
-def registry(extra_paths=None) -> dict:
-	"""Every selectable connector by name. ``extra_paths`` defaults to the ``daybox_terminal_connectors`` hook of installed apps."""
-	if extra_paths is None:
-		try:
-			import frappe
+def installed_paths() -> list:
+	"""Dotted paths of the connector packages installed in this Python (entry points), sorted for a stable order."""
+	try:
+		eps = metadata.entry_points(group=ENTRY_POINT_GROUP)
+	except TypeError:  # Python < 3.10
+		eps = metadata.entry_points().get(ENTRY_POINT_GROUP, [])
+	return sorted(ep.value for ep in eps)
 
-			extra_paths = frappe.get_hooks("daybox_terminal_connectors") or []
-		except Exception:  # outside a site (unit tests): built-ins only
-			extra_paths = []
+
+def _site_paths() -> list:
+	try:
+		import frappe
+
+		return list(frappe.get_hooks("daybox_terminal_connectors") or []) + list(frappe.conf.get("daybox_terminal_connector_paths") or [])
+	except Exception:  # outside a site (unit tests)
+		return []
+
+
+def registry(extra_paths=None) -> dict:
+	"""Every selectable connector by name: the demo machine, installed packages, app hooks, site config and ``extra_paths``."""
 	reg = dict(BUILT_IN)
-	for p in extra_paths:
+	for p in installed_paths() + _site_paths() + list(extra_paths or []):
 		cls = _load(p)
 		if cls.name in BUILT_IN:
 			raise ConnectorError(f"{p} reuses the built-in name {cls.name!r}")
+		known = reg.get(cls.name)
+		if known and known is not cls:
+			raise ConnectorError(f"two connectors are named {cls.name!r}: {known.__module__} and {cls.__module__}")
 		reg[cls.name] = cls
 	return reg
 
@@ -70,5 +87,6 @@ def connector_for(site_conf: dict | None, profile: str | None = None, http=None,
 		return None
 	cls = registry(extra_paths).get(cfg.get("connector"))
 	if not cls:
-		raise ConnectorError(f"unknown card terminal connector {cfg.get('connector')!r} (is its app installed?)")
+		raise ConnectorError(f"connector {cfg.get('connector')!r} is not installed: pip install its package from "
+			f"connectors/ in the daybox_adapter repository (docs/CARD_TERMINALS.md)")
 	return cls(cfg, http=http)
