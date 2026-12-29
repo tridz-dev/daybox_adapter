@@ -19,9 +19,16 @@ __version__ = "0.9.0-beta.1"
 #   7  `shift_close` `terminal_settled`, `terminal_batch_no` and `card_batch_settled` (OI-96: on the running card basis the
 #      running total is the batch since the card machine's last settlement, across midnight; a till that does not send
 #      `terminal_settled` is chained by opening date, as before); close result `card_settled`, Z report `card_batch_settled`
-API_LEVEL = 7
+#   8  omni-channel returns (DayBox Return Policy, docs/research/parity/OMNI_RETURNS.md): `return_lookup` (any store's or an
+#      online order's bill by number, request id, order number, scan or phone); `return_prepare` `opening_entry`,
+#      `terminal_id`, `customer_mobile`, `window_override` and the answer's `origin`, `approvals_needed`,
+#      `refund_modes_allowed`, rows' `row_reason`/`last_day`; `submit_return`/`exchange_submit` `customer_mobile`. An older
+#      till keeps working: it finds its own store's bills as before and may now return another store's bill by number
+#   9  connected card terminals (docs/CARD_TERMINALS.md): `card_terminal_start`, `card_terminal_cancel`; bootstrap
+#      `settings.card_terminal`; `payment_attempt_status` with `refresh` asks the card connector for `crd-` attempts
+API_LEVEL = 9
 # The oldest till API level this adapter still serves. Raise it only when an old till would book wrongly against this
 # adapter; such a till then shows "update DayBox on this till" (docs/TROUBLESHOOTING.md, adapter_too_new).
 MIN_CLIENT_API_LEVEL = 1
 CAPABILITIES = ("return_line_ref", "card_approval_code", "payment_resolve", "supervisor_list", "close_not_counted",
-	"card_batch_per_mode", "card_batch_settled")
+	"card_batch_per_mode", "card_batch_settled", "omni_returns", "card_terminal")

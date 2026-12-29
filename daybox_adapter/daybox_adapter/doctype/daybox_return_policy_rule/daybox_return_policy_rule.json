@@ -1,0 +1,20 @@
+{
+ "doctype": "DocType",
+ "name": "DayBox Return Policy Rule",
+ "module": "DayBox Adapter",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "applies_to", "label": "Bill bought at", "fieldtype": "Select", "reqd": 1, "in_list_view": 1,
+   "options": "Same till\nSame store\nOther store\nOnline order",
+   "description": "Where the bill was bought, seen from the till taking the return."},
+  {"fieldname": "accept_role", "label": "Only users with role", "fieldtype": "Link", "options": "Role", "in_list_view": 1,
+   "description": "Empty: any DayBox cashier. Otherwise a cashier without this role needs a supervisor's approval (PIN)."},
+  {"fieldname": "approval", "label": "Supervisor approval", "fieldtype": "Select", "in_list_view": 1,
+   "options": "Above refund threshold\nAlways", "default": "Above refund threshold",
+   "description": "Above refund threshold: only refunds above the return supervisor threshold (daybox_return_supervisor_over_minor). Always: every such return."}
+ ],
+ "permissions": []
+}

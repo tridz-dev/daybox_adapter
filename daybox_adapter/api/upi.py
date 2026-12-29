@@ -327,7 +327,13 @@ def payment_attempt_status(attempt_id: str, refresh: bool = False):
 	if doc.owner != frappe.session.user and not common.is_supervisor():
 		fail("PermissionDenied", "The attempt belongs to another cashier")
 	is_upi = attempt_id.startswith("upi-")
+	is_card = attempt_id.startswith("crd-")
 	pstatus, source = "none", "none"
+	if is_card and doc.state == "sent_to_device":
+		from daybox_adapter.api import cardterm
+
+		pstatus = cardterm.refresh(doc) if refresh in (True, 1, "1", "true", "True") else "pending"
+		doc.reload()
 	if is_upi and doc.state == "sent_to_device":
 		pstatus = "pending"
 		if refresh in (True, 1, "1", "true", "True"):
@@ -352,6 +358,6 @@ def payment_attempt_status(attempt_id: str, refresh: bool = False):
 		source = last["source"]
 	allowed = ["wait", "report_approved", "report_declined"] if doc.state == "sent_to_device" else ["resolve_supervisor"] if doc.state == "unknown" \
 		else ["resolve_orphan"] if doc.state == "approved" and not doc.invoice else []
-	return {"meta": common.meta(), "attempt": attempt_dict(doc), "provider": "upi" if is_upi else None, "provider_status": pstatus,
+	return {"meta": common.meta(), "attempt": attempt_dict(doc), "provider": "upi" if is_upi else _events(doc).get("provider") if is_card else None, "provider_status": pstatus,
 		"provider_event_id": last.get("event_id") if last else None, "source": source, "observed_at": last.get("at") if last else None,
 		"evidence": {k: v for k, v in ev.items() if k in ("events", "review", "expires_at", "for_invoice")} or None, "allowed_actions": allowed}

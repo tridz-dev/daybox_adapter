@@ -208,6 +208,8 @@ RATE_LIMITS = {
 	"till_profile_by_manager": (20, 3600),
 	# the desk "Set DayBox PIN" action, per System Manager (api/pinadmin.py)
 	"set_user_pin": (20, 60),
+	# omni returns: a company-wide bill look-up by phone or number, per user (keeps a phone scrape across stores slow)
+	"return_lookup": (60, 60),
 }
 
 

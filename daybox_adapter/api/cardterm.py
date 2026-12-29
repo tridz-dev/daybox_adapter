@@ -1,0 +1,283 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Connected card payments (docs/CARD_TERMINALS.md): the till asks, the adapter drives the provider's connector.
+
+``card_terminal_start`` records a ``DayBox Payment Attempt`` (``sent_to_device``) and commits it before the provider is called,
+so a crash between the two leaves an attempt to resolve, never money with no record. It then hands the charge to the
+connector configured for the shift's POS Profile (``daybox_card_terminal``, see ``daybox_adapter.terminals``):
+
+- Pine Labs cloud: the bill is uploaded to the Plutus terminal; the answer is "pay on the card machine";
+- N-Genius: an order is made; the answer carries the pay link the till shows as a QR on the customer display.
+
+The till then polls ``payment_attempt_status`` with ``refresh`` (``upi.payment_attempt_status`` sends ``crd-`` attempts here),
+which asks the connector and records the outcome exactly once. ``approved`` attempts are claimed by a Card tender
+(``payment.claim_for_tender``), so shift close, review and supervisor resolution work as for any attempt. ``unknown`` is never
+retried automatically; a supervisor resolves it with the terminal slip or the provider's portal.
+"""
+
+import hashlib
+import json
+
+import frappe
+from frappe.utils import now_datetime
+
+from daybox_adapter import terminals
+from daybox_adapter.api import common, identity
+from daybox_adapter.api.errors import fail
+from daybox_adapter.api.payment import DT, attempt_dict
+from daybox_adapter.api.shift import _lock_opening
+from daybox_adapter.terminals.base import APPROVED, CANCELLED, DECLINED, PENDING, UNKNOWN, Charge, ConnectorError
+
+PREFIX = "crd-"
+# Attempt states the provider may still change; anything else is final here (a supervisor owns ``unknown``).
+OPEN = ("sent_to_device",)
+
+
+def attempt_id_for(request_id: str) -> str:
+	return PREFIX + hashlib.sha256(str(request_id).encode()).hexdigest()[:48]
+
+
+def txn_ref_for(attempt_id: str) -> str:
+	"""Our transaction number at the provider (Pine Labs ``TransactionNumber``, N-Genius ``merchantOrderReference``) and the
+	key the till's tender names: alphanumeric, deterministic, 24 characters."""
+	return "DBXC" + hashlib.sha1(attempt_id.encode()).hexdigest()[:20].upper()
+
+
+def _site_conf():
+	v = frappe.conf.get("daybox_card_terminal")
+	if isinstance(v, str):
+		try:
+			v = json.loads(v)
+		except ValueError:
+			v = None
+	return v if isinstance(v, dict) else None
+
+
+def connector_for_profile(profile_name, http=None):
+	try:
+		return terminals.connector_for(_site_conf(), profile_name, http=http)
+	except ConnectorError as e:
+		fail("ChannelNotConfigured", f"Card terminal not usable: {e}", reason="card_terminal")
+
+
+def settings(profile_name=None):
+	"""``bootstrap.settings.card_terminal``: whether Card goes to a connected terminal, and how the till shows the wait."""
+	cfg = terminals.config_for(_site_conf(), profile_name)
+	if not cfg:
+		return {"enabled": False}
+	cls = terminals.registry().get(cfg.get("connector"))
+	if not cls:
+		return {"enabled": False, "problem": f"connector {cfg.get('connector')!r} is not installed"}
+	return {"enabled": True, "connector": cls.name, "label": cls.label, "can_cancel": bool(cls.can_cancel),
+		"shows_qr": cls.name == "ngenius_link", "poll_secs": 3}
+
+
+def _mode(profile, cfg):
+	modes = [p.mode_of_payment for p in profile.get("payments")]
+	named = (cfg or {}).get("mode_of_payment") or frappe.conf.get("daybox_card_mode_of_payment")
+	if named:
+		if named not in modes:
+			fail("ModeNotMapped", f"Mode {named} is not on the POS Profile", mode=named)
+		return named
+	hits = [m for m in modes if "card" in m.lower()]
+	if len(hits) != 1:
+		fail("ChannelNotConfigured", "Set mode_of_payment in daybox_card_terminal (no single card mode on the POS Profile)",
+			reason="card_mode")
+	return hits[0]
+
+
+def _ev(doc):
+	try:
+		ev = json.loads(doc.evidence or "{}")
+	except ValueError:
+		ev = {}
+	return ev if isinstance(ev, dict) else {}
+
+
+def _save(doc, state=None, ev=None, by="card", **fields):
+	if ev is not None:
+		doc.evidence = json.dumps(ev, default=str, sort_keys=True)
+	if state and state != doc.state:
+		doc.state = state
+		h = json.loads(doc.history or "[]")
+		h.append({"state": state, "at": now_datetime().isoformat(), "by": by})
+		doc.history = json.dumps(h)
+	doc.update(fields)
+	doc.save(ignore_permissions=True)
+
+
+def _charge(doc, currency):
+	return Charge(txn_ref_for(doc.attempt_id), common.to_minor(doc.amount), currency, cashier=doc.owner)
+
+
+def _currency(doc):
+	profile = frappe.db.get_value("POS Opening Entry", doc.opening_entry, "pos_profile")
+	company = frappe.db.get_value("POS Profile", profile, "company")
+	return profile, frappe.get_cached_value("Company", company, "default_currency")
+
+
+def record(doc, result, source):
+	"""Write a connector result on the attempt, once. Returns the provider status word for ``payment_attempt_status``."""
+	frappe.db.sql(f"select name from `tab{DT}` where name=%s for update", (doc.name,))
+	doc.reload()
+	ev = _ev(doc)
+	events = ev.setdefault("events", [])
+	# the till's provider words (``UpiState``): a cancel took no money (``expired``); an unknown outcome is not final for the
+	# till, which keeps watching while a supervisor resolves the attempt (the shift close lists it)
+	status = {APPROVED: "succeeded", DECLINED: "failed", CANCELLED: "expired", UNKNOWN: "unreachable"}.get(result.state, "pending")
+	if result.display:
+		ev["display"] = result.display
+	if result.terminal_ref:
+		ev["vendor_ref"] = result.terminal_ref
+	if result.state == PENDING:
+		ev["last_message"] = result.message
+		_save(doc, ev=ev)
+		return status
+	events.append({"status": status, "source": source, "at": now_datetime().isoformat(), "message": result.message,
+		"vendor": result.evidence})
+	if result.evidence.get("review"):
+		ev["review"] = result.evidence["review"]
+	by = f"card:{source}"
+	if doc.state not in OPEN:
+		# already final: a repeat or a contradicting report is kept as evidence only; a late approval after a decline or a
+		# cancel goes to a supervisor (money may have moved)
+		if result.state == APPROVED and doc.state in ("declined", "cancelled"):
+			ev["review"] = "late_success"
+			_save(doc, state="unknown", ev=ev, by=by, approval_code=result.approval_code or None)
+			identity.audit("payment.card_review", user=doc.owner, opening_entry=doc.opening_entry,
+				amount_minor=common.to_minor(doc.amount), details={"attempt": doc.name, "reason": "late_success"})
+		else:
+			_save(doc, ev=ev, by=by)
+		return status
+	state = {APPROVED: "approved", DECLINED: "declined", CANCELLED: "cancelled", UNKNOWN: "unknown"}[result.state]
+	_save(doc, state=state, ev=ev, by=by, approval_code=(result.approval_code or None) if state == "approved" else doc.approval_code)
+	identity.audit(f"payment.card_{state}", user=doc.owner, opening_entry=doc.opening_entry, amount_minor=common.to_minor(doc.amount),
+		details={"attempt": doc.name, "source": source, "message": (result.message or "")[:140]})
+	return status
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@common.api
+def card_terminal_start(request_id: str, terminal_id: str, opening_entry: str, amount_minor: int, invoice: str | None = None):
+	"""Send ``amount_minor`` to the card terminal (or pay-by-QR) of the caller's open shift. Idempotent by ``request_id``: a
+	replay returns the same attempt and never charges twice."""
+	common.require_cashier()
+	request_id = common.check_request_id(request_id)
+	amount = common.minor(amount_minor, "amount_minor", minimum=1)
+	aid = attempt_id_for(request_id)
+	with common.request_lock(request_id):
+		existing = frappe.db.get_value(DT, aid, "name")
+		if existing:
+			doc = frappe.get_doc(DT, existing)
+			if doc.owner != frappe.session.user and not common.is_supervisor():
+				fail("PermissionDenied", "The attempt belongs to another cashier")
+			if common.to_minor(doc.amount) != amount:
+				fail("IdempotencyKeyReused", "request_id was used for a different amount", request_id=request_id)
+			return _answer(doc, True)
+		oe = common.open_shift_for_caller(opening_entry)
+		fence = _lock_opening(oe, exclusive=False) if oe else None
+		if not fence or fence.status != "Open" or fence.docstatus != 1:
+			fail("ShiftNotOpen", "No open shift for this payment", opening_entry=oe)
+		if fence.daybox_state == "Closing":
+			fail("ShiftClosing", "The shift is being closed; no new payment attempt", opening_entry=oe)
+		if fence.user != frappe.session.user and not common.approval(fence.user, common.is_supervisor()):
+			fail("PermissionDenied", "The shift belongs to another cashier")
+		profile = common.profile_for_user(fence.pos_profile)
+		conn = connector_for_profile(profile.name)
+		if not conn:
+			fail("ChannelNotConfigured", "No card terminal is connected for this POS Profile (daybox_card_terminal)",
+				reason="card_terminal")
+		currency = frappe.get_cached_value("Company", profile.company, "default_currency")
+		if invoice and not frappe.db.exists("Sales Invoice", invoice):
+			fail("ValidationFailed", "Invoice not found", reason="invoice", invoice=invoice)
+		doc = frappe.new_doc(DT)
+		now = now_datetime()
+		doc.update({
+			"attempt_id": aid, "request_id": request_id, "opening_entry": oe, "mode_of_payment": _mode(profile, conn.cfg),
+			"amount": common.to_money(amount), "state": "sent_to_device", "terminal_ref": txn_ref_for(aid),
+			"evidence": json.dumps({"provider": conn.name, "events": [], "for_invoice": invoice, "terminal_id": terminal_id}),
+			"history": json.dumps([{"state": "sent_to_device", "at": now.isoformat(), "by": frappe.session.user}]),
+		})
+		doc.insert(ignore_permissions=True)
+		identity.audit("payment.card_start", opening_entry=oe, request_id=request_id, amount_minor=amount,
+			details={"attempt": aid, "connector": conn.name, "invoice": invoice})
+		frappe.db.commit()  # journal first: the attempt exists before the provider hears of it
+		try:
+			result = conn.start(_charge(doc, currency))
+		except ConnectorError as e:
+			# refused before anything was sent (config, currency, credentials): no money can have moved
+			_save(doc, state="declined", ev={**_ev(doc), "events": [{"status": "failed", "source": "start", "message": str(e)}]},
+				by="card:start")
+			frappe.db.commit()
+			fail("ChannelNotConfigured", f"Card terminal refused the payment before sending it: {e}", reason="card_terminal")
+		except Exception as e:  # noqa: BLE001  a connector bug after the call may have left: unknown, never declined
+			from daybox_adapter.terminals.base import Result
+
+			result = Result(UNKNOWN, message=f"connector error: {type(e).__name__}")
+		record(doc, result, "start")
+		frappe.db.commit()
+		doc.reload()
+		return _answer(doc, False)
+
+
+def _answer(doc, replayed):
+	ev = _ev(doc)
+	display = ev.get("display") or {}
+	return {"meta": common.meta(), "replayed": replayed, "attempt": attempt_dict(doc), "txn_ref": doc.terminal_ref,
+		"connector": ev.get("provider"), "qr": display.get("qr"), "display_text": display.get("text"),
+		"vendor_ref": ev.get("vendor_ref")}
+
+
+def refresh(doc):
+	"""Ask the connector about an open attempt and record a final answer. Returns the provider status word."""
+	ev = _ev(doc)
+	ref = ev.get("vendor_ref")
+	if doc.state not in OPEN:
+		return "none"
+	if not ref:
+		return "pending"
+	profile, currency = _currency(doc)
+	conn = connector_for_profile(profile)
+	if not conn or conn.name != ev.get("provider"):
+		return "unreachable"  # the configuration changed under an open attempt: a supervisor resolves it
+	try:
+		result = conn.status(_charge(doc, currency), ref)
+	except Exception:  # noqa: BLE001
+		return "unreachable"
+	if result.state == UNKNOWN and not result.evidence.get("review"):
+		# a status read that could not tell is not an outcome: keep waiting; the till's deadline ends the wait
+		return "unreachable"
+	status = record(doc, result, "poll")
+	frappe.db.commit()
+	return status
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@common.api
+def card_terminal_cancel(attempt_id: str):
+	"""Ask the provider to cancel an open attempt. Only a request: the outcome still comes from ``payment_attempt_status``."""
+	common.require_cashier()
+	if not isinstance(attempt_id, str) or not attempt_id.startswith(PREFIX) or not frappe.db.exists(DT, attempt_id):
+		fail("ValidationFailed", "attempt not found", reason="attempt", attempt_id=attempt_id)
+	doc = frappe.get_doc(DT, attempt_id)
+	if doc.owner != frappe.session.user and not common.is_supervisor():
+		fail("PermissionDenied", "The attempt belongs to another cashier")
+	ev = _ev(doc)
+	requested, message = False, "already final"
+	if doc.state in OPEN and ev.get("vendor_ref"):
+		profile, currency = _currency(doc)
+		conn = connector_for_profile(profile)
+		if conn and conn.can_cancel:
+			try:
+				r = conn.cancel(_charge(doc, currency), ev["vendor_ref"])
+				requested, message = True, r.message
+			except Exception as e:  # noqa: BLE001
+				message = f"cancel not sent: {type(e).__name__}"
+		elif conn:
+			message = "this provider has no cancel: the payment link expires on its own"
+			requested = True
+		ev["cancel_requested_at"] = now_datetime().isoformat()
+		_save(doc, ev=ev)
+		identity.audit("payment.card_cancel", opening_entry=doc.opening_entry, amount_minor=common.to_minor(doc.amount),
+			details={"attempt": doc.name, "message": (message or "")[:140]})
+		frappe.db.commit()
+	return {"meta": common.meta(), "attempt": attempt_dict(doc), "requested": requested, "message": message}

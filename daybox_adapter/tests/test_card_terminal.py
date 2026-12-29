@@ -1,0 +1,241 @@
+# SPDX-License-Identifier: GPL-3.0-only
+"""Connected card payments end to end on a real site (docs/CARD_TERMINALS.md): Pine Labs cloud and N-Genius pay-by-QR,
+with the vendor's HTTP answers recorded (no vendor sandbox needed). Start, poll, approval, the sale that claims the
+attempt, idempotent replay, declines, a lost answer, a late approval after a decline, and the bootstrap flag.
+
+    cd <bench> && PYTHONPATH=<src> env/bin/python -m unittest daybox_adapter.tests.test_card_terminal -v
+"""
+
+from unittest import mock
+
+import frappe
+
+from daybox_adapter.api import errors as E
+from daybox_adapter.terminals.base import Http, TransportError
+from daybox_adapter.tests import support as S
+from daybox_adapter.tests.p3_support import C1
+from daybox_adapter.tests.p4_support import ITEM, P4A
+from daybox_adapter.tests.support import conf_override, line, quote, sale, uid
+from daybox_adapter.tests.test_crosscutting import Cross
+
+DT = "DayBox Payment Attempt"
+PL = {"connector": "pinelabs_cloud", "base_url": "https://www.plutuscloudserviceuat.in:8201", "merchant_id": "1234",
+	"security_token": "test-token", "store_pos_code": "MP123015", "imei": "TILL-01"}
+NG = {"connector": "ngenius_link", "base_url": "https://api-gateway.sandbox.ngenius-payments.com", "api_key": "k", "outlet_ref": "out-1"}
+APPROVED = {"ResponseCode": 0, "ResponseMessage": "TXN APPROVED", "PlutusTransactionReferenceID": 501, "TransactionData": [
+	{"Tag": "TID", "Value": "00496219"}, {"Tag": "ApprovalCode", "Value": "AP0042"}, {"Tag": "RRN", "Value": "000020"},
+	{"Tag": "CardNumber", "Value": "************7453"}]}
+
+
+class Vendor:
+	"""Recorded vendor answers, in order. An exception class is raised (a lost connection)."""
+
+	def __init__(self, *answers):
+		self.answers = list(answers)
+		self.calls = []
+
+	def _next(self, method, url, body):
+		self.calls.append((method, url, body))
+		if not self.answers:
+			raise AssertionError(f"unexpected vendor call {method} {url}")
+		a = self.answers.pop(0)
+		if isinstance(a, type) and issubclass(a, Exception):
+			raise a("connection reset")
+		return a
+
+	def __enter__(self):
+		vendor = self
+		self._p = [mock.patch.object(Http, "post", lambda _s, url, headers=None, body=None: vendor._next("POST", url, body)),
+			mock.patch.object(Http, "get", lambda _s, url, headers=None: vendor._next("GET", url, None))]
+		for p in self._p:
+			p.start()
+		return self
+
+	def __exit__(self, *a):
+		for p in self._p:
+			p.stop()
+
+
+def card_mode():
+	modes = [p.mode_of_payment for p in frappe.get_doc("POS Profile", P4A).payments]
+	hits = [m for m in modes if "card" in m.lower()]
+	return hits[0] if hits else None
+
+
+def release_card_attempts():
+	frappe.db.sql("update `tabDayBox Payment Attempt` set state='cancelled' where attempt_id like 'crd-%%' and state in ('sent_to_device', 'unknown')")
+	frappe.db.commit()
+
+
+class TestCardTerminal(Cross):
+	@classmethod
+	def setUpClass(cls):
+		S.init_site()  # Cross.setUpClass touches the database before its own init
+		super().setUpClass()
+		release_card_attempts()
+		cls.mode = card_mode()
+		if not cls.mode:
+			raise unittest_skip("the test profile has no card Mode of Payment")
+
+	@classmethod
+	def tearDownClass(cls):
+		release_card_attempts()
+		super().tearDownClass()
+
+	def conf(self, cfg):
+		return conf_override(daybox_card_terminal={**cfg, "mode_of_payment": self.mode})
+
+	def start(self, amount, rid=None):
+		from daybox_adapter.api import card_terminal_start
+
+		self.as_(C1)
+		return card_terminal_start(request_id=rid or uid(), terminal_id="T-9", opening_entry=self.oe[P4A], amount_minor=amount)
+
+	def status(self, aid):
+		from daybox_adapter.api import payment_attempt_status
+
+		self.as_(C1)
+		return payment_attempt_status(attempt_id=aid, refresh=True)
+
+	def doc(self, aid):
+		frappe.db.rollback()
+		return frappe.get_doc(DT, aid)
+
+	def sell(self, lines, payable, r):
+		from daybox_adapter.api import submit_sale
+
+		self.as_(C1)
+		t = {"mode_of_payment": self.mode, "amount_minor": payable, "attempt_id": r["attempt"]["attempt_id"], "reference_no": r["txn_ref"]}
+		return submit_sale(**sale(uid(), self.oe[P4A], lines, [t], payable, profile=P4A))
+
+	def test_bootstrap_tells_the_till_which_machine_and_never_the_secrets(self):
+		from daybox_adapter.api import bootstrap
+
+		self.as_(C1)
+		with self.conf(PL):
+			s = bootstrap(pos_profile=P4A)["settings"]["card_terminal"]
+			self.assertEqual((s["enabled"], s["connector"], s["can_cancel"], s["shows_qr"]), (True, "pinelabs_cloud", True, False))
+			self.assertNotIn("test-token", frappe.as_json(s))
+		with self.conf(NG):
+			self.assertTrue(bootstrap(pos_profile=P4A)["settings"]["card_terminal"]["shows_qr"])
+		with conf_override(daybox_card_terminal=None):
+			self.assertEqual(bootstrap(pos_profile=P4A)["settings"]["card_terminal"], {"enabled": False})
+
+	def test_pine_labs_upload_poll_approve_and_the_sale_claims_the_attempt(self):
+		lines = [line(ITEM, 1)]
+		self.as_(C1)
+		payable, _ = quote(lines, profile=P4A)
+		with self.conf(PL), Vendor((200, {"ResponseCode": 0, "ResponseMessage": "APPROVED", "PlutusTransactionReferenceID": 501}),
+				(200, {"ResponseCode": 1001, "ResponseMessage": "TXN UPLOADED"}), (200, APPROVED)) as v:
+			rid = uid()
+			r = self.start(payable, rid)
+			aid = r["attempt"]["attempt_id"]
+			self.assertTrue(aid.startswith("crd-"))
+			self.assertEqual((r["attempt"]["state"], r["vendor_ref"], r["qr"], r["connector"]), ("sent_to_device", "501", None, "pinelabs_cloud"))
+			upload = v.calls[0][2]
+			self.assertEqual((upload["TransactionNumber"], upload["Amount"], upload["SequenceNumber"]), (r["txn_ref"], payable, 1))
+			# a replay of the same request never uploads again
+			again = self.start(payable, rid)
+			self.assertEqual((again["replayed"], again["attempt"]["attempt_id"], len(v.calls)), (True, aid, 1))
+			with self.assertRaises(E.IdempotencyKeyReused):
+				self.start(payable + 1, rid)
+			self.assertEqual(self.status(aid)["provider_status"], "pending")
+			s = self.status(aid)
+			self.assertEqual((s["provider_status"], s["attempt"]["state"], s["attempt"]["approval_code"]), ("succeeded", "approved", "AP0042"))
+			# a status read after approval asks the vendor no more
+			self.status(aid)
+			self.assertEqual(len(v.calls), 3)
+			ev = frappe.parse_json(self.doc(aid).evidence)
+			self.assertNotIn("7453", frappe.as_json(ev).replace("XXXX7453", ""), "only the masked last four are kept")
+			out = self.sell(lines, payable, r)
+		self.assertEqual(out["paid_minor"], payable)
+		a = self.doc(aid)
+		self.assertEqual((a.state, a.invoice), ("applied", out["invoice"]))
+		row = frappe.get_doc("Sales Invoice", out["invoice"]).payments[0]
+		self.assertEqual((row.mode_of_payment, row.reference_no), (self.mode, "AP0042"), "the bill keeps the approval code")
+
+	def test_a_refused_upload_is_declined_and_a_lost_one_is_unknown_never_declined(self):
+		with self.conf(PL), Vendor((200, {"ResponseCode": 1, "ResponseMessage": "INVALID SOURCE IMEI/DEVICE", "PlutusTransactionReferenceID": 0})):
+			r = self.start(5000)
+		self.assertEqual(self.doc(r["attempt"]["attempt_id"]).state, "declined")
+		with self.conf(PL), Vendor(TransportError):
+			r = self.start(5000)
+		a = self.doc(r["attempt"]["attempt_id"])
+		self.assertEqual(a.state, "unknown", "the upload may have reached the terminal: a supervisor decides")
+		with self.conf(PL), Vendor():
+			s = self.status(a.name)  # unknown is a supervisor's: the vendor is not asked
+			self.assertIn("resolve_supervisor", s["allowed_actions"])
+
+	def test_a_declined_card_and_a_late_approval_after_it_goes_to_review(self):
+		with self.conf(PL), Vendor((200, {"ResponseCode": 0, "ResponseMessage": "APPROVED", "PlutusTransactionReferenceID": 777}),
+				(200, {"ResponseCode": 2, "ResponseMessage": "TXN DECLINED"})):
+			r = self.start(4200)
+			aid = r["attempt"]["attempt_id"]
+			self.assertEqual(self.status(aid)["provider_status"], "failed")
+		self.assertEqual(self.doc(aid).state, "declined")
+		from daybox_adapter.api import cardterm
+		from daybox_adapter.terminals.base import APPROVED as OK, Result
+
+		doc = self.doc(aid)
+		cardterm.record(doc, Result(OK, "777", approval_code="LATE1"), "poll")
+		frappe.db.commit()
+		a = self.doc(aid)
+		self.assertEqual((a.state, frappe.parse_json(a.evidence)["review"]), ("unknown", "late_success"))
+
+	def test_cancel_is_only_a_request_and_the_status_still_decides(self):
+		from daybox_adapter.api import card_terminal_cancel
+
+		with self.conf(PL), Vendor((200, {"ResponseCode": 0, "ResponseMessage": "APPROVED", "PlutusTransactionReferenceID": 888}),
+				(200, {"ResponseCode": 0, "ResponseMessage": "APPROVED"}), (200, {"ResponseCode": 0, "ResponseMessage": "TXN VOIDED"})) as v:
+			r = self.start(3100)
+			aid = r["attempt"]["attempt_id"]
+			self.as_(C1)
+			c = card_terminal_cancel(attempt_id=aid)
+			self.assertTrue(c["requested"])
+			self.assertEqual(c["attempt"]["state"], "sent_to_device")
+			self.assertTrue(v.calls[1][1].endswith("/CancelTransaction"))
+			self.assertEqual(self.status(aid)["provider_status"], "expired")
+		self.assertEqual(self.doc(aid).state, "cancelled")
+
+	def test_n_genius_qr_order_poll_paid_and_sale(self):
+		lines = [line(ITEM, 2)]
+		self.as_(C1)
+		payable, _ = quote(lines, profile=P4A)
+		token = (200, {"access_token": "t", "expires_in": 300})
+		order = (201, {"reference": "ord-9", "_links": {"payment": {"href": "https://paypage.sandbox.ngenius-payments.com/?code=x"}}})
+		paid = (200, {"reference": "ord-9", "_embedded": {"payment": [{"state": "PURCHASED", "reference": "pay-1", "amount": {"value": payable},
+			"authResponse": {"authorizationCode": "NG77"}, "paymentMethod": {"name": "VISA", "pan": "411111******1111"}}]}})
+		started = (200, {"reference": "ord-9", "_embedded": {"payment": [{"state": "STARTED"}]}})
+		with self.conf(NG), Vendor(token, order, token, started, token, paid):
+			r = self.start(payable)
+			aid = r["attempt"]["attempt_id"]
+			self.assertEqual((r["qr"], r["vendor_ref"], r["connector"]), ("https://paypage.sandbox.ngenius-payments.com/?code=x", "ord-9", "ngenius_link"))
+			self.assertEqual(self.status(aid)["provider_status"], "pending")
+			s = self.status(aid)
+			self.assertEqual((s["provider_status"], s["attempt"]["approval_code"]), ("succeeded", "NG77"))
+			out = self.sell(lines, payable, r)
+		self.assertEqual(self.doc(aid).state, "applied")
+		self.assertEqual(frappe.get_doc("Sales Invoice", out["invoice"]).payments[0].reference_no, "NG77")
+
+	def test_n_genius_paid_a_different_amount_goes_to_review_not_onto_the_bill(self):
+		token = (200, {"access_token": "t", "expires_in": 300})
+		order = (201, {"reference": "ord-8", "_links": {"payment": {"href": "https://paypage.sandbox/x"}}})
+		wrong = (200, {"_embedded": {"payment": [{"state": "CAPTURED", "amount": {"value": 1}}]}})
+		with self.conf(NG), Vendor(token, order, token, wrong):
+			r = self.start(9900)
+			self.assertEqual(self.status(r["attempt"]["attempt_id"])["provider_status"], "unreachable")
+		a = self.doc(r["attempt"]["attempt_id"])
+		self.assertEqual((a.state, frappe.parse_json(a.evidence)["review"]), ("unknown", "amount_mismatch"),
+			"money moved for another amount: never approved, a supervisor decides")
+
+	def test_no_machine_configured_is_refused_before_any_attempt(self):
+		before = frappe.db.count(DT)
+		with conf_override(daybox_card_terminal=None), self.assertRaises(E.ChannelNotConfigured):
+			self.start(1000)
+		self.assertEqual(frappe.db.count(DT), before)
+
+
+def unittest_skip(msg):
+	import unittest
+
+	return unittest.SkipTest(msg)

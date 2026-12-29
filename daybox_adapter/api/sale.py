@@ -175,7 +175,8 @@ def _apply_tenders(doc, tenders, profile, opening_entry=None, actor=None, pay_la
 		if t.get("attempt_id"):
 			att = payment.claim_for_tender(t["attempt_id"], mode, amt, opening_entry, actor)
 			attempts.append(att.name)
-			ref = ref or att.approval_code
+			# a connected card names its attempt by our transaction number: the bill keeps the approval code instead
+			ref = (att.approval_code or ref) if att.name.startswith("crd-") else (ref or att.approval_code)
 		applied += amt
 		row = {"mode_of_payment": mode, "account": account, "type": mop.type, "amount": common.to_money(row_amount), "reference_no": ref}
 		from daybox_adapter.api import cardbatch

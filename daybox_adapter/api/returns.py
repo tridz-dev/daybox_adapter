@@ -14,7 +14,7 @@ import frappe
 from frappe.exceptions import UniqueValidationError
 from frappe.utils import add_days, cint, flt, getdate, nowdate
 
-from daybox_adapter.api import common, identity, limits
+from daybox_adapter.api import common, identity, limits, omni
 from daybox_adapter.api.errors import DayBoxError, fail
 from daybox_adapter.api.sale import may_read_invoice, _replay, map_native, receipt_dict, sale_result, totals_dict
 from daybox_adapter.api.shift import OE, _clear_unique_message, _is_request_id_collision, _lock_opening
@@ -26,7 +26,8 @@ SI = "Sales Invoice"
 
 
 def window_days() -> int:
-	return cint(frappe.conf.get("daybox_return_window_days") or 30)
+	"""The return window in days: the DayBox Return Policy's, else site config ``daybox_return_window_days``, else 30."""
+	return omni.policy().window_days
 
 
 def _payable_minor(doc) -> int:
@@ -46,8 +47,9 @@ def returned_refund_minor(original: str) -> int:
 	return common.to_minor(row[0][0])
 
 
-def original_tenders(orig) -> list:
-	"""Net-of-change amounts paid by mode, less what earlier returns already refunded to that mode."""
+def original_tenders(orig, profile=None) -> list:
+	"""Net-of-change amounts paid by mode, less what earlier returns already refunded to that mode. ``allow_refund`` is
+	the returning store's (``profile``, default the bill's own): the money leaves that store's drawer."""
 	change = flt(orig.change_amount)
 	paid, change_left = {}, change
 	rows = sorted(orig.payments, key=lambda r: (r.type != "Cash",))  # change comes out of cash first
@@ -63,7 +65,8 @@ def original_tenders(orig) -> list:
 		"select pm.mode_of_payment, sum(abs(pm.amount)) from `tabSales Invoice Payment` pm join `tabSales Invoice` p on p.name=pm.parent "
 		"where p.return_against=%s and p.docstatus=1 and p.is_return=1 group by pm.mode_of_payment", (orig.name,)):
 		refunded[r[0]] = common.to_minor(r[1])
-	profile_modes = {p.mode_of_payment: p for p in frappe.get_cached_doc("POS Profile", orig.pos_profile).get("payments")}
+	prof = profile or (frappe.get_cached_doc("POS Profile", orig.pos_profile) if orig.get("pos_profile") else None)
+	profile_modes = {p.mode_of_payment: p for p in prof.get("payments")} if prof is not None else {}
 	out = [{"mode_of_payment": m, "net_of_change_minor": v, "refunded_minor": refunded.get(m, 0),
 		"remaining_minor": max(0, v - refunded.get(m, 0)),
 		"allow_refund": bool(m in profile_modes and cint(profile_modes[m].allow_in_returns))} for m, v in paid.items()]
@@ -219,18 +222,34 @@ def guard_points_return_cancel(doc, method=None):
 POINTS_CANCEL_REASON = "points_bill_return"  # the reason a return of a points-paid bill cannot be cancelled at the till
 
 
-def not_returnable_reason(orig, is_sup):
-	if orig.docstatus != 1 or not orig.is_created_using_pos:
+def not_returnable_reason(orig, is_sup, store=None, terminal_id=None, mobile=None, rules=None):
+	"""Why ``orig`` cannot be returned at ``store`` (default: its own store), or None. The DayBox Return Policy decides the
+	scope, the channel (a till sale, or an online order with the customer's phone) and the window; ``window`` when every row
+	still open is past its window (a supervisor, ``is_sup``, may approve that), ``not_returnable`` when every open row is an
+	item flagged not returnable."""
+	store = store or omni.store_of(orig.get("pos_profile"))
+	if store is None:
 		return "not_a_pos_sale"
-	if orig.is_return:
-		return "is_a_return"
-	if orig.get("is_consolidated"):
-		return "consolidated"
-	if not is_sup and getdate(orig.posting_date) < getdate(add_days(nowdate(), -window_days())):
+	reason = omni.bill_reason(orig, store, terminal_id, mobile)
+	if reason:
+		return reason
+	rules = rules if rules is not None else omni.row_rules(orig)
+	done = returned_qty_by_row(orig.name)
+	open_rows = [r for r in orig.items if flt(r.qty) - flt(done.get(r.name, 0)) > 1e-9] or list(orig.items)
+	if all(rules[r.name]["not_returnable"] for r in open_rows):
+		return "not_returnable"
+	if not is_sup and all(rules[r.name]["late"] or rules[r.name]["not_returnable"] for r in open_rows):
 		return "window"
 	if loyalty_blocks_return(orig):
 		return "loyalty_points_redeemed"
 	return None
+
+
+def walk_in(orig, profile) -> bool:
+	"""Is the bill's customer a walk-in customer (the selling store's or the returning store's default)? A credit note
+	needs a named customer."""
+	own = frappe.db.get_value("POS Profile", orig.pos_profile, "customer") if orig.get("pos_profile") else None
+	return orig.customer in {c for c in (own, profile.customer) if c}
 
 
 def refund_policy(profile) -> dict:
@@ -254,16 +273,17 @@ def _get_original(invoice):
 	if not isinstance(invoice, str) or not frappe.db.exists(SI, invoice):
 		fail("ItemNotFound", "Invoice not found", invoice=invoice)
 	orig = frappe.get_doc(SI, invoice)
-	if orig.company != frappe.db.get_value("POS Profile", orig.pos_profile, "company"):
+	if orig.get("pos_profile") and orig.company != frappe.db.get_value("POS Profile", orig.pos_profile, "company"):
 		fail("ReturnNotAllowed", "Invoice company differs from its POS Profile", invoice=invoice)
 	return orig
 
 
-def build_return(orig, rows_req, refund_mode="original_tender"):
+def build_return(orig, rows_req, refund_mode="original_tender", store=None):
 	"""Unsaved return invoice for the requested rows (original row name -> qty), from the native mapper.
 
 	Rates, taxes, customer and the bill discount come from the original. A bill discount given as a fixed
-	amount is scaled to the returned share of the goods; a percentage scales by itself."""
+	amount is scaled to the returned share of the goods; a percentage scales by itself. With ``store`` the return is that
+	store's document (``omni.relocate``): its profile, series, cost centre and warehouse."""
 	from erpnext.accounts.doctype.sales_invoice.sales_invoice import make_sales_return
 
 	with common.elevated():
@@ -281,6 +301,8 @@ def build_return(orig, rows_req, refund_mode="original_tender"):
 	if not flt(orig.additional_discount_percentage) and flt(orig.discount_amount):
 		share = sum(abs(flt(i.rate) * flt(i.qty)) for i in keep) / (pre_total_orig or 1)
 		ret.discount_amount = -flt(orig.discount_amount) * share
+	if store is not None:
+		omni.relocate(ret, orig, store, stock_on_return=bool(cint(orig.update_stock)))
 	ret.calculate_taxes_and_totals()
 	return ret
 
@@ -424,20 +446,28 @@ def recent_sales(opening_entry: str | None = None, scope: str = "shift", term: s
 # ---- return_prepare ---------------------------------------------------------------------------
 
 
-def _row_figures(orig, row, returned):
+def _row_figures(orig, row, returned, rule=None, window_ok=True):
 	sold = flt(row.qty)
 	done = flt(returned.get(row.name, 0))
+	blocked = None
+	if rule and rule["not_returnable"]:
+		blocked = "not_returnable"
+	elif rule and rule["late"] and not window_ok:
+		blocked = "window"
 	net_total = flt(orig.net_total) or 1
 	tax_total = sum(flt(t.tax_amount_after_discount_amount) for t in orig.taxes)
 	line_net = flt(row.net_amount)
 	line_tax = tax_total * line_net / net_total
-	return {
+	out = {
 		"row": row.name, "line_ref": row.get("daybox_line_ref") or None, "item_code": row.item_code, "item_name": row.item_name,
 		"sold_qty": sold, "returned_qty": done,
-		"returnable_qty": max(0.0, sold - done), "uom": row.uom, "net_rate_minor": common.to_minor(row.net_rate),
+		"returnable_qty": 0.0 if blocked else max(0.0, sold - done), "uom": row.uom, "net_rate_minor": common.to_minor(row.net_rate),
 		"refundable_per_unit_minor": common.to_minor((line_net + line_tax) / sold) if sold else 0,
 		"line_net_minor": common.to_minor(line_net), "line_tax_minor": common.to_minor(line_tax),
 	}
+	if rule:  # API level 8: why a row cannot be returned, and its last day
+		out.update({"row_reason": blocked, "last_day": rule["last_day"], "window_days": rule["window_days"]})
+	return out
 
 
 def _line_ref_sale(rows) -> str | None:
@@ -499,41 +529,80 @@ def _check_return_rows(orig, rows, returned):
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @common.api
-def return_prepare(invoice: str, term: str | None = None, rows=None):
+def return_prepare(invoice: str, term: str | None = None, rows=None, opening_entry: str | None = None, terminal_id: str | None = None,
+	customer_mobile: str | None = None, window_override: bool = False):
 	"""What can be returned from ``invoice`` and under which refund policy. With ``rows`` (optional,
-	[{row, qty}]) it also quotes the exact refund the server will compute."""
+	[{row, qty}]) it also quotes the exact refund the server will compute.
+
+	The DayBox Return Policy decides whether this till (``opening_entry``/``terminal_id``, default the caller's open shift)
+	may take the return of a bill of any store or channel of its company (``origin`` says where and when it was bought,
+	``reason_not_returnable`` why not). A bill refused by the scope shows only where and when. ``customer_mobile``: the
+	phone the customer gave (required for an online order). ``window_override``: the rows past their window as a supervisor
+	would see them (``approvals_needed`` then lists ``window``)."""
 	is_sup = common.require_cashier()
 	common.require_sales_invoice_mode()
 	common.end_snapshot()
 	orig = _get_original(invoice)
-	if orig.owner != frappe.session.user and not is_sup:
-		fail("PermissionDenied", "The invoice belongs to another cashier")
-	profile = common.profile_for_user(orig.pos_profile)
-	reason = not_returnable_reason(orig, is_sup)
+	store, oe = omni.returning_store(opening_entry, None, orig)
+	terminal_id = terminal_id or (oe.get("daybox_terminal_id") if oe is not None else None)
+	profile = frappe.get_cached_doc("POS Profile", store.pos_profile)
+	rules = omni.row_rules(orig)
+	window_ok = is_sup or bool(window_override)
+	reason = not_returnable_reason(orig, window_ok, store, terminal_id, customer_mobile, rules)
+	if reason in ("other_company", "not_a_pos_sale", "is_a_return", "phone_required", "phone_mismatch") or reason in omni.SCOPE_REASON.values():
+		out = {"meta": common.meta(), "invoice": orig.name, "returnable": False, "reason_not_returnable": reason, "rows": [],
+			"original_tenders": [], "refund_policy": refund_policy(profile)}
+		if reason != "other_company":
+			out["origin"] = omni.origin(orig, store, terminal_id, full=False)
+		return out
 	returned = returned_qty_by_row(orig.name)
-	items = [_row_figures(orig, r, returned) for r in orig.items]
+	items = [_row_figures(orig, r, returned, rules[r.name], window_ok) for r in orig.items]
 	payable = _payable_minor(orig)
 	refunded = returned_refund_minor(orig.name)
-	tenders = original_tenders(orig)
-	if not reason and all(r["returnable_qty"] <= 0 for r in items):
+	tenders = original_tenders(orig, profile)
+	if not reason and all(r["sold_qty"] - r["returned_qty"] <= 1e-9 for r in items):
 		reason = "fully_returned"
+	org = omni.origin(orig, store, terminal_id)
+	approvals = omni.approvals_needed(frappe.session.user, org["tier"])
+	if not is_sup and window_override and any(rules[r.name]["late"] for r in orig.items):
+		approvals.append("window")
 	out = {
 		"meta": common.meta(), "invoice": orig.name, "returnable": reason is None, "reason_not_returnable": reason,
 		"rows": items, "original_tenders": tenders, "refund_policy": refund_policy(profile),
 		"payable_minor": payable, "refunded_minor": refunded, "remaining_refund_minor": max(0, payable - refunded),
-		"customer": orig.customer, "loyalty_points_to_reverse": 0, "blocked_by_invoices": loyalty_blocks_return(orig),
+		"customer": orig.customer, "loyalty_points_to_reverse": org["loyalty_points_earned"], "blocked_by_invoices": loyalty_blocks_return(orig),
+		"origin": org, "approvals_needed": approvals, "refund_modes_allowed": _modes_for(orig, profile),
 	}
-	pts = frappe.db.sql("select coalesce(sum(loyalty_points),0) from `tabLoyalty Point Entry` where invoice=%s and loyalty_points>0 and docstatus<2", (orig.name,))
-	out["loyalty_points_to_reverse"] = cint(pts[0][0])
 	pp = points_paid(orig)
 	if pp:  # the till says: "Points redeemed on this bill: N (Rs X) are returned to the customer by ERPNext"
 		out["points_redeemed"] = {"points": pp["points"], "amount_minor": pp["amount_minor"], "returned": pp["returned"]}
 	if rows and reason is None:
 		want = _check_return_rows(orig, common.parse(rows), returned)
-		ret = build_return(orig, want)
+		_check_rows_allowed(want, rules, window_ok)
+		ret = build_return(orig, want, store=store)
 		refund_minor, _ = settle_last_return(orig, ret, want, returned)
 		out["quote"] = {"refund_minor": refund_minor, "totals": totals_dict(ret), **_split(orig, refund_minor)}
 	return out
+
+
+def _modes_for(orig, profile) -> list:
+	"""The refund modes this till may offer for the bill (API level 8): an online order is refunded as a credit note (and a
+	till tender with a supervisor when the policy allows it); a till bill as before."""
+	if omni.channel_of(orig) == "online":
+		return ["credit_note", "other_tender"] if omni.policy().online_tender else ["credit_note"]
+	return ["original_tender", "other_tender", "credit_note"]
+
+
+def _check_rows_allowed(want, rules, window_ok) -> list:
+	"""Refuse a row of an item that is not returnable; return the rows past their window (``window_ok``: a supervisor
+	approved, so none are refused)."""
+	late = []
+	for name in want:
+		if rules[name]["not_returnable"]:
+			fail("ReturnNotAllowed", "This item cannot be returned", reason="not_returnable", row=name)
+		if rules[name]["late"]:
+			late.append(name)
+	return late
 
 
 # ---- submit_return ----------------------------------------------------------------------------
@@ -543,7 +612,10 @@ def return_prepare(invoice: str, term: str | None = None, rows=None):
 @common.api
 def submit_return(request_id: str, payload_hash: str, terminal_id: str, opening_entry: str, return_against: str, rows=None,
 	refunds=None, expected_refund_minor: int | None = None, reason_code: str | None = None, remarks: str | None = None,
-	supervisor_token: str | None = None, refund_mode: str = "original_tender"):
+	supervisor_token: str | None = None, refund_mode: str = "original_tender", customer_mobile: str | None = None):
+	"""A return against ``return_against`` taken in the shift ``opening_entry``: from any store or channel of the company the
+	DayBox Return Policy accepts (API level 8; ``customer_mobile`` is the phone the customer gave, required for an online
+	order). The credit note is this store's document and the stock comes back into this store's warehouse."""
 	is_sup = common.require_cashier()
 	common.require_sales_invoice_mode()
 	request_id = common.check_request_id(request_id)
@@ -600,33 +672,50 @@ def submit_return(request_id: str, payload_hash: str, terminal_id: str, opening_
 		frappe.db.sql("select name from `tabSales Invoice` where name=%s for update", (return_against,))
 		attempts = _lock_refund_attempts(refunds)
 		orig = _get_original(return_against)
-		if orig.pos_profile != oe.pos_profile:
-			fail("ReturnNotAllowed", "Returns are taken on the profile that made the sale", reason="other_profile",
-				invoice_profile=orig.pos_profile)
-		reason = not_returnable_reason(orig, bool(approver))
+		store = omni.store_of(oe.pos_profile)
+		rules = omni.row_rules(orig)
+		reason = not_returnable_reason(orig, bool(approver), store, terminal_id, customer_mobile, rules)
 		if reason == "window" and (supervisor_token or not (identity.role_approval_compat() and not is_sup)):
 			approver = appr.need("This invoice is outside the return window", approval_for="window", invoice=orig.name)
-			reason = not_returnable_reason(orig, True)
+			reason = not_returnable_reason(orig, True, store, terminal_id, customer_mobile, rules)
 		if reason:
-			fail("ReturnNotAllowed", f"This invoice cannot be returned ({reason})", reason=reason, invoice=orig.name)
+			extra = {} if reason == "other_company" else {"origin": omni.origin(orig, store, terminal_id, full=False)}
+			fail("ReturnNotAllowed", f"This invoice cannot be returned ({reason})", reason=reason, invoice=orig.name, **extra)
 		# Authorised, locked and returnable: from here on the request is remembered (review D11). A refusal below rolls back
 		# and then records the attempt on its own; a success records it inside the return's own transaction (no commit of
 		# its own: that would release the shift and invoice locks and commit a caller's pending work).
 		try:
 			return _submit_return_body(request_id, server_hash, terminal_id, return_against, rows, refunds, expected, reason_code, remarks,
-				refund_mode, is_sup, oe, approver, actor, profile, orig, attempts, appr)
+				refund_mode, is_sup, oe, approver, actor, profile, orig, attempts, appr, store, rules)
 		except Exception:  # noqa: BLE001  a refusal of any kind after the authorisation is remembered (review R4-8)
 			_record_attempt_after_refusal(request_id, return_against, rows)
 			raise
 
 
 def _submit_return_body(request_id, server_hash, terminal_id, return_against, rows, refunds, expected, reason_code, remarks,
-	refund_mode, is_sup, oe, approver, actor, profile, orig, attempts, appr):
+	refund_mode, is_sup, oe, approver, actor, profile, orig, attempts, appr, store, rules):
 	_check_reason(reason_code, remarks)
 	returned = returned_qty_by_row(orig.name)
 	want = _check_return_rows(orig, rows, returned)
+	late = _check_rows_allowed(want, rules, True)
+	if late and not approver:  # a row past its own (item or item group) window: a supervisor approves it
+		approver = appr.need("An item is outside its return window", approval_for="window", invoice=orig.name, rows=late)
+	tier = omni.tier_of(orig, store, terminal_id)
+	for need in omni.approvals_needed(actor, tier):
+		if not approver:
+			approver = appr.need("The return policy needs a supervisor for this return", approval_for=need, tier=tier)
+	online = omni.channel_of(orig) == "online"
+	if online and refund_mode != "credit_note" and (not omni.policy().online_tender or refund_mode == "original_tender"):
+		fail("RefundTenderInvalid", "An online order is refunded as a credit note", reason="online_credit_note_only",
+			refund_modes=_modes_for(orig, profile))
+	# an online order not paid yet (cash on delivery, pay later): the credit note settles its own balance, never money out
+	settles_original = online and common.to_minor(orig.outstanding_amount) > 0
+	if settles_original and refund_mode != "credit_note":
+		fail("RefundTenderInvalid", "An unpaid online order is settled by a credit note against its balance", reason="online_unpaid",
+			outstanding_minor=common.to_minor(orig.outstanding_amount))
+	via_dn = omni.stock_rows_via_dn(orig, want) if not cint(orig.update_stock) else {}
 	_lock_bins_for(want, orig, profile)
-	ret = build_return(orig, want, refund_mode)
+	ret = build_return(orig, want, refund_mode, store=store)
 	refund_minor, slack = settle_last_return(orig, ret, want, returned)
 	split = _split(orig, refund_minor)
 	payable = _payable_minor(orig)
@@ -647,8 +736,12 @@ def _submit_return_body(request_id, server_hash, terminal_id, return_against, ro
 		"daybox_cashier": oe.user,
 		"daybox_return_reason": reason_code, "daybox_refund_mode": refund_mode, "remarks": remarks,
 		"pos_profile": oe.pos_profile, "is_created_using_pos": 1, "posting_date": nowdate(), "set_posting_time": 0,
-		"update_stock": 1,
+		"update_stock": 1 if cint(orig.update_stock) else 0,  # an invoice delivered by a Delivery Note returns its stock by a DN return
 	})
+	if omni._has_col(SI, "daybox_return_scope"):
+		ret.daybox_return_scope = tier
+	if settles_original:  # ERPNext's own flag: the credit goes against the original's outstanding, not onto the return
+		ret.update_outstanding_for_self = 0
 	if approver:
 		ret.daybox_approved_by = approver
 	common.clear_native_loyalty(ret)  # under the native provider ERPNext's own return hook gives the redeemed points back
@@ -678,6 +771,7 @@ def _submit_return_body(request_id, server_hash, terminal_id, return_against, ro
 	except frappe.ValidationError as e:
 		_map_return_native(e)
 	_check_return_total(ret, refund_minor, refund_mode, "post_submit", rows_sig, cn_minor)
+	dn_returns = omni.make_dn_returns(orig, want, via_dn, store, actor) if via_dn else []
 	reconciled_by = _reconcile_points_share(ret, orig, pts_minor) if reconcile else None
 	if reconciled_by:
 		ret.reload()
@@ -689,8 +783,13 @@ def _submit_return_body(request_id, server_hash, terminal_id, return_against, ro
 		request_id=request_id, approver=approver, amount_minor=refund_minor,
 		details={"invoice": ret.name, "original": return_against, "reason_code": reason_code, "refund_mode": refund_mode,
 			"credit_note_minor": cn_minor - (pts_minor if reconciled_by else 0), "same_cashier": orig.owner == actor,
+				"tier": tier, "sold_at": orig.get("pos_profile") or None, "sold_on_till": orig.get("daybox_terminal_id") or None,
+				"channel": "online" if online else "pos", "returned_at": oe.pos_profile, "warehouse": profile.warehouse,
+				"stock_returns": dn_returns, "late_rows_approved": late,
 			"points_minor": pts_minor, "points_restored": split["points"], "points_share_reconciled_by": reconciled_by})
 	result = _return_result(ret, False)
+	if dn_returns:
+		result["stock_returns"] = dn_returns
 	if reconciled_by and result.get("loyalty") is not None:
 		result["loyalty"]["points_share_reconciled_by"] = reconciled_by  # the share is settled, not left as credit
 	frappe.db.commit()
@@ -786,7 +885,7 @@ def _apply_refunds(ret, orig, refunds, refund_mode, refund_minor, profile, appr,
 	if refund_mode == "credit_note":
 		if refunds:
 			fail("RefundTenderInvalid", "A credit note return has no refund tenders", reason="credit_note_refunds")
-		if orig.customer == profile.customer:
+		if walk_in(orig, profile):
 			fail("ReturnNotAllowed", "A credit note needs a named customer, not the walk-in customer", reason="credit_note_customer")
 		ret.set("payments", [])
 		ret.paid_amount = 0
@@ -799,14 +898,14 @@ def _apply_refunds(ret, orig, refunds, refund_mode, refund_minor, profile, appr,
 	pay_rows = [r for r in refunds if r.get("mode_of_payment") != CREDIT_NOTE_MODE]
 	if len(cn_rows) > 1:
 		fail("RefundTenderInvalid", "At most one credit note row", reason="credit_note_rows")
-	if cn_rows and (orig.customer == profile.customer):
+	if cn_rows and walk_in(orig, profile):
 		fail("ReturnNotAllowed", "A credit note needs a named customer, not the walk-in customer", reason="credit_note_customer")
 	for r in cn_rows:
 		if r.get("attempt_id") or r.get("reference_no"):
 			fail("RefundTenderInvalid", "A credit note row carries no reference or attempt", reason="credit_note_row")
 	if refund_mode == "other_tender":
 		appr.need("Refunding to another tender needs a supervisor", approval_for="other_tender")
-	originals = {t["mode_of_payment"]: t for t in original_tenders(orig)}
+	originals = {t["mode_of_payment"]: t for t in original_tenders(orig, profile)}
 	profile_modes = {p.mode_of_payment: p for p in profile.get("payments")}
 	seen = set()
 	for r in pay_rows:
@@ -855,7 +954,12 @@ def _return_result(ret, replayed):
 		"receipt": base["receipt"], "refund_mode": ret.get("daybox_refund_mode") or "original_tender",
 		"reason_code": ret.get("daybox_return_reason"),
 	}
-	if out["refund_mode"] == "credit_note":
+	if out["refund_mode"] == "credit_note" and ret.get("return_against") and not cint(ret.get("update_outstanding_for_self", 1)):
+		# an unpaid online order's return: the credit reduced what the order still owes; no balance is left to spend
+		out["credit_note"] = {"invoice": ret.name, "balance_minor": 0, "applied_to": ret.return_against,
+			"applied_minor": abs(common.to_minor(ret.grand_total if not flt(ret.rounded_total) else ret.rounded_total))}
+		out["refunded_minor"] = 0
+	elif out["refund_mode"] == "credit_note":
 		out["credit_note"] = {"invoice": ret.name, "balance_minor": -common.to_minor(ret.outstanding_amount)}
 		out["refunded_minor"] = 0
 	elif common.to_minor(ret.outstanding_amount) < 0:  # a mixed refund: cash (or another mode) paid out, the rest left as a credit note
@@ -1080,7 +1184,7 @@ def exchange_submit(request_id: str, payload_hash: str, terminal_id: str, openin
 		new_customer = sp.get("customer") or (cart.get("customer") if isinstance(cart, dict) else None)
 		if not new_customer and isinstance(orig_name, str) and frappe.db.exists(SI, orig_name):
 			c = frappe.db.get_value(SI, orig_name, ["customer", "pos_profile"], as_dict=True)
-			prof = frappe.db.get_value("POS Profile", c.pos_profile, "customer")
+			prof = frappe.db.get_value("POS Profile", c.pos_profile, "customer") if c.pos_profile else None
 			new_customer = c.customer if c.customer != prof else None
 		ok = False
 		with _exchange_txn():
@@ -1088,7 +1192,8 @@ def exchange_submit(request_id: str, payload_hash: str, terminal_id: str, openin
 				request_id=rid_r, payload_hash=server_hash, terminal_id=terminal_id, opening_entry=opening_entry,
 				return_against=orig_name, rows=rp.get("rows"), refunds=rp.get("refunds"),
 				expected_refund_minor=rp.get("expected_refund_minor"), reason_code=rp.get("reason_code"), remarks=rp.get("remarks"),
-				supervisor_token=rp.get("supervisor_token"), refund_mode=rp.get("refund_mode") or "original_tender")
+				supervisor_token=rp.get("supervisor_token"), refund_mode=rp.get("refund_mode") or "original_tender",
+				customer_mobile=rp.get("customer_mobile"))
 			tenders = common.parse(sp.get("tenders")) or []
 			tenders = [dict(t, credit_note=ret_res["invoice"]) if isinstance(t, dict) and t.get("credit_note") == "@return" else t
 				for t in tenders] if isinstance(tenders, list) else tenders

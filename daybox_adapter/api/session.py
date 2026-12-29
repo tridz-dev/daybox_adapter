@@ -494,6 +494,8 @@ def bootstrap(terminal_id: str | None = None, pos_profile: str | None = None):
 				"posts_journal": bool(frappe.conf.get("daybox_cash_movement_accounts") or frappe.conf.get("daybox_cash_movement_account"))},
 			"shift_checklist": shift_checklist(),
 			"upi": _upi_settings(),
+			# connected card terminal or pay-by-QR for Card (docs/CARD_TERMINALS.md); off: the cashier keys the slip's approval code
+			"card_terminal": _card_terminal_settings(profile.name),
 			# the second screen turned to the customer (bill, UPI QR); a tenant without one turns it off
 			"customer_display": bool(cint(frappe.conf.get("daybox_customer_display", 1))),
 			# what that screen shows of the customer: none | first_name | masked_phone (never a full number); a terminal's
@@ -531,6 +533,12 @@ def _appearance():
 		out["accent_default"] = accent
 	out["appearance_locked"] = bool(cint(frappe.conf.get("daybox_appearance_locked", 0))) and bool(out)
 	return out
+
+
+def _card_terminal_settings(profile_name):
+	from daybox_adapter.api import cardterm
+
+	return cardterm.settings(profile_name)
 
 
 def _upi_settings():

@@ -219,7 +219,7 @@ They can share one site.
 
 - One currency per till. Screens are in English.
 - Online only: if the till cannot reach ERPNext, it cannot take payments or close a shift.
-- Card terminals are not connected yet: you key the amount on the terminal and type the approval code.
+- Card machines work two ways. By default you key the amount on the card machine and type the approval code. With a connected machine (Pine Labs in India, N-Genius pay-by-QR in the UAE, or an add-on for another provider) DayBox sends the amount itself and records the answer: see [Card machines and pay-by-QR](CARD_TERMINALS.md).
 - Returns start from the original bill.
 
 ---
