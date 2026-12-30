@@ -200,6 +200,45 @@ The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox
 
 ---
 
+## Pick a sell screen
+
+> [!NOTE]
+> New in the next beta. Builds up to 0.9.0 have Classic only.
+
+<p align="center"><img src="images/sell-screens.gif" alt="The till selling on each sell screen in turn. Classic, for a keyboard counter: scan or F2 to search, F10 and cash, change shown. Express, for an express checkout lane: scan first, the last item stays large, the numpad sets the quantity, pay in one tap. Board, for a supermarket touch lane: tap a category, type 5 times then tap the item, loose items without a barcode, the same payment screen." width="100%"></p>
+
+<p align="center"><img src="images/g-sell-screens.png" alt="One till, three sell screens; same bill, same payments, same ERPNext invoice. Classic, the default: search, bill and a big total, every action on a key; best for keyboard counters, pharmacies and small shops; any window size. Express: scan first, the last item stays large, a numpad and eight touch keys beside the bill; best for express checkout lanes and barcoded baskets, touch or keyboard; needs a window about 650 px tall. Board: categories, item buttons, operations, numpad and Pay all on one screen; best for supermarket lanes, bakery and loose items, touch screens; needs 1280 by 720 or larger. A window too small for Express or Board shows Classic." width="100%"></p>
+
+Everything you learned above works the same on all three: <kbd>F2</kbd> search, <kbd>F10</kbd> pay, the same payment
+screen and the same Sales Invoice in ERPNext. Only the sell screen changes.
+
+**Which one?**
+
+- **Express checkout lanes** (a few barcoded items, a queue to keep moving): **Express**. The scanner does the work, the
+  last item scanned stays large so the customer can check it, and quantity, discount, hold and void are one tap away.
+- **Full supermarket lanes on a touch screen**, with bakery, fruit or other items without a barcode: **Board**. Tap a
+  category, then the item. Type a quantity on the numpad first (`5` then **×**) to add several.
+- **A keyboard counter** (pharmacy, hardware, a small shop): stay on **Classic**.
+
+<p align="center"><img src="images/b-sell-express.png" alt="Express sell screen: scan box, the last item scanned shown large, the bill, the total, eight touch keys, a numpad and Pay" width="100%"></p>
+
+<p align="center"><img src="images/b-sell-board.png" alt="Board sell screen: scan box and bill on the left, category buttons and a page of item buttons in the middle, operation keys, numpad, Add customer and Pay at the bottom" width="100%"></p>
+
+**Set it per till** in **Menu → Settings → Sell screen**. It is saved on that till only.
+
+**Set it for the whole site** from the bench, then `bench restart`:
+
+```bash
+bench --site <your-site> set-config daybox_sell_layout_default express   # classic, express or board
+bench --site <your-site> set-config daybox_sell_layout_locked 1          # optional: tills cannot change it
+```
+
+A locked site setting wins over each till's own choice, and the till's Settings row then says *Set by POS Profile*.
+Board takes its category buttons from the item groups on the POS Profile, and follows the profile's settings to hide
+images and items out of stock. Weighed items cannot take a typed quantity; scan or key their weight instead.
+
+---
+
 ## Keyboard cheat sheet
 
 <p align="center"><img src="images/g-keys.png" alt="Keyboard cheat sheet. Selling: F10 pay, F7 or F8 line or bill discount, F4 add a customer, Esc back or cancel. Bills: Ctrl+H hold the bill, F6 recall held bills, Ctrl+B find a bill, then Ctrl+U to return it. Till: Ctrl+K find any command, Ctrl+M menu (? lists keys), Ctrl+L lock the till." width="100%"></p>
