@@ -268,6 +268,23 @@ class TestUpi(Cross):
 			self.assertNotIn("accent_default", s)
 			self.assertIs(s["appearance_locked"], False)
 
+	def test_bootstrap_sell_layout_default_and_lock(self):
+		from daybox_adapter.api import bootstrap
+
+		self.as_(C1)
+		with conf_override(**self.CONF):
+			s = bootstrap(pos_profile=P4A)["settings"]
+			self.assertNotIn("sell_layout_default", s)
+			self.assertIs(s["sell_layout_locked"], False)
+		with conf_override(**{**self.CONF, "daybox_sell_layout_default": "Board", "daybox_sell_layout_locked": 1}):
+			s = bootstrap(pos_profile=P4A)["settings"]
+			self.assertEqual((s["sell_layout_default"], s["sell_layout_locked"]), ("board", True))
+		# an unknown layout is dropped, and a lock with nothing to enforce is no lock
+		with conf_override(**{**self.CONF, "daybox_sell_layout_default": "grid", "daybox_sell_layout_locked": 1}):
+			s = bootstrap(pos_profile=P4A)["settings"]
+			self.assertNotIn("sell_layout_default", s)
+			self.assertIs(s["sell_layout_locked"], False)
+
 	def test_not_configured_and_bad_input_are_refused(self):
 		with conf_override(**{**self.CONF, "daybox_upi_vpa": None}):
 			with self.assertRaises(E.ChannelNotConfigured):

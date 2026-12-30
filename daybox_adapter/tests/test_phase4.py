@@ -364,9 +364,9 @@ class TestReturnAttempt(Base4):
 
 		# one version source; the till compares the API level and the capabilities (absent on 0.1.0: level 1)
 		self.assertEqual((ok["adapter_version"], hooks.app_version), (daybox_adapter.__version__, daybox_adapter.__version__))
-		self.assertEqual((ok["api_level"], ok["min_client_api_level"], ok["capabilities"]), (8, 1, ["return_line_ref", "card_approval_code", "payment_resolve", "supervisor_list", "close_not_counted", "card_batch_per_mode", "card_batch_settled", "omni_returns"]))
+		self.assertEqual((ok["api_level"], ok["min_client_api_level"], ok["capabilities"]), (10, 1, ["return_line_ref", "card_approval_code", "payment_resolve", "supervisor_list", "close_not_counted", "card_batch_per_mode", "card_batch_settled", "omni_returns", "card_terminal", "desk_handoff"]))
 		b = bootstrap(pos_profile=P4A)
-		self.assertEqual((b["api_level"], b["min_client_api_level"], b["capabilities"]), (8, 1, ["return_line_ref", "card_approval_code", "payment_resolve", "supervisor_list", "close_not_counted", "card_batch_per_mode", "card_batch_settled", "omni_returns"]))
+		self.assertEqual((b["api_level"], b["min_client_api_level"], b["capabilities"]), (10, 1, ["return_line_ref", "card_approval_code", "payment_resolve", "supervisor_list", "close_not_counted", "card_batch_per_mode", "card_batch_settled", "omni_returns", "card_terminal", "desk_handoff"]))
 		self.assertNotIn("Sales Invoice Item.daybox_line_ref", gate["missing_custom_fields"])
 		frappe.set_user("Administrator")
 		with self.no_table():

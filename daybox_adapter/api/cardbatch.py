@@ -239,6 +239,28 @@ def no_code_approval(doc, appr, profile):
 		card_no_code_minor=amount)
 
 
+def refuse_manual_while_unresolved(doc, actor, terminal_id, pos_profile, opening_entry, request_id, attempts_claimed=()):
+	"""CT-07: refuse a manual card tender (no ``attempt_id``) while a connected-terminal attempt of this shift and till is
+	unresolved. Allowed again once the attempt is approved, declined, cancelled or resolved by a supervisor. The refusal is
+	audited (and committed, so it survives the rollback)."""
+	from daybox_adapter.api import identity
+	from daybox_adapter.api.errors import fail
+	from daybox_adapter.terminals import guard
+
+	manual = [t for t in doc.flags.daybox_manual_tenders or [] if is_card(t["mode_of_payment"])]
+	if not manual:
+		return
+	rows = frappe.get_all("DayBox Payment Attempt", filters={"opening_entry": opening_entry, "state": ["in", list(guard.UNRESOLVED)],
+		"name": ["like", "crd-%"]}, fields=["name", "state", "invoice", "evidence"])
+	hits = guard.blocking(rows, terminal_id=terminal_id, claimed_by_this_sale=attempts_claimed)
+	if not hits:
+		return
+	identity.audit("payment.manual_blocked", user=actor, terminal_id=terminal_id, pos_profile=pos_profile, opening_entry=opening_entry,
+		request_id=request_id, amount_minor=sum(m["amount_minor"] for m in manual), details={"attempts": hits, "reason": guard.REASON},
+		commit=True)
+	fail("ValidationFailed", guard.MESSAGE, reason=guard.REASON, attempts=hits)
+
+
 def audit_manual(doc, actor, terminal_id, pos_profile, opening_entry, request_id):
 	from daybox_adapter.api import identity
 

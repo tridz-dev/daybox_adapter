@@ -21,6 +21,7 @@ import frappe
 from frappe.utils import now_datetime
 
 from daybox_adapter import terminals
+from daybox_adapter.terminals import guard
 from daybox_adapter.api import common, identity
 from daybox_adapter.api.errors import fail
 from daybox_adapter.api.payment import DT, attempt_dict
@@ -297,6 +298,90 @@ def card_terminal_cancel(attempt_id: str):
 			details={"attempt": doc.name, "message": (message or "")[:140]})
 		frappe.db.commit()
 	return {"meta": common.meta(), "attempt": attempt_dict(doc), "requested": requested, "message": message}
+
+
+# ---- provider post-back and the terminal's batch total (connector contract v2) -----------------------------------------------
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@common.api
+def card_terminal_webhook(connector: str, profile: str | None = None):
+	"""Provider-facing post-back (``?connector=pinelabs_cloud&profile=<POS Profile>``). The connector checks the signature
+	(``parse_webhook``); a bad one is a 401 AuthFailed and nothing is stored. The packet is a hint: the open attempt it names is
+	confirmed with the provider's own ``status`` before it is recorded, so a replay, a duplicate or a forged-but-signed packet
+	cannot settle anything the provider does not say. Acks ``{"ok", "duplicate"?, "orphan"?, "ignored"?}`` (200 for an unknown
+	reference too, so the provider stops retrying)."""
+	raw = frappe.request.get_data() if getattr(frappe.local, "request", None) else b""
+	headers = dict(frappe.request.headers) if getattr(frappe.local, "request", None) else {}
+	return handle_webhook(connector, profile, raw, headers)
+
+
+def handle_webhook(connector: str, profile: str | None, raw: bytes, headers: dict) -> dict:
+	try:
+		conn = terminals.connector_for(_site_conf(), profile)
+	except ConnectorError:
+		conn = None
+	if not conn or conn.name != connector or not conn.has_webhook:
+		fail("AuthFailed", "Invalid webhook")  # the same answer for every cause: nothing to learn about the site's setup
+	try:
+		event = conn.parse_webhook(headers, raw)
+	except ConnectorError:
+		fail("AuthFailed", "Invalid webhook signature")
+	if event is None:
+		return {"ok": True, "ignored": True}
+	name = _attempt_for_vendor_ref(conn.name, event.terminal_ref)
+	if not name:
+		return {"ok": True, "orphan": True}
+	with common.request_lock(f"card-webhook-{name}"):
+		doc = frappe.get_doc(DT, name)
+		if doc.state not in OPEN:
+			return {"ok": True, "duplicate": True, "state": doc.state}
+		status = refresh(doc)  # the provider's own answer decides; an unreachable one is left to the poll
+		doc.reload()
+		identity.audit("payment.card_webhook", user=doc.owner, opening_entry=doc.opening_entry, details={"attempt": name,
+			"connector": conn.name, "hint": event.result.state, "status": status, "state": doc.state})
+		frappe.db.commit()
+		return {"ok": True, "duplicate": False, "state": doc.state}
+
+
+def _attempt_for_vendor_ref(provider: str, ref: str):
+	"""The attempt of ``provider`` whose vendor reference is ``ref``, in any state (the evidence holds it): a replayed post-back
+	for a finished attempt is a duplicate, not an orphan. An open one wins when several carry the reference."""
+	import re
+
+	if not re.fullmatch(r"[\w.-]{1,64}", str(ref or "")):  # also keeps LIKE wildcards out of the pattern
+		return None
+	rows = frappe.get_all(DT, filters={"attempt_id": ["like", PREFIX + "%"], "evidence": ["like", f"%{ref}%"]},
+		fields=["name", "state", "evidence"], limit=20)
+	return guard.match_vendor_ref(rows, provider, ref, OPEN)
+
+
+@frappe.whitelist(allow_guest=True, methods=["POST"])
+@common.api
+def card_terminal_batch_total(opening_entry: str | None = None, batch_ref: str | None = None):
+	"""The connected terminal's batch total for the shift's POS Profile (connector ``batch_total``), for the card count at shift
+	close: ``{"available": true, "count", "amount_minor", "currency", "batch_ref", "closed"}``. ``{"available": false, "reason"}``
+	when the connector has none or the provider cannot say right now: the cashier keys the settlement slip as before. A lost
+	answer is never a total of zero."""
+	common.require_cashier()
+	oe = common.open_shift_for_caller(opening_entry)
+	if not oe:
+		fail("ShiftNotOpen", "No open shift", opening_entry=opening_entry)
+	pos_profile = frappe.db.get_value("POS Opening Entry", oe, "pos_profile")
+	profile = common.profile_for_user(pos_profile)
+	conn = connector_for_profile(profile.name)
+	if not conn:
+		return {"available": False, "reason": "no_terminal"}
+	if not conn.has_batch_total:
+		return {"available": False, "reason": "not_supported", "connector": conn.name}
+	currency = frappe.get_cached_value("Company", profile.company, "default_currency")
+	try:
+		b = conn.batch_total(currency, (batch_ref or None) and str(batch_ref)[:40])
+	except ConnectorError as e:
+		return {"available": False, "reason": "refused", "message": str(e)[:200], "connector": conn.name}
+	except Exception as e:  # noqa: BLE001  TransportError or a connector bug: unavailable, never zero
+		return {"available": False, "reason": "unreachable", "message": type(e).__name__, "connector": conn.name}
+	return {"available": True, "connector": conn.name, "count": b.count, "amount_minor": b.amount_minor, "currency": b.currency,
+		"batch_ref": b.batch_ref, "closed": b.closed}
 
 
 # ---- refunds of a connected card payment (a return) -------------------------------------------------------------------

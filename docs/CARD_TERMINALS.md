@@ -120,6 +120,9 @@ The conformance suite (`daybox_adapter/terminals/conformance.py`) checks the rul
 refused, secrets never appear, a lost start or status is never "declined", an approval keeps only the last four card digits,
 a cancel never decides the payment, and a lost refund is never "declined".
 
+Building a connector for another provider: `CARD_TERMINAL_SDK.md` (contract versions, the money rules, the conformance kit and a
+copy-and-edit template).
+
 ## What happens during a payment
 
 ```
@@ -178,7 +181,9 @@ Done, in both halves:
 
 Next:
 
-1. Pine Labs post-back URL (guide section 8) as a faster alternative to polling.
-2. Shift close: the Pine Labs batch total as the card count.
+1. Pine Labs post-back URL (guide section 8): the adapter side is built (`card_terminal_webhook`, signed, confirmed with a status
+   read) and the connector shape is UNVERIFIED until a UAT run (see `CARD_TERMINAL_SDK.md`).
+2. Shift close: the Pine Labs batch total as the card count: `card_terminal_batch_total` and the connector call are built
+   (UNVERIFIED call shape); the till does not ask for it yet.
 3. A first live run per provider with its test keys (Stripe's simulated reader and Xendit's payment simulation need no
    hardware), then the provider's certification where it has one (Pine Labs UAT sign-off).

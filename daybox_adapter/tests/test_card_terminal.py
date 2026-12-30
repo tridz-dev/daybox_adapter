@@ -85,6 +85,10 @@ class TestCardTerminal(Cross):
 		if not cls.mode:
 			raise unittest_skip("the test profile has no card Mode of Payment")
 
+	def setUp(self):
+		# CT-07 reads every unresolved attempt of the shift: one test's deliberately unknown attempt must not block the next test's manual tender
+		release_card_attempts()
+
 	@classmethod
 	def tearDownClass(cls):
 		release_card_attempts()
@@ -246,6 +250,52 @@ class TestCardTerminal(Cross):
 			self.start(1000)
 		self.assertEqual(frappe.db.count(DT), before)
 
+
+	def test_a_signed_pine_labs_post_back_confirms_the_open_attempt_once(self):
+		import hashlib
+		import hmac
+		import json
+
+		from daybox_adapter.api import cardterm
+
+		cfg = {**PL, "postback_secret": "pb"}
+		packet = json.dumps(APPROVED).encode()
+		sig = {"X-Pinelabs-Signature": hmac.new(b"pb", packet, hashlib.sha256).hexdigest()}
+		with self.conf(cfg), Vendor((200, {"ResponseCode": 0, "ResponseMessage": "APPROVED", "PlutusTransactionReferenceID": 501}),
+				(200, APPROVED)):
+			aid = self.start(2500)["attempt"]["attempt_id"]
+			with self.assertRaises(E.AuthFailed):
+				cardterm.handle_webhook("pinelabs_cloud", None, packet, {"X-Pinelabs-Signature": "00"})
+			out = cardterm.handle_webhook("pinelabs_cloud", None, packet, sig)  # confirmed with a status read, then recorded
+		self.assertEqual((out["ok"], self.doc(aid).state), (True, "approved"))
+		with self.conf(cfg), Vendor():
+			again = cardterm.handle_webhook("pinelabs_cloud", None, packet, sig)  # a duplicate asks the provider nothing
+		self.assertTrue(again["duplicate"])
+
+	# ---- CT-07: no manual approval code while an attempt is unresolved --------------------------------------------------
+
+	def test_manual_approval_code_is_refused_while_an_attempt_is_unknown_and_allowed_after(self):
+		from daybox_adapter.api import submit_sale
+
+		lines = [line(ITEM, 1)]
+		self.as_(C1)
+		payable, _ = quote(lines, profile=P4A)
+		with self.conf(PL), Vendor(TransportError):
+			r = self.start(payable)
+		aid = r["attempt"]["attempt_id"]
+		self.assertEqual(self.doc(aid).state, "unknown")
+		manual = {"mode_of_payment": self.mode, "amount_minor": payable, "approval_code": uid().replace("-", "")[:6].upper()}  # a fixed code is a duplicate on the second run of a shared site
+		self.as_(C1)
+		with self.assertRaises(E.ValidationFailed) as e:
+			submit_sale(**sale(uid(), self.oe[P4A], lines, [manual], payable, profile=P4A))
+		self.assertEqual(e.exception.details["reason"], "card_attempt_unresolved")
+		frappe.db.rollback()
+		self.assertTrue(frappe.db.exists("DayBox Audit Event", {"event": "payment.manual_blocked", "opening_entry": self.oe[P4A]}))
+		# a supervisor resolved it (payment_attempt_resolve needs a supervisor token; the state it leaves is what the guard reads)
+		frappe.db.set_value(DT, aid, "state", "voided")
+		frappe.db.commit()
+		self.as_(C1)
+		submit_sale(**sale(uid(), self.oe[P4A], lines, [manual], payable, profile=P4A))
 
 	# ---- refunds through the provider (a return of a connected card sale) ----------------------------------------------
 

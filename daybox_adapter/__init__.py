@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # The release version. It must equal [workspace.package] version in the repository's root Cargo.toml
 # (`python3 packaging/stage.py check-version`); `health` and `bootstrap` report it as `adapter_version`.
-__version__ = "0.9.0-beta.1"
+__version__ = "0.9.0-beta.2"
 
 # What a till compares, not the release version: API_LEVEL goes up by one whenever a method or a request field a till may
 # rely on is added (an adapter without `api_level` is level 1). CAPABILITIES names the level-2+ features one by one.
@@ -26,9 +26,12 @@ __version__ = "0.9.0-beta.1"
 #      till keeps working: it finds its own store's bills as before and may now return another store's bill by number
 #   9  connected card terminals (docs/CARD_TERMINALS.md): `card_terminal_start`, `card_terminal_cancel`; bootstrap
 #      `settings.card_terminal`; `payment_attempt_status` with `refresh` asks the card connector for `crd-` attempts
-API_LEVEL = 9
+#  10  desk hand-off (api/desk.py): `supervisor_approve` action `desk_handoff` (a cashier session opens the ERPNext links
+#      sheet), `desk_login_mint` / `desk_login` (one-click desk sign-in, off unless `daybox_desk_login_enabled`), bootstrap and
+#      health `desk` {login_enabled, login_configured, https}
+API_LEVEL = 10
 # The oldest till API level this adapter still serves. Raise it only when an old till would book wrongly against this
 # adapter; such a till then shows "update DayBox on this till" (docs/TROUBLESHOOTING.md, adapter_too_new).
 MIN_CLIENT_API_LEVEL = 1
 CAPABILITIES = ("return_line_ref", "card_approval_code", "payment_resolve", "supervisor_list", "close_not_counted",
-	"card_batch_per_mode", "card_batch_settled", "omni_returns", "card_terminal")
+	"card_batch_per_mode", "card_batch_settled", "omni_returns", "card_terminal", "desk_handoff")

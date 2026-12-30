@@ -203,7 +203,7 @@ The till now has its own key in the macOS Keychain, and ERPNext shows a **DayBox
 ## Pick a sell screen
 
 > [!NOTE]
-> New in the next beta. Builds up to 0.9.0 have Classic only.
+> New in 0.9.0-beta.2. Earlier builds have Classic only.
 
 <p align="center"><img src="images/sell-screens.gif" alt="The till selling on each sell screen in turn. Classic, for a keyboard counter: scan or F2 to search, F10 and cash, change shown. Express, for an express checkout lane: scan first, the last item stays large, the numpad sets the quantity, pay in one tap. Board, for a supermarket touch lane: tap a category, type 5 times then tap the item, loose items without a barcode, the same payment screen." width="100%"></p>
 

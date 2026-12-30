@@ -19,7 +19,10 @@ fixtures = [
 ]
 
 # "Set DayBox PIN" on the User form (System Manager; api/pinadmin.py)
-doctype_js = {"User": "public/js/user.js"}
+doctype_js = {"User": "public/js/user.js",
+	# "Back to DayBox till" (daybox:// link, api/desk.py and docs/CONFIG_REFERENCE.md "Desk hand-off")
+	"DayBox Terminal": "public/js/desk_back.js", "POS Profile": "public/js/desk_back.js",
+	"POS Invoice": "public/js/desk_back.js", "Sales Invoice": "public/js/desk_back.js"}
 
 after_install = "daybox_adapter.api.common.ensure_indexes"
 after_migrate = "daybox_adapter.api.common.ensure_indexes"

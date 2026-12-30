@@ -22,6 +22,12 @@ Site config ``daybox_card_terminal``::
     {"connector": "ngenius_link", "base_url": "https://api-gateway.sandbox.ngenius-payments.com",
      "api_key": "<service account key>", "outlet_ref": "<outlet reference>", "redirect_url": "https://shop.example/thanks"}
 
+Contract v2: ``ping`` signs in (the access-token call is the only read-only check the API has) and ``void`` reverses an
+AUTHORISED payment through the payment's own void link (``cnp:void``, then ``cnp:cancel``) with a PUT. UNVERIFIED against Network's
+live docs: the link names and the PUT verb come from the public N-Genius Online reference as remembered, and this connector
+creates PURCHASE orders, which have no void (only a refund), so a void of one is refused with "refund instead". Check both in the
+sandbox before relying on them.
+
 When Network issues an ECR or terminal API to the merchant, it becomes a second connector (``ngenius_ecr``) beside this one.
 """
 
@@ -45,6 +51,10 @@ class NGeniusLink(Connector):
 	countries = ("AE",)
 	can_cancel = False
 	can_refund = True
+	can_void = True
+	has_ping = True
+	contract = 2
+	min_contract = 2
 	shows_qr = True
 	required = ("base_url", "api_key", "outlet_ref")
 	secret_keys = ("api_key",)
@@ -169,3 +179,37 @@ class NGeniusLink(Connector):
 		if states & {"REFUNDED", "PARTIALLY_REFUNDED"}:
 			return Result(APPROVED, original_ref, message="refunded", evidence={"state": ",".join(sorted(states))})
 		return Result(PENDING, original_ref, message=",".join(sorted(states)))
+
+	# ---- contract v2 -------------------------------------------------------------------------------------------------------
+	def ping(self) -> dict:
+		self._token = None  # a real sign-in, not the cached token
+		try:
+			self._bearer()
+		except ConnectorError as e:
+			return {"ok": False, "message": str(e)}
+		except TransportError as e:
+			return {"ok": False, "message": f"N-Genius unreachable: {e}"}
+		return {"ok": True, "message": "signed in"}
+
+	def void(self, charge: Charge, original_ref: str, original: dict) -> Result:
+		"""Reverse an AUTHORISED payment (UNVERIFIED verb and link names, see the module docstring). A paid order is refunded."""
+		try:
+			token, payments = self._order(original_ref)
+		except (TransportError, ConnectorError) as e:
+			raise ConnectorError(f"N-Genius void: the order could not be read ({e}); nothing was sent") from e
+		link = next((href for p in payments for k in ("cnp:void", "cnp:cancel")
+			if (href := ((p.get("_links") or {}).get(k) or {}).get("href"))), None)
+		put = getattr(self.http, "put", None)
+		if not link or put is None:
+			raise ConnectorError("N-Genius void: the order has no void link (only an authorisation can be voided): refund instead")
+		try:
+			code, data = put(link, {"Authorization": f"Bearer {token}", "Content-Type": "application/vnd.ni-payment.v2+json",
+				"Accept": "application/vnd.ni-payment.v2+json"}, {})
+		except TransportError as e:
+			return Result(UNKNOWN, original_ref, message=f"void not confirmed: {e}")
+		if code >= 500:
+			return Result(UNKNOWN, original_ref, message=f"N-Genius HTTP {code}")
+		state = str(data.get("state") or "").upper()
+		if code in (200, 201) and state in ("VOIDED", "REVERSED", "CANCELLED", "SUCCESS", ""):
+			return Result(APPROVED, original_ref, message="voided", evidence={"state": state or "VOIDED", "orderReference": original_ref})
+		return Result(DECLINED, original_ref, message=str(data.get("message") or f"void refused (HTTP {code})"))

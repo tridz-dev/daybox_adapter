@@ -4,7 +4,7 @@
 
 import unittest
 
-from daybox_adapter.terminals.conformance import ConnectorConformance
+from daybox_adapter.terminals.scenarios import ScenarioConformance
 
 from daybox_adapter.terminals import connector_for
 from daybox_adapter.terminals.base import (APPROVED, CANCELLED, DECLINED, PENDING, UNKNOWN, Charge, ConnectorError,
@@ -74,13 +74,63 @@ class NGeniusRefundTest(unittest.TestCase):
 		self.assertEqual(connector_for(NG, extra_paths=PATHS, http=done).refund_status(Charge("X", 1, "AED"), "o", "o").state, APPROVED)
 
 
-class Conformance(ConnectorConformance, unittest.TestCase):
+CREATE = (201, {"reference": "ord-9", "_links": {"payment": {"href": "https://pay/x"}}})
+
+
+def with_links(state, links, value=12500):
+	"""An order whose payment carries the given ``_links`` (``cnp:refund``, ``cnp:void``)."""
+	return (200, {"reference": "ord-9", "_embedded": {"payment": [{"state": state, "reference": "pay-1", "amount": {"value": value},
+		"authResponse": {"authorizationCode": "AB12"}, "paymentMethod": {"name": "VISA", "pan": "411111******1111"},
+		"_links": {k: {"href": f"https://api/{k.split(':')[1]}"} for k in links}}]}})
+
+
+class Conformance(ScenarioConformance, unittest.TestCase):
 	CLS = NGeniusLink
 	CFG = NG
 	CHARGE = Charge("DBXC0001", 12500, "AED")
 	SIGN_IN = [TOKEN]
 	STATUS_PREFIX = [TOKEN]
-	APPROVED = [TOKEN, (201, {"reference": "ord-9", "_links": {"payment": {"href": "https://pay/x"}}}), TOKEN, order("PURCHASED", value=12500)]
+	APPROVED = [TOKEN, CREATE, TOKEN, order("PURCHASED", value=12500)]
+	# Pay by link has no terminal to cancel, so cancel_race and late_approval skip. void is the authorisation-only path (UNVERIFIED).
+	SCENARIOS = {
+		"approve": [TOKEN, CREATE, order("STARTED", 12500), order("PURCHASED", 12500)],
+		"decline": [TOKEN, CREATE, order("FAILED", 12500)],
+		"lost_reply": [TOKEN, TransportError, order("PURCHASED", 12500)],
+		"wrong_amount": [TOKEN, CREATE, order("CAPTURED", value=100)],
+		"refund": [TOKEN, CREATE, with_links("PURCHASED", ["cnp:refund"]), with_links("PURCHASED", ["cnp:refund"]),
+			(201, {"state": "SUCCESS", "reference": "rf-1"})],
+		"void": [TOKEN, CREATE, with_links("AUTHORISED", ["cnp:void"]), with_links("AUTHORISED", ["cnp:void"]),
+			(200, {"state": "REVERSED"})],
+	}
+
+
+class PingAndVoidTest(unittest.TestCase):
+	def conn(self, *answers):
+		return NGeniusLink(dict(NG), http=Recorded(*answers))
+
+	def test_ping_signs_in_for_real_and_reports_a_bad_key_or_a_dead_host(self):
+		self.assertEqual(self.conn(TOKEN).ping(), {"ok": True, "message": "signed in"})
+		self.assertFalse(self.conn((401, {})).ping()["ok"])
+		self.assertFalse(self.conn(TransportError).ping()["ok"])
+
+	def test_ping_does_not_reuse_a_cached_token(self):
+		c = self.conn(TOKEN, TOKEN)
+		c.ping()
+		self.assertTrue(c.ping()["ok"])
+
+	def test_void_of_a_paid_order_with_no_void_link_says_refund_instead(self):
+		with self.assertRaises(ConnectorError) as e:
+			self.conn(TOKEN, with_links("PURCHASED", ["cnp:refund"])).void(charge(12500, "AED"), "ord-9", {})
+		self.assertIn("refund instead", str(e.exception))
+
+	def test_void_puts_to_the_payment_link_and_a_lost_answer_is_unknown(self):
+		http = Recorded(TOKEN, with_links("AUTHORISED", ["cnp:void"]), (200, {"state": "REVERSED"}))
+		r = NGeniusLink(dict(NG), http=http).void(charge(12500, "AED"), "ord-9", {})
+		self.assertEqual((r.state, http.calls[-1][0], http.calls[-1][1]), (APPROVED, "PUT", "https://api/void"))
+		lost = self.conn(TOKEN, with_links("AUTHORISED", ["cnp:void"]), TransportError).void(charge(12500, "AED"), "ord-9", {})
+		self.assertEqual(lost.state, UNKNOWN)
+		refused = self.conn(TOKEN, with_links("AUTHORISED", ["cnp:void"]), (409, {"message": "settled"})).void(charge(12500, "AED"), "ord-9", {})
+		self.assertEqual(refused.state, DECLINED)
 
 
 if __name__ == "__main__":

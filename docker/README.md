@@ -26,7 +26,7 @@ cat credentials/demo.env
 |---|---|---|
 | `DAYBOX_DEMO_PORT` | `8080` | Port on `127.0.0.1`. Set it on every later `up` too. |
 | `DAYBOX_DEMO_CREDENTIALS_DIR` | `./credentials` | Host folder that receives `demo.env`. Create it first. |
-| `DAYBOX_DEMO_IMAGE` | `ghcr.io/tridz-dev/daybox-demo:0.9.0-beta.1` | Another image or tag. |
+| `DAYBOX_DEMO_IMAGE` | `ghcr.io/tridz-dev/daybox-demo:0.9.0-beta.2` | Another image or tag. |
 
 To choose the passwords and PINs yourself, set any of these before the **first** start (the rest are random):
 `DAYBOX_DEMO_ADMIN_PASSWORD`, `DAYBOX_DEMO_MANAGER_PASSWORD` (8 characters or more), `DAYBOX_DEMO_CASHIER_PIN`,
@@ -65,7 +65,7 @@ docker compose stop             # stop, keep the data
 docker compose up -d --wait     # start again (under a minute)
 docker compose down -v          # delete the demo and all its data
 rm -f credentials/demo.env      # the old sign-in details
-docker image rm ghcr.io/tridz-dev/daybox-demo:0.9.0-beta.1 mariadb:11.8 redis:6.2-alpine  # free the disk
+docker image rm ghcr.io/tridz-dev/daybox-demo:0.9.0-beta.2 mariadb:11.8 redis:6.2-alpine  # free the disk
 ```
 
 ## Time and disk

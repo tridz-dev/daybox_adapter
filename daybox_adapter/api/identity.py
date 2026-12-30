@@ -43,6 +43,7 @@ ACTIONS = {
 	"bill_void": ("amount_minor", "lines_hash", "opening_entry"),  # a whole-bill void: the bill's payable and the hash of its lines
 	"payment_resolve": ("amount_minor", "opening_entry"),  # resolving an unknown or unclaimed payment attempt: its amount
 	"duplicate_reference": ("amount_minor", "opening_entry"),  # a later payment with a reused approval code or UTR (R4-06)
+	"desk_handoff": (),  # a cashier session opens the ERPNext desk links sheet (api/desk.py); never consumed, the audit row is the record
 }
 PREVIEW_ACTION_NEEDS = ("opening_entry",)  # a sale_override used by price_preview needs no hash (never consumed there)
 

@@ -17,15 +17,34 @@ Site config ``daybox_card_terminal``::
     {"connector": "pinelabs_cloud", "test_mode": true, "merchant_id": "1234", "security_token": "...",
      "store_id": "...", "client_id": "...",                       # newer cloud credentials, or
      "store_pos_code": "MP123015", "imei": "<till id>",           # the guide's store POS code and device id
-     "allowed_payment_mode": "1", "auto_cancel_minutes": 10}
+     "allowed_payment_mode": "1", "auto_cancel_minutes": 10,
+     "postback_secret": "...",                                    # contract v2: signs the post-back (UNVERIFIED, see below)
+     "batch_endpoint": "GetCloudBasedBatchTotal"}                 # contract v2: shift-close batch total (UNVERIFIED)
+
+Contract v2 additions, both UNVERIFIED against Pine Labs: the repository holds no Pine Labs text for them (the guide section 8
+post-back and any batch call are not in docs/, PAYMENTS_INTEGRATION_RESEARCH.md marks the signing "[U]"). They follow the
+documented shapes of the calls that are verified and must be checked in the first UAT run:
+
+- ``parse_webhook``: the post-back is assumed to carry the same JSON packet as ``GetCloudBasedTxnStatus`` (``ResponseCode``,
+  ``ResponseMessage``, ``PlutusTransactionReferenceID``, ``TransactionData``). Pine Labs documents no signature, so the
+  connector refuses any post-back that is not signed: HMAC-SHA256 (hex, optional ``sha256=``) of the raw body with
+  ``postback_secret``, in the header ``postback_signature_header`` (default ``X-Pinelabs-Signature``). Put the secret in a gateway
+  or proxy that signs, or change this method to whatever Pine Labs confirms.
+- ``batch_total``: assumed ``POST {batch_endpoint}`` with the usual credentials (optional ``BatchNumber``), answering
+  ``ResponseCode`` 0 with ``TransactionCount``, ``TotalAmount`` (paisa), ``BatchNumber`` and ``IsClosed``. Anything else is
+  "not available" (a ``TransportError``), never a total of zero: the cashier keys the settlement slip as today.
 """
 
 from __future__ import annotations
 
 __version__ = "0.1.0"
 
-from daybox_adapter.terminals.base import (APPROVED, CANCELLED, DECLINED, PENDING, UNKNOWN, Charge, Connector, ConnectorError,
-	Result, TransportError)
+import hashlib
+import hmac
+import json
+
+from daybox_adapter.terminals.base import (APPROVED, CANCELLED, DECLINED, PENDING, UNKNOWN, BatchTotal, Charge, Connector,
+	ConnectorError, Result, TransportError, WebhookEvent)
 
 UAT = "https://www.plutuscloudserviceuat.in:8201"
 LIVE = "https://www.plutuscloudservice.in:8201"
@@ -57,6 +76,10 @@ class PineLabsCloud(Connector):
 	countries = ("IN",)
 	can_cancel = True
 	can_refund = True
+	has_batch_total = True
+	has_webhook = True
+	contract = 2
+	min_contract = 2
 	required = ("merchant_id", "security_token")
 	secret_keys = ("security_token",)
 
@@ -119,6 +142,10 @@ class PineLabsCloud(Connector):
 			data = self._post("GetCloudBasedTxnStatus", {"PlutusTransactionReferenceID": _num(terminal_ref)})
 		except TransportError as e:
 			return Result(UNKNOWN, terminal_ref, message=str(e))
+		return self._read_packet(terminal_ref, data)
+
+	def _read_packet(self, terminal_ref, data) -> Result:
+		"""A Plutus status packet (a ``GetCloudBasedTxnStatus`` answer, or a post-back) as a ``Result``."""
 		code = data.get("ResponseCode")
 		msg = str(data.get("ResponseMessage") or "").upper().replace(" ", "")
 		ev = _evidence(data)
@@ -149,3 +176,33 @@ class PineLabsCloud(Connector):
 		if not txn_id:
 			raise ConnectorError("Pine Labs refund: the sale's TransactionLogId was not recorded; refund on the terminal")
 		return self._upload(charge, {"AllowedPaymentMode": "1", "TxnType": 3, "TransactionId": str(txn_id)}, "Refund reference {ref}")
+
+	# ---- contract v2 (UNVERIFIED shapes: see the module docstring) ----------------------------------------------------------
+	def parse_webhook(self, headers: dict, body: bytes) -> WebhookEvent | None:
+		secret = str(self.cfg.get("postback_secret") or "")
+		if not secret:
+			raise ConnectorError("pinelabs_cloud: set postback_secret to accept post-backs (unsigned ones are refused)")
+		name = str(self.cfg.get("postback_signature_header") or "X-Pinelabs-Signature").lower()
+		given = str({k.lower(): v for k, v in (headers or {}).items()}.get(name) or "").strip().removeprefix("sha256=").lower()
+		good = hmac.new(secret.encode(), body or b"", hashlib.sha256).hexdigest()
+		if not given or not hmac.compare_digest(given, good):
+			raise ConnectorError("pinelabs_cloud: post-back signature does not match")
+		try:
+			data = json.loads(body or b"{}")
+		except ValueError as e:
+			raise ConnectorError("pinelabs_cloud: post-back is not JSON") from e
+		ref = data.get("PlutusTransactionReferenceID") if isinstance(data, dict) else None
+		if not ref:
+			return None
+		# the packet is a hint: the adapter confirms it with ``status`` (the provider's own answer) before recording it
+		return WebhookEvent(str(ref), self._read_packet(str(ref), data))
+
+	def batch_total(self, currency: str, batch_ref: str | None = None) -> BatchTotal:
+		if currency not in tuple(self.cfg.get("currencies") or ("INR",)):
+			raise ConnectorError(f"Pine Labs: currency {currency} not enabled")
+		body = {"BatchNumber": batch_ref} if batch_ref else {}
+		data = self._post(self.cfg.get("batch_endpoint") or "GetCloudBasedBatchTotal", body)
+		count, total = data.get("TransactionCount"), data.get("TotalAmount")
+		if data.get("ResponseCode") != 0 or not str(count).isdigit() or not str(total).isdigit():
+			raise TransportError(f"Pine Labs gave no batch total: {data.get('ResponseMessage') or 'unexpected answer'}")
+		return BatchTotal(int(count), int(total), currency, str(data.get("BatchNumber") or "") or None, bool(data.get("IsClosed")))

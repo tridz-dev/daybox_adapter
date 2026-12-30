@@ -42,7 +42,7 @@ download the till.
 | **Express** | Express checkout lanes. Scan first, the last item stays large, a numpad and touch keys beside the bill. |
 | **Board** | Supermarket lanes on a touch screen. Categories, item buttons, numpad and Pay on one screen, for loose items without a barcode. |
 
-Pick per till, or set one for the whole site. Express and Board come with the next beta. [More →](docs/GETTING_STARTED.md#pick-a-sell-screen)
+Pick per till, or set one for the whole site. Express and Board are new in 0.9.0-beta.2. [More →](docs/GETTING_STARTED.md#pick-a-sell-screen)
 
 ## What it does
 

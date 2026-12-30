@@ -85,7 +85,7 @@ def _methods():
 	return seen
 
 
-SKIP = {"payment_webhook"}  # reads the raw request body and signature, covered by test_phase4_http / the UPI suites
+SKIP = {"payment_webhook", "card_terminal_webhook"}  # reads the raw request body and signature, covered by test_phase4_http / the UPI suites
 
 
 class TestHostileInput(unittest.TestCase):

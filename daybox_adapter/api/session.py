@@ -8,7 +8,7 @@ import frappe
 from frappe.utils import cint, flt, get_datetime, now_datetime
 
 from daybox_adapter import API_LEVEL, CAPABILITIES, MIN_CLIENT_API_LEVEL, __version__
-from daybox_adapter.api import attribution, barcode, cardbatch, cartbuild, common, credential, identity, limits
+from daybox_adapter.api import attribution, barcode, cardbatch, cartbuild, common, credential, desk, identity, limits
 from daybox_adapter.api.errors import fail
 
 
@@ -414,6 +414,7 @@ def bootstrap(terminal_id: str | None = None, pos_profile: str | None = None):
 		"api_level": API_LEVEL,
 		"min_client_api_level": MIN_CLIENT_API_LEVEL,
 		"capabilities": list(CAPABILITIES),
+		"desk": desk.status(),  # API level 10: one-click desk sign-in on or off (api/desk.py)
 		"terminal": _terminal(terminal_id, profile.name),
 		"profile": {
 			"name": profile.name,
@@ -532,6 +533,11 @@ def _appearance():
 	if accent in ("blue", "violet", "berry", "graphite"):
 		out["accent_default"] = accent
 	out["appearance_locked"] = bool(cint(frappe.conf.get("daybox_appearance_locked", 0))) and bool(out)
+	# the sell layout the store prefers (`daybox_sell_layout_default`) and whether it is enforced (`daybox_sell_layout_locked`)
+	layout = str(frappe.conf.get("daybox_sell_layout_default") or "").strip().lower()
+	if layout in ("classic", "express", "board"):
+		out["sell_layout_default"] = layout
+	out["sell_layout_locked"] = bool(cint(frappe.conf.get("daybox_sell_layout_locked", 0))) and "sell_layout_default" in out
 	return out
 
 
@@ -630,6 +636,7 @@ def health():
 		"api_level": API_LEVEL,  # the till compares these, not the version (daybox_adapter/__init__.py)
 		"min_client_api_level": MIN_CLIENT_API_LEVEL,
 		"capabilities": list(CAPABILITIES),
+		"desk": desk.status(),  # API level 10 (api/desk.py)
 		"erpnext_version": erpnext.__version__,
 		"frappe_version": frappe.__version__,
 		"scheduler_active": not is_scheduler_inactive(),

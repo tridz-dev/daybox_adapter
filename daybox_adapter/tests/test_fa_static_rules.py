@@ -9,7 +9,7 @@ endpoint would commit without the wall knowing, and a later failure would then b
 ``common.begin_read_committed`` (rollback of an empty transaction, then a READ COMMITTED start, right after the request lock).
 
 No SQL in an endpoint dates with the database clock (``curdate()``, ``now()``, ``current_date``...): MariaDB runs in its
-own time zone (UTC on the test server) while ERPNext writes dates and times in the site's (System Settings, Asia/Kolkata), so
+own time zone (UTC on supertester) while ERPNext writes dates and times in the site's (System Settings, Asia/Kolkata), so
 for 5.5 hours a night an Item Price valid from today was not found. Pass ``nowdate()`` / ``now_datetime()`` instead.
 """
 

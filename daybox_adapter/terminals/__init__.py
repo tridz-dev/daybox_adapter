@@ -23,7 +23,7 @@ from __future__ import annotations
 import importlib
 from importlib import metadata
 
-from daybox_adapter.terminals.base import Connector, ConnectorError
+from daybox_adapter.terminals.base import CONNECTOR_CONTRACT, Connector, ConnectorError
 from daybox_adapter.terminals.fake import FakeTerminal
 
 ENTRY_POINT_GROUP = "daybox.terminal_connectors"
@@ -37,6 +37,10 @@ def _load(path):
 	cls = getattr(importlib.import_module(mod), attr)
 	if not (isinstance(cls, type) and issubclass(cls, Connector) and cls.name):
 		raise ConnectorError(f"{path} is not a named Connector")
+	needs = int(getattr(cls, "min_contract", 1) or 1)
+	if needs > CONNECTOR_CONTRACT:
+		raise ConnectorError(f"connector {cls.name!r} ({path}) needs connector contract {needs}; this adapter speaks contract "
+			f"{CONNECTOR_CONTRACT}. Update the adapter or install an older release of the connector")
 	return cls
 
 

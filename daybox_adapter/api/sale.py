@@ -386,6 +386,8 @@ def submit_sale(request_id: str, payload_hash: str, terminal_id: str, opening_en
 				details={"outstanding_minor": settle["outstanding_minor"]})
 		from daybox_adapter.api import cardbatch
 
+		cardbatch.refuse_manual_while_unresolved(doc, actor, terminal_id, oe.pos_profile, opening_entry, request_id,
+			attempts_claimed=settle["attempts"])  # CT-07: never key a code over an unresolved attempt
 		no_code_by = cardbatch.no_code_approval(doc, appr, profile)  # a keyed card without its approval code
 		if no_code_by:
 			approver = no_code_by

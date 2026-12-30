@@ -20,6 +20,12 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 
+# Connector contract version this adapter speaks. v1: ``start``, ``status``, ``cancel``, ``refund``, ``refund_status``.
+# v2 adds ``void``, ``batch_total``, ``parse_webhook``, ``ping`` and ``capabilities()``, all optional: a connector written
+# for v1 keeps working unchanged. A connector sets ``contract`` to the version it was written for and ``min_contract`` to
+# the oldest adapter contract it can run on; the registry refuses one that needs a newer contract than this.
+CONNECTOR_CONTRACT = 2
+
 APPROVED, DECLINED, CANCELLED, PENDING, UNKNOWN = "approved", "declined", "cancelled", "pending", "unknown"
 STATES = (APPROVED, DECLINED, CANCELLED, PENDING, UNKNOWN)
 # What a connector may keep from a vendor answer as evidence; anything else is dropped (no PAN, no expiry).
@@ -65,6 +71,26 @@ class Result:
 		self.evidence = {k: v for k, v in (self.evidence or {}).items() if k in EVIDENCE_KEYS}
 
 
+@dataclass
+class BatchTotal:
+	"""The acquirer's running or closed batch: what the terminal says it took, to compare with the till's card count at shift close."""
+
+	count: int
+	amount_minor: int
+	currency: str
+	batch_ref: str | None = None
+	closed: bool = False
+
+
+@dataclass
+class WebhookEvent:
+	"""A provider callback after its signature was checked. ``result`` is a hint: the adapter confirms it with ``status``."""
+
+	terminal_ref: str
+	result: Result
+	kind: str = "payment"  # payment, refund or void
+
+
 class Http:
 	"""Smallest JSON-over-HTTPS client. Tests pass a recorded fake with the same ``post``/``get`` signature."""
 
@@ -98,6 +124,9 @@ class Http:
 
 	def delete(self, url, headers=None):
 		return self._send("DELETE", url, headers, None)
+
+	def put(self, url, headers=None, body=None):
+		return self._send("PUT", url, headers, body)
 
 
 # ---- shared helpers every connector uses (one way to do each thing) ----------------------------------------------------
@@ -234,3 +263,39 @@ class Connector:
 
 	def refund_status(self, charge: Charge, refund_ref: str, original_ref: str) -> Result:
 		return self.status(charge, refund_ref)
+
+	# ---- contract v2 (all optional; the defaults keep a v1 connector working) -----------------------------------------------
+	# A connector turns a capability on by setting its flag and overriding the method. Unsupported calls raise
+	# ``ConnectorError`` (never ``NotImplementedError``), so callers handle "not supported" the same way as a refusal.
+	contract = 1  # the contract version this connector was written for
+	min_contract = 1  # the oldest adapter contract it runs on
+	can_void = False
+	has_batch_total = False
+	has_webhook = False
+	has_ping = False
+
+	def capabilities(self) -> dict:
+		"""What this connector can do, for the till's setup screen and the conformance kit."""
+		return {"contract": self.contract, "cancel": bool(self.can_cancel), "refund": bool(self.can_refund),
+			"void": bool(self.can_void), "batch_total": bool(self.has_batch_total), "webhook": bool(self.has_webhook),
+			"ping": bool(self.has_ping), "qr": bool(self.shows_qr)}
+
+	def void(self, charge: Charge, original_ref: str, original: dict) -> Result:
+		"""Reverse an approved payment before the acquirer settles it (no money leaves the shop's account). ``APPROVED`` means
+		voided, ``PENDING`` the terminal is completing it, ``DECLINED`` the provider refused (already settled: use ``refund``),
+		``UNKNOWN`` the answer was lost. Never ``DECLINED`` for a transport error."""
+		raise ConnectorError(f"{self.name}: void is not supported; use refund")
+
+	def batch_total(self, currency: str, batch_ref: str | None = None) -> BatchTotal:
+		"""The terminal's batch total. A lost answer raises ``TransportError``; it is never reported as a total of zero."""
+		raise ConnectorError(f"{self.name}: batch total is not supported; key the terminal's settlement slip")
+
+	def parse_webhook(self, headers: dict, body: bytes) -> WebhookEvent | None:
+		"""Check the provider's signature and read its callback. ``None`` for an event this connector ignores; a bad or missing
+		signature raises ``ConnectorError`` so the endpoint answers 4xx and stores nothing."""
+		raise ConnectorError(f"{self.name}: webhooks are not supported; the till polls status")
+
+	def ping(self) -> dict:
+		"""A read-only reachability and credentials check, ``{"ok": bool, "message": str}``. A transport error is
+		``ok: False``, not an exception."""
+		raise ConnectorError(f"{self.name}: ping is not supported")

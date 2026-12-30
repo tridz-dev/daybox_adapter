@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Phase 6: ADAPTER_REQUESTS 9, 10, 11, the mixed refund (DBX-24) and the identity layer (SESSION_CONTRACT, THREAT_MODEL P0-1 to P0-6).
 
-Plain ``unittest`` on the test site, in-process (the HTTP side is in ``test_phase4_http``). The identity tests run with the
+Plain ``unittest`` on the supertester site, in-process (the HTTP side is in ``test_phase4_http``). The identity tests run with the
 session layer on and the role-approval compatibility switch OFF: the supervisor token is the only way to approve. A user's calls carry
 the terminal-agnostic test session unless a test installs a real token (``frappe.local.daybox_session_token``; ``""`` is "no token").
 

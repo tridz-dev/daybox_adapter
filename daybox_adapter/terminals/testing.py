@@ -27,3 +27,6 @@ class Recorded:
 
 	def delete(self, url, headers=None):
 		return self._next("DELETE", url, headers, None)
+
+	def put(self, url, headers=None, body=None):
+		return self._next("PUT", url, headers, body)
