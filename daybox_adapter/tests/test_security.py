@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Release-blocker security items OI-01 to OI-06 and OI-08 (THREAT_MODEL section 6, P0-1, P0-7, P0-10 to P0-13, P0-15),
-in-process on the test site.
+in-process on the supertester site.
 
     PYTHONPATH=<src> env/bin/python -m unittest daybox_adapter.tests.test_security
 

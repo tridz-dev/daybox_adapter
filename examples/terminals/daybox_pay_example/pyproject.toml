@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[project]
+name = "daybox_pay_example"
+version = "0.1.0"
+description = "Example on-demand DayBox card-terminal add-on: a connector that drives a vendor SDK through a local bridge"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0,<17.0.0"

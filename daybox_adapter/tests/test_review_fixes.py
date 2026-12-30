@@ -347,7 +347,7 @@ class TestReviewFixes(Base):
 
 		names = [n for n in dir(api) if callable(getattr(api, n)) and getattr(api, n) in frappe.whitelisted and getattr(getattr(api, n), "__module__", "").startswith("daybox_adapter.api.")]
 		self.assertGreaterEqual(len(names), 30)
-		names = [n for n in names if n != "payment_webhook"]  # provider-facing: authenticated by its HMAC signature, tested in test_crosscutting
+		names = [n for n in names if n not in ("payment_webhook", "card_terminal_webhook")]  # provider-facing: authenticated by its HMAC signature, tested in test_crosscutting
 		frappe.set_user("Guest")
 		for n in names:
 			fn = getattr(api, n)

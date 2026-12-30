@@ -1,0 +1,16 @@
+{
+ "doctype": "DocType",
+ "name": "DayBox Return Policy Store",
+ "module": "DayBox Adapter",
+ "custom": 0,
+ "istable": 1,
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "fields": [
+  {"fieldname": "pos_profile", "label": "Store (POS Profile)", "fieldtype": "Link", "options": "POS Profile", "in_list_view": 1,
+   "description": "A store in the group. Leave empty and set a branch to take every store of that branch."},
+  {"fieldname": "branch", "label": "Branch", "fieldtype": "Link", "options": "Branch", "in_list_view": 1,
+   "description": "Every store whose POS Profile names this branch (DayBox Branch)."}
+ ],
+ "permissions": []
+}

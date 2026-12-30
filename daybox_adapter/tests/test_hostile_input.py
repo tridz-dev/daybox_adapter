@@ -85,7 +85,10 @@ def _methods():
 	return seen
 
 
-SKIP = {"payment_webhook"}  # reads the raw request body and signature, covered by test_phase4_http / the UPI suites
+SKIP = {"payment_webhook", "card_terminal_webhook"}  # reads the raw request body and signature, covered by test_phase4_http / the UPI suites
+# desk_login is the browser end of a one-click sign-in: a guest GET whose single-use token is the credential, and every
+# refusal is a redirect to the login page (test_desk_login covers it)
+GUEST_BY_DESIGN = {"desk_login"}
 
 
 class TestHostileInput(unittest.TestCase):
@@ -180,7 +183,7 @@ class TestHostileInput(unittest.TestCase):
 				"ProfileAccessDenied", "TerminalNotRegistered"})):
 			bugs = []
 			for name, fn in _methods().items():
-				if name in SKIP or name == "health":
+				if name in SKIP or name in GUEST_BY_DESIGN or name == "health":
 					continue
 				params = [p for p in inspect.signature(fn).parameters.values() if p.kind == p.POSITIONAL_OR_KEYWORD]
 				kw = {p.name: _base(p.name, self.oe) for p in params}

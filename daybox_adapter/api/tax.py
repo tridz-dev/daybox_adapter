@@ -58,7 +58,7 @@ def _raw_item_tax(doc, items, rows):
 	"""``{(item_key, tax_key): (rate, amount in the invoice currency, signed)}`` from what ERPNext stored.
 
 	v16 keeps a child table ``item_wise_tax_details`` (item_row, tax_row = row names; amount in the company currency, signed
-	for Deduct; verified on the test bench cmp/dbxr-pos); an unsaved document still has ``_item_wise_tax_details`` (item, tax
+	for Deduct; verified on supertester cmp/dbxr-pos); an unsaved document still has ``_item_wise_tax_details`` (item, tax
 	objects). Older versions keep a JSON ``item_wise_tax_detail`` per tax row keyed by item_code, which is split over the rows
 	of that item by net amount."""
 	conv = flt(doc.get("conversion_rate")) or 1.0

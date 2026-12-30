@@ -356,5 +356,76 @@
     "read_only": 1,
     "search_index": 1,
     "name": "POS Opening Entry-daybox_cashier"
+  },
+  {
+    "doctype": "Custom Field",
+    "dt": "POS Profile",
+    "fieldname": "daybox_branch",
+    "label": "DayBox Branch",
+    "fieldtype": "Link",
+    "options": "Branch",
+    "insert_after": "daybox_naming_series",
+    "description": "The branch this store belongs to, for the DayBox Return Policy scope Same branch and Selected stores.",
+    "module": "DayBox Adapter",
+    "name": "POS Profile-daybox_branch"
+  },
+  {
+    "doctype": "Custom Field",
+    "dt": "Item",
+    "fieldname": "daybox_not_returnable",
+    "label": "Not returnable at the till (DayBox)",
+    "fieldtype": "Check",
+    "insert_after": "is_sales_item",
+    "default": "0",
+    "module": "DayBox Adapter",
+    "name": "Item-daybox_not_returnable"
+  },
+  {
+    "doctype": "Custom Field",
+    "dt": "Item",
+    "fieldname": "daybox_return_window_days",
+    "label": "DayBox Return Window Days",
+    "fieldtype": "Int",
+    "insert_after": "daybox_not_returnable",
+    "description": "0: the Item Group's, else the DayBox Return Policy's window.",
+    "module": "DayBox Adapter",
+    "name": "Item-daybox_return_window_days"
+  },
+  {
+    "doctype": "Custom Field",
+    "dt": "Item Group",
+    "fieldname": "daybox_not_returnable",
+    "label": "Not returnable at the till (DayBox)",
+    "fieldtype": "Check",
+    "insert_after": "is_group",
+    "default": "0",
+    "description": "Applies to every item of this group and its sub-groups.",
+    "module": "DayBox Adapter",
+    "name": "Item Group-daybox_not_returnable"
+  },
+  {
+    "doctype": "Custom Field",
+    "dt": "Item Group",
+    "fieldname": "daybox_return_window_days",
+    "label": "DayBox Return Window Days",
+    "fieldtype": "Int",
+    "insert_after": "daybox_not_returnable",
+    "description": "0: the parent group's, else the DayBox Return Policy's window.",
+    "module": "DayBox Adapter",
+    "name": "Item Group-daybox_return_window_days"
+  },
+  {
+    "doctype": "Custom Field",
+    "dt": "Sales Invoice",
+    "fieldname": "daybox_return_scope",
+    "label": "DayBox Return Scope",
+    "fieldtype": "Data",
+    "insert_after": "daybox_refund_mode",
+    "read_only": 1,
+    "no_copy": 1,
+    "length": 20,
+    "description": "Where the returned bill was bought, seen from the till that took the return: same_till, same_store, other_store or online.",
+    "module": "DayBox Adapter",
+    "name": "Sales Invoice-daybox_return_scope"
   }
 ]

@@ -36,7 +36,10 @@ GUARD_LINES = 40
 # Methods with no caller guard by design, and the substitute check that must appear in their body.
 EXEMPT = {
 	("api/upi.py", "payment_webhook"): ("handle_webhook(", "provider-facing: HMAC-SHA256 signature + timestamp window"),
+	("api/cardterm.py", "card_terminal_webhook"): ("handle_webhook(", "provider-facing: the connector's signature check (parse_webhook)"),
 	("api/enrol.py", "start"): ("_limited(", "manager username+password login, rate limited per IP; no session minted"),
+	("api/desk.py", "desk_login"): ("_consume(", "browser end of a one-click desk sign-in: a single-use 256-bit token, minted "
+		"after till key + session + fresh supervisor PIN (desk_login_mint), site switch and https checked again"),
 }
 
 
@@ -96,7 +99,7 @@ class TestAuthzCoverage(unittest.TestCase):
 		self.assertEqual(unguarded(fake), ["api/new.py:leak", "api/upi.py:payment_webhook (exempt, substitute check gone)"])
 
 	def test_every_whitelisted_method_is_post_only_except_health(self):
-		get_ok = {("api/session.py", "health")}
+		get_ok = {("api/session.py", "health"), ("api/desk.py", "desk_login")}  # desk_login: a browser navigation, single-use token
 		for rel, name, decs, _ in whitelisted():
 			if (rel, name) in get_ok:
 				continue

@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: GPL-3.0-only
+[project]
+name = "daybox-connector-stripe-terminal"
+version = "0.1.0"
+description = "DayBox card terminal connector: Stripe Terminal, server-driven smart readers (UK, EU, US and 40+ countries)"
+requires-python = ">=3.10"
+license = { text = "GPL-3.0-only" }
+# daybox_adapter (the contract) is already installed on the bench; it is not a pip dependency
+dependencies = []
+
+[project.entry-points."daybox.terminal_connectors"]
+stripe_terminal = "daybox_connector_stripe_terminal:StripeTerminal"
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.flit.module]
+name = "daybox_connector_stripe_terminal"

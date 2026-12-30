@@ -19,14 +19,18 @@ fixtures = [
 ]
 
 # "Set DayBox PIN" on the User form (System Manager; api/pinadmin.py)
-doctype_js = {"User": "public/js/user.js"}
+doctype_js = {"User": "public/js/user.js",
+	# "Back to DayBox till" (daybox:// link, api/desk.py and docs/CONFIG_REFERENCE.md "Desk hand-off")
+	"DayBox Terminal": "public/js/desk_back.js", "POS Profile": "public/js/desk_back.js",
+	"POS Invoice": "public/js/desk_back.js", "Sales Invoice": "public/js/desk_back.js"}
 
 after_install = "daybox_adapter.api.common.ensure_indexes"
 after_migrate = "daybox_adapter.api.common.ensure_indexes"
 
 # Commit outbox rows for external extension providers are delivered here (DayBox Extension Commit).
 # ERPNext's own scheduled backups are written world-readable (mode 644); harden_backups makes them private (BACKUP_RESTORE.md 4).
-scheduler_events = {"cron": {"* * * * *": ["daybox_adapter.api.extension.deliver_pending_commits"],
+scheduler_events = {"cron": {"* * * * *": ["daybox_adapter.api.extension.deliver_pending_commits",
+		"daybox_adapter.api.cardterm.poll_open_refunds"],
 	"*/15 * * * *": ["daybox_adapter.api.common.harden_backups"]}}
 
 # The stored DayBox Bill Send status follows the Email Queue row it points at (ADAPTER_REQUESTS 10); bill_send_status also

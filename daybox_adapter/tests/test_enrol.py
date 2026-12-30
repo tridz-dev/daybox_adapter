@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-only
-"""Till-key enrolment (``daybox_adapter.api.enrol``, SETUP_CONFIG_UX_PLAN section 14), in-process on the test site.
+"""Till-key enrolment (``daybox_adapter.api.enrol``, SETUP_CONFIG_UX_PLAN section 14), in-process on the supertester site.
 
     PYTHONPATH=<src> env/bin/python -m unittest daybox_adapter.tests.test_enrol
 

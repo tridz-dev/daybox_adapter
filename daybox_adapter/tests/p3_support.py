@@ -4,7 +4,7 @@
 
 Profiles ``DBX P3 Counter`` and ``DBX P3 Counter 2`` are copies of ``DBX P2 Counter`` (same warehouse, price list,
 taxes, payment modes) with their own naming series and only the phase 3 users assigned. Users: two cashiers and two
-supervisors. Plain ``unittest`` on the test site (see ``test_adapter.py``)."""
+supervisors. Plain ``unittest`` on the supertester site (see ``test_adapter.py``)."""
 
 import threading
 
