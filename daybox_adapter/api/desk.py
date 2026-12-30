@@ -291,9 +291,10 @@ def _consume(token):
 
 
 @frappe.whitelist(allow_guest=True, methods=["GET"])
-def desk_login(token: str | None = None):
+def desk_login(token: str | None = None, **_query):
 	"""The browser end of a one-click sign-in: consume ``token``, sign its supervisor in, redirect to its desk path. Any
-	refusal goes to ERPNext's login page (same answer for every reason; the reason is in the audit trail)."""
+	refusal goes to ERPNext's login page (same answer for every reason; the reason is in the audit trail). Other query
+	parameters a browser or proxy adds are ignored."""
 	from daybox_adapter.api import identity
 
 	frappe.local.flags.disable_traceback = True
