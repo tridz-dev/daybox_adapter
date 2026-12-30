@@ -47,13 +47,23 @@ Pick per till, or set one for the whole site. Express and Board come with the ne
 ## What it does
 
 - **Sell:** scan or search, quantities and discounts, hold and recall bills, customers and loyalty.
-- **Pay:** cash with change, card, UPI and split payments. Connected card machines are on the way ([details](docs/CARD_TERMINALS.md)).
+- **Pay:** cash with change, card, UPI and split payments. Any card machine works with a typed approval code.
 - **Return:** start from the original bill, refund to the right tender.
 - **Close the day:** a blind cash count, card and UPI totals, and a supervisor PIN when something does not match.
 - **Control:** a PIN for each cashier, supervisor approval for refunds and cash movements, discount limits per store.
 - **Runs on your ERPNext:** your items, prices, taxes, stock and POS Profiles. No second system to keep in step.
 
 <p align="center"><img src="docs/images/b-07-sale.png" alt="DayBox sale screen" width="49%"> <img src="docs/images/b-09-sale-done.png" alt="DayBox sale complete" width="49%"></p>
+
+## Extensions
+
+Connect a card machine or pay-by-QR so DayBox sends the amount and records the answer itself. Install only the one your
+shop uses.
+
+🧪 **Beta:** Pine Labs · Razorpay POS · N-Genius · M-Pesa Express · Tap · Paymob · Xendit QRIS · Stripe Terminal · Adyen ·
+Viva.com · SumUp, **plus an easy template** for any other machine.
+
+**[All extensions →](docs/EXTENSIONS.md)**
 
 ## Get started
 
